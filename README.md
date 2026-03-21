@@ -1,4 +1,4 @@
-# varTFBridge: genome-wide maps of transcription factor footprints identify noncoding variants rewiring gene regulatory networks
+# varTFBridge: an integrative framework linking noncoding variants to TF-mediated gene regulatory networks through single-molecule footprinting
 
 <p align="center">
   <img src="workflow.png" alt="Workflow" width="800">
