@@ -34,10 +34,14 @@ FOOTPRINT_DIR="$ROOT/data/FOODIE_footprints"
 FOOTPRINT_BED="$FOOTPRINT_DIR/K562.merged.hg38.bed"
 
 REF_GENOME="$ROOT/data/reference/hg38.fa"
-JASPAR_MEME="$ROOT/data/JASPAR_MEME/JASPAR2024_CORE_non-redundant_pfms_meme.txt"
+JASPAR_MEME="$ROOT/data/JASPAR_MEME/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt"
+H14CORE_MEME="$ROOT/data/JASPAR_MEME/H14CORE_meme_format.meme"
 
 OVERLAP_DIR="$ROOT/results/comvar_footprint_overlap_credible"
 VAR2TFBS_DIR="$ROOT/results/comvar_var2tfbs_results"
+VAR2TFBS_FASTA_DIR="$ROOT/results/comvar_var2tfbs_results/fasta"
+VAR2TFBS_JASPAR_DIR="$ROOT/results/comvar_var2tfbs_jaspar"
+VAR2TFBS_H14CORE_DIR="$ROOT/results/comvar_var2tfbs_h14core"
 VAR2GENE_DIR="$ROOT/results/var2gene_results"
 ALPHAG_DIR="$ROOT/results/alphag_scores"
 
@@ -103,13 +107,34 @@ if should_run 3; then
 fi
 
 if should_run 4; then
-    echo "=== Step 4/9: Predict TF binding effects (FIMO) ==="
+    echo "=== Step 4a/9: Predict TF binding effects (JASPAR) ==="
     "$PYTHON" "$ROOT/scripts/comvar_var2tfbs.py" \
         --input-bed "$OVERLAP_DIR/GWFM_variants_in_${CELL}.merged.hg38.bed" \
         --allele-src "$OVERLAP_DIR/${CELL}.merged.hg38" \
         --ref-genome "$REF_GENOME" \
-        --jaspar-meme "$JASPAR_MEME" \
-        --out-dir "$VAR2TFBS_DIR"
+        --meme-file "$JASPAR_MEME" \
+        --motif-db jaspar \
+        --fasta-dir "$VAR2TFBS_FASTA_DIR" \
+        --out-dir "$VAR2TFBS_JASPAR_DIR"
+    echo ""
+
+    echo "=== Step 4b/9: Predict TF binding effects (H14CORE) ==="
+    "$PYTHON" "$ROOT/scripts/comvar_var2tfbs.py" \
+        --input-bed "$OVERLAP_DIR/GWFM_variants_in_${CELL}.merged.hg38.bed" \
+        --allele-src "$OVERLAP_DIR/${CELL}.merged.hg38" \
+        --ref-genome "$REF_GENOME" \
+        --meme-file "$H14CORE_MEME" \
+        --motif-db h14core \
+        --fasta-dir "$VAR2TFBS_FASTA_DIR" \
+        --out-dir "$VAR2TFBS_H14CORE_DIR"
+    echo ""
+
+    echo "=== Step 4c/9: Combine var2tfbs results (JASPAR + H14CORE) ==="
+    head -1 "$VAR2TFBS_JASPAR_DIR/${CELL}_var2tfbs.csv" > "$VAR2TFBS_DIR/${CELL}_var2tfbs.csv"
+    tail -n +2 "$VAR2TFBS_JASPAR_DIR/${CELL}_var2tfbs.csv" >> "$VAR2TFBS_DIR/${CELL}_var2tfbs.csv"
+    tail -n +2 "$VAR2TFBS_H14CORE_DIR/${CELL}_var2tfbs.csv" >> "$VAR2TFBS_DIR/${CELL}_var2tfbs.csv"
+    COMBINED_LINES=$(wc -l < "$VAR2TFBS_DIR/${CELL}_var2tfbs.csv")
+    echo "  Combined var2tfbs: $((COMBINED_LINES - 1)) rows"
     echo ""
 fi
 
@@ -135,7 +160,7 @@ if should_run 6; then
     else
         echo "=== Step 6/9: Score variants with AlphaGenome ==="
         "$PYTHON" "$ROOT/scripts/alphag_score_variants.py" \
-            --var2tfbs "$VAR2TFBS_DIR/${CELL}_var2tfbs.csv" \
+            --var2tfbs "$VAR2TFBS_JASPAR_DIR/${CELL}_var2tfbs.csv" \
             --cell "$CELL" \
             --allele-src "$OVERLAP_DIR/${CELL}.merged.hg38" \
             --ref-genome "$REF_GENOME" \

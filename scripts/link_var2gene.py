@@ -177,7 +177,7 @@ def main():
     var2tfbs = load_var2tfbs(args.var2tfbs)
 
     # Extract TF info: rsID, TF, TF_change, foodie_id (excluding Unchange)
-    tf_cols = ["rsID", "foodie_id", "TF", "TF_change"]
+    tf_cols = ["rsID", "foodie_id", "TF", "TF_change", "motif_db"]
     tf_cols = [c for c in tf_cols if c in var2tfbs.columns]
     var_tf = var2tfbs[var2tfbs["TF_change"] != "Unchange"][tf_cols].drop_duplicates()
     print_info(f"{len(var_tf):,} variant-TF-footprint entries (TF_change != Unchange)")
@@ -253,7 +253,7 @@ def main():
 
     # ABC-FP-Full: all variant-gene links with TF info
     full_path = os.path.join(args.out_dir, f"{basename}_{args.prefix}_ABC-FP-Full.csv")
-    out_cols = ["rsID", "TF", "TF_change"]
+    out_cols = ["rsID", "TF", "TF_change", "motif_db"]
     if tpm_col in var_tf_gene.columns:
         out_cols.append(tpm_col)
     out_cols += ["TargetGene", "ABC.Score"]

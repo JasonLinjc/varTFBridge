@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gold-Tier Biology Assessment — K562 Common Variants</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 20px; background: #f5f5f5; }
+h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+h2 { color: #34495e; margin-top: 30px; }
+.summary-cards { display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+.card { padding: 20px; border-radius: 8px; color: white; min-width: 180px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.card .count { font-size: 36px; font-weight: bold; }
+.card .label { font-size: 14px; margin-top: 5px; }
+.desc-box { background: #eef6ff; border-left: 4px solid #3498db; padding: 15px; margin: 15px 0; border-radius: 4px; font-size: 14px; line-height: 1.6; }
+table { border-collapse: collapse; width: 100%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+th { background: #2c3e50; color: white; padding: 8px 10px; font-size: 12px; position: sticky; top: 0; }
+td { padding: 6px 10px; border-bottom: 1px solid #ecf0f1; font-size: 11px; }
+tr:hover { background: #f0f7ff; }
+.section { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+</style></head><body>
+<div style="display:flex;align-items:center;gap:18px;margin-bottom:8px">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60">
+  <g transform="translate(18,30)">
+    <path d="M-10,-14 C-4,-8 4,-8 10,-14" stroke="#e74c3c" stroke-width="2.5" fill="none"/>
+    <path d="M-10,-7 C-4,-1 4,-1 10,-7" stroke="#e74c3c" stroke-width="2.5" fill="none"/>
+    <path d="M-10,0 C-4,6 4,6 10,0" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+    <path d="M-10,7 C-4,13 4,13 10,7" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+    <circle cx="0" cy="-3.5" r="3" fill="#f1c40f" stroke="#e67e22" stroke-width="1"/>
+  </g>
+  <text x="18" y="54" text-anchor="middle" font-size="8" font-family="Arial,sans-serif" fill="#555">Variant</text>
+  <line x1="34" y1="30" x2="62" y2="30" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrowG2)"/>
+  <g transform="translate(82,30)">
+    <ellipse cx="0" cy="-2" rx="14" ry="12" fill="#3498db" opacity="0.15"/>
+    <text x="0" y="2" text-anchor="middle" font-size="13" font-weight="bold" font-family="Arial,sans-serif" fill="#2980b9">TF</text>
+  </g>
+  <text x="82" y="54" text-anchor="middle" font-size="8" font-family="Arial,sans-serif" fill="#555">Binding</text>
+  <line x1="100" y1="30" x2="128" y2="30" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrowG2)"/>
+  <g transform="translate(152,28)">
+    <rect x="-16" y="-8" width="28" height="16" rx="3" fill="#27ae60" opacity="0.15"/>
+    <line x1="-12" y1="0" x2="10" y2="0" stroke="#27ae60" stroke-width="2.5"/>
+    <polygon points="10,-4 18,0 10,4" fill="#27ae60"/>
+    <rect x="-10" y="-3" width="6" height="6" rx="1" fill="#27ae60" opacity="0.5"/>
+    <rect x="0" y="-3" width="6" height="6" rx="1" fill="#27ae60" opacity="0.5"/>
+  </g>
+  <text x="152" y="54" text-anchor="middle" font-size="8" font-family="Arial,sans-serif" fill="#555">Gene</text>
+  <text x="200" y="22" font-size="11" font-weight="bold" font-family="Arial,sans-serif" fill="#2c3e50">var</text>
+  <text x="200" y="34" font-size="11" font-weight="bold" font-family="Arial,sans-serif" fill="#e74c3c">TF</text>
+  <text x="200" y="46" font-size="11" font-weight="bold" font-family="Arial,sans-serif" fill="#27ae60">Bridge</text>
+  <defs><marker id="arrowG2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7f8c8d"/></marker></defs>
+</svg>
+<div>
+<h1 style="margin:0">Gold-Tier TF-Gene-Trait Biology Assessment</h1>
+<p style="color:#555;margin:4px 0 0 0;font-size:13px">Systematic evaluation of 35 Gold-tier variant&rarr;TF&rarr;gene&rarr;trait links
+against known erythroid biology, K562 ChIP-seq evidence, and pathway databases.</p>
+</div>
+</div>
+<div class="summary-cards">
+<div class="card" style="background:#27ae60"><div class="count">1</div><div class="label">Known</div></div>
+<div class="card" style="background:#f39c12"><div class="count">15</div><div class="label">Partially Known</div></div>
+<div class="card" style="background:#e74c3c"><div class="count">19</div><div class="label">Novel</div></div>
+<div class="card" style="background:#3498db"><div class="count">35</div><div class="label">Total Gold</div></div>
+</div>
+<div class="desc-box">
+<strong>Evidence layers:</strong><br>
+1. <strong>Gene set enrichment</strong> — MSigDB GO Biological Process & curated pathways (erythroid/hematopoietic keywords)<br>
+2. <strong>K562 ChIP-seq</strong> — ENCODE TF peaks within &plusmn;5kb of variant and &plusmn;100kb of target gene TSS<br>
+3. <strong>Curated literature KB</strong> — Known erythroid TF&rarr;gene regulatory relationships from review literature<br><br>
+<strong>Novelty classification:</strong>
+Known = TF&rarr;Gene in literature KB;
+Partially Known = gene in erythroid pathway but TF link uncharacterized;
+Novel = neither TF&rarr;Gene nor gene role well-established
+</div>
+<div id="plot-novelty" style="height:400px"></div>
+<h2>Full Assessment Table</h2>
+<div style="overflow-x:auto;max-height:600px;overflow-y:auto">
+<table><thead><tr>
+<th>Novelty</th><th>rsID</th><th>Target Gene</th><th>Class</th><th>Dist (kb)</th><th>MAF</th><th>Max PIP</th><th>#Traits</th>
+<th>GWFM Traits</th><th>Functional TFs</th>
+<th>ABC-Max</th><th>GTEx eQTL Gene</th><th>#Tissues</th><th>OT L2G Gene</th><th>OT Score</th>
+<th>Lit. Classification</th><th>Pathway Hits</th><th>Priority</th>
+</tr></thead><tbody><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs10405535</td><td>PDCD5</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.1</td><td>31.2%</td><td>0.609</td><td>9</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;IRF;MCH;MCHC;MCV;MSCV;RBC;RBCDW">HLDRC;HLSRP;IRF;MCH;MCHC;MCV;MSCV;RBC;RB</td>
+<td style="font-size:10px" title="NRF1(Increase);TFAP2A(Create);TFAP2B(Create);TFAP2C(Create)">NRF1(Increase);TFAP2A(Create);TFAP2B(Create);TFAP2C(Create)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="PDCD5">PDCD5 <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">11</td>
+<td style="font-size:10px;color:#27ae60">PDCD5</td>
+<td style="font-size:10px;text-align:center">0.98</td>
+<td style="font-size:10px" title="No known erythroid role for PDCD5; potential novel target">No known erythroid role for PDCD5; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">11.1</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs1991401</td><td>DDX5</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.5</td><td>31.8%</td><td>0.795</td><td>7</td>
+<td style="font-size:10px" title="HC;HLDRC;HLSRP;HP;MCV;RC;RP">HC;HLDRC;HLSRP;HP;MCV;RC;RP</td>
+<td style="font-size:10px" title="HOXB13(Disrupt);TBP(Disrupt)">HOXB13(Disrupt);TBP(Disrupt)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="CEP95;DDX5">CEP95;DDX5 <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">14</td>
+<td style="font-size:10px;color:#e74c3c">MILR1</td>
+<td style="font-size:10px;text-align:center">0.96</td>
+<td style="font-size:10px" title="No known erythroid role for DDX5; potential novel target">No known erythroid role for DDX5; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">10.3</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs77685055</td><td>TBC1D4</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.5</td><td>9.7%</td><td>0.726</td><td>10</td>
+<td style="font-size:10px" title="HC;HLDRC;HLSRP;HP;IRF;MCH;MCV;MSCV;RBC;RP">HC;HLDRC;HLSRP;HP;IRF;MCH;MCV;MSCV;RBC;R</td>
+<td style="font-size:10px" title="PLAG1(Decrease);TFAP2A(Disrupt);TFAP2B(Disrupt);TFAP2C(Disrupt);TFAP2E(Disrupt);ZFX(Disrupt);ZNF320(Decrease);ZNF454(Disrupt)">PLAG1(Decrease);TFAP2A(Disrupt);TFAP2B(Disrupt);TFAP2C(Disru...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="TBC1D4">TBC1D4</td>
+<td style="font-size:10px;text-align:center">1</td>
+<td style="font-size:10px;color:#27ae60">TBC1D4</td>
+<td style="font-size:10px;text-align:center">0.93</td>
+<td style="font-size:10px" title="No known erythroid role for TBC1D4; potential novel target">No known erythroid role for TBC1D4; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">10.1</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs57565032</td><td>EP400</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.2</td><td>4.7%</td><td>1.000</td><td>6</td>
+<td style="font-size:10px" title="IRF;MCH;MCV;MSCV;RBC;RBCDW">IRF;MCH;MCV;MSCV;RBC;RBCDW</td>
+<td style="font-size:10px" title="CTCF(Disrupt);RARG(Disrupt);ZNF460(Increase)">CTCF(Disrupt);RARG(Disrupt);ZNF460(Increase)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">EP400</td>
+<td style="font-size:10px;text-align:center">0.75</td>
+<td style="font-size:10px" title="No known erythroid role for EP400; potential novel target">No known erythroid role for EP400; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">10.1</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs11122174</td><td>TTC13</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.4</td><td>39.9%</td><td>0.812</td><td>3</td>
+<td style="font-size:10px" title="HC;HP;RBC">HC;HP;RBC</td>
+<td style="font-size:10px" title="CTCF(Disrupt);NHLH2(Create);NRF1(Disrupt)">CTCF(Disrupt);NHLH2(Create);NRF1(Disrupt)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="ARV1;TTC13">ARV1;TTC13 <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">4</td>
+<td style="font-size:10px;color:#e74c3c">ARV1</td>
+<td style="font-size:10px;text-align:center">0.92</td>
+<td style="font-size:10px" title="No known erythroid role for TTC13; potential novel target">No known erythroid role for TTC13; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">10.0</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs41307187</td><td>OSER1</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.1</td><td>24.5%</td><td>0.954</td><td>6</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;MSCV;RBCDW;RC;RP">HLDRC;HLSRP;MSCV;RBCDW;RC;RP</td>
+<td style="font-size:10px" title="GATA1::TAL1(Disrupt);GATA2(Disrupt);GATA3(Disrupt);GATA4(Disrupt);GATA5(Disrupt);GATA6(Disrupt);TRPS1(Disrupt)">GATA1::TAL1(Disrupt);GATA2(Disrupt);GATA3(Disrupt);GATA4(Dis...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">OSER1</td>
+<td style="font-size:10px;text-align:center">0.85</td>
+<td style="font-size:10px" title="No known erythroid role for OSER1; potential novel target">No known erythroid role for OSER1; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">10.0</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs13082210</td><td>PPP4R2</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.5</td><td>37.6%</td><td>0.831</td><td>6</td>
+<td style="font-size:10px" title="HC;HLDRC;HLSRP;HP;RC;RP">HC;HLDRC;HLSRP;HP;RC;RP</td>
+<td style="font-size:10px" title="EGR2(Increase);EGR4(Increase);EPAS1(Create);NRF1(Disrupt);TCFL5(Disrupt)">EGR2(Increase);EGR4(Increase);EPAS1(Create);NRF1(Disrupt);TC...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">PPP4R2</td>
+<td style="font-size:10px;text-align:center">0.83</td>
+<td style="font-size:10px" title="No known erythroid role for PPP4R2; potential novel target">No known erythroid role for PPP4R2; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">9.6</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs3736166</td><td>GGNBP2</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.4</td><td>47.0%</td><td>0.577</td><td>1</td>
+<td style="font-size:10px" title="RBCDW">RBCDW</td>
+<td style="font-size:10px" title="AHR::ARNT(Disrupt);EGR1(Decrease);EGR2(Disrupt);EGR3(Decrease);EGR4(Decrease);KLF11(Disrupt);SP9(Disrupt);ZBTB14(Disrupt);ZKSCAN3(Create);ZNF213(Create)">AHR::ARNT(Disrupt);EGR1(Decrease);EGR2(Disrupt);EGR3(Decreas...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="DHRS11;GGNBP2;MYO19;ZNHIT3">DHRS11;GGNBP2;MYO19;ZNHIT3 <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">8</td>
+<td style="font-size:10px;color:#27ae60">GGNBP2</td>
+<td style="font-size:10px;text-align:center">0.91</td>
+<td style="font-size:10px" title="No known erythroid role for GGNBP2; potential novel target">No known erythroid role for GGNBP2; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">9.4</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs115730158</td><td>RAI14</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.0</td><td>6.7%</td><td>1.000</td><td>4</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;RC;RP">HLDRC;HLSRP;RC;RP</td>
+<td style="font-size:10px" title="ETV1(Disrupt);IKZF3(Disrupt);ZNF175(Disrupt)">ETV1(Disrupt);IKZF3(Disrupt);ZNF175(Disrupt)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">RAI14</td>
+<td style="font-size:10px;text-align:center">0.90</td>
+<td style="font-size:10px" title="No known erythroid role for RAI14; potential novel target">No known erythroid role for RAI14; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">9.2</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs9525462</td><td>KBTBD7</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.1</td><td>15.1%</td><td>0.525</td><td>4</td>
+<td style="font-size:10px" title="MCH;MCV;MSCV;RBC">MCH;MCV;MSCV;RBC</td>
+<td style="font-size:10px" title="PLAG1(Create);ZNF682(Create)">PLAG1(Create);ZNF682(Create)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="KBTBD7">KBTBD7 <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">1</td>
+<td style="font-size:10px;color:#27ae60">KBTBD7</td>
+<td style="font-size:10px;text-align:center">0.85</td>
+<td style="font-size:10px" title="No known erythroid role for KBTBD7; potential novel target">No known erythroid role for KBTBD7; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">8.8</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs28693921</td><td>S1PR2</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.1</td><td>18.6%</td><td>0.597</td><td>5</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;IRF;RC;RP">HLDRC;HLSRP;IRF;RC;RP</td>
+<td style="font-size:10px" title="EGR1(Increase);EGR3(Increase);EGR4(Disrupt);NR2C2(Create);PATZ1(Create);PPARG::RXRA(Create);PRDM9(Decrease);REST(Create);WT1(Create);ZIC5(Disrupt);ZNF257(Create);ZNF320(Disrupt);ZNF454(Decrease);ZNF701(Disrupt);ZNF707(Create);ZNF740(Decrease);ZNF768(Disrupt)">EGR1(Increase);EGR3(Increase);EGR4(Disrupt);NR2C2(Create);PA...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">S1PR2</td>
+<td style="font-size:10px;text-align:center">0.51</td>
+<td style="font-size:10px" title="No known erythroid role for S1PR2; potential novel target">No known erythroid role for S1PR2; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">8.6</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs117532831</td><td>ATXN2</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.1</td><td>9.3%</td><td>0.914</td><td>1</td>
+<td style="font-size:10px" title="MSCV">MSCV</td>
+<td style="font-size:10px" title="CTCFL(Create);PATZ1(Disrupt);ZBED4(Disrupt);ZNF610(Disrupt)">CTCFL(Create);PATZ1(Disrupt);ZBED4(Disrupt);ZNF610(Disrupt)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">ATXN2</td>
+<td style="font-size:10px;text-align:center">0.85</td>
+<td style="font-size:10px" title="No known erythroid role for ATXN2; potential novel target">No known erythroid role for ATXN2; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">8.4</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs9908045</td><td>SYNGR2</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.2</td><td>47.9%</td><td>0.604</td><td>4</td>
+<td style="font-size:10px" title="HC;HP;RBC;RBCDW">HC;HP;RBC;RBCDW</td>
+<td style="font-size:10px" title="INSM1(Decrease);ZNF454(Disrupt);ZNF549(Create)">INSM1(Decrease);ZNF454(Disrupt);ZNF549(Create)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">SYNGR2</td>
+<td style="font-size:10px;text-align:center">0.88</td>
+<td style="font-size:10px" title="No known erythroid role for SYNGR2; potential novel target">No known erythroid role for SYNGR2; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">8.1</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs148139592</td><td>XPO7</td><td style="font-size:9px;text-align:center">genic</td><td style="font-size:10px;text-align:center">40.6</td><td>0.6%</td><td>0.903</td><td>4</td>
+<td style="font-size:10px" title="MCH;MCV;MSCV;RBC">MCH;MCV;MSCV;RBC</td>
+<td style="font-size:10px" title="ATF4(Create);CEBPG(Create);MGA::EVX1(Disrupt)">ATF4(Create);CEBPG(Create);MGA::EVX1(Disrupt)</td>
+<td style="font-size:10px;text-align:center">0.100</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">XPO7</td>
+<td style="font-size:10px;text-align:center">0.84</td>
+<td style="font-size:10px" title="No known erythroid role for XPO7; potential novel target">No known erythroid role for XPO7; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">8.0</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs6564067</td><td>USP10</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.2</td><td>22.0%</td><td>0.582</td><td>3</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;IRF">HLDRC;HLSRP;IRF</td>
+<td style="font-size:10px" title="PLAGL2(Decrease);ZNF354A(Create);ZNF423(Decrease)">PLAGL2(Decrease);ZNF354A(Create);ZNF423(Decrease)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">USP10</td>
+<td style="font-size:10px;text-align:center">0.93</td>
+<td style="font-size:10px" title="No known erythroid role for USP10; potential novel target">No known erythroid role for USP10; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">7.8</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs1260606</td><td>LSM14A</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.1</td><td>38.6%</td><td>0.580</td><td>3</td>
+<td style="font-size:10px" title="MCHC;MSCV;RBCDW">MCHC;MSCV;RBCDW</td>
+<td style="font-size:10px" title="EWSR1-FLI1(Create);ZNF16(Decrease);ZNF460(Increase)">EWSR1-FLI1(Create);ZNF16(Decrease);ZNF460(Increase)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">LSM14A</td>
+<td style="font-size:10px;text-align:center">0.85</td>
+<td style="font-size:10px" title="No known erythroid role for LSM14A; potential novel target">No known erythroid role for LSM14A; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">7.8</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs301008</td><td>METAP2</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.0</td><td>20.5%</td><td>0.509</td><td>2</td>
+<td style="font-size:10px" title="IRF;RBCDW">IRF;RBCDW</td>
+<td style="font-size:10px" title="NFYA(Create);NFYB(Create)">NFYA(Create);NFYB(Create)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">METAP2</td>
+<td style="font-size:10px;text-align:center">0.85</td>
+<td style="font-size:10px" title="No known erythroid role for METAP2; potential novel target">No known erythroid role for METAP2; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">7.3</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs111315083</td><td>IRF2BP2</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">9.4</td><td>47.0%</td><td>0.527</td><td>4</td>
+<td style="font-size:10px" title="MCH;MCV;RBC;RBCDW">MCH;MCV;RBC;RBCDW</td>
+<td style="font-size:10px" title="KLF3(Create);TFCP2L1(Disrupt);ZNF682(Create)">KLF3(Create);TFCP2L1(Disrupt);ZNF682(Create)</td>
+<td style="font-size:10px;text-align:center">0.164</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">IRF2BP2</td>
+<td style="font-size:10px;text-align:center">0.78</td>
+<td style="font-size:10px" title="No known erythroid role for IRF2BP2; potential novel target">No known erythroid role for IRF2BP2; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">6.7</td></tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Novel</td>
+<td>rs12350531</td><td>RGS3</td><td style="font-size:9px;text-align:center">genic</td><td style="font-size:10px;text-align:center">92.6</td><td>32.1%</td><td>0.552</td><td>3</td>
+<td style="font-size:10px" title="HC;HP;RBC">HC;HP;RBC</td>
+<td style="font-size:10px" title="EWSR1-FLI1(Create);ZNF16(Decrease);ZNF768(Create)">EWSR1-FLI1(Create);ZNF16(Decrease);ZNF768(Create)</td>
+<td style="font-size:10px;text-align:center">0.028</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">RGS3</td>
+<td style="font-size:10px;text-align:center">0.92</td>
+<td style="font-size:10px" title="No known erythroid role for RGS3; potential novel target">No known erythroid role for RGS3; potential novel target</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">6.2</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs218265</td><td>KIT</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">115.1</td><td>15.2%</td><td>1.000</td><td>11</td>
+<td style="font-size:10px" title="HC;HLDRC;HLSRP;HP;IRF;MCH;MCHC;MCV;MSCV;RBC;RP">HC;HLDRC;HLSRP;HP;IRF;MCH;MCHC;MCV;MSCV;</td>
+<td style="font-size:10px" title="ZBTB18(Decrease)">ZBTB18(Decrease)</td>
+<td style="font-size:10px;text-align:center">0.061</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">KIT</td>
+<td style="font-size:10px;text-align:center">0.81</td>
+<td style="font-size:10px" title="KIT is known erythroid gene; TF link uncharacterized">KIT is known erythroid gene; TF link uncharacterized</td>
+<td style="font-size:10px" title="GOBP_ERYTHROCYTE_HOMEOSTASIS; GOBP_ERYTHROPOIETIN_MEDIATED_SIGNALING_PATHWAY; GOBP_HEMATOPOIETIC_PROGENITOR_CELL_DIFFERENTIATION; GOBP_HEMATOPOIETIC_STEM_CELL_MIGRATION; GOBP_MEGAKARYOCYTE_DEVELOPMENT">GOBP_ERYTHROCYTE_HOMEOSTASIS; GOBP_ERYTHROPOIETIN_MEDIATED_SIGNALING_PATHWAY; GO...</td>
+<td style="font-weight:bold">10.0</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs2703485</td><td>KIT</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">86.5</td><td>36.6%</td><td>0.976</td><td>4</td>
+<td style="font-size:10px" title="IRF;MCH;MCV;MSCV">IRF;MCH;MCV;MSCV</td>
+<td style="font-size:10px" title="PLAG1(Create);ZNF320(Create);ZNF454(Increase)">PLAG1(Create);ZNF320(Create);ZNF454(Increase)</td>
+<td style="font-size:10px;text-align:center">0.068</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">KIT</td>
+<td style="font-size:10px;text-align:center">0.77</td>
+<td style="font-size:10px" title="KIT is known erythroid gene; TF link uncharacterized">KIT is known erythroid gene; TF link uncharacterized</td>
+<td style="font-size:10px" title="GOBP_ERYTHROCYTE_HOMEOSTASIS; GOBP_ERYTHROPOIETIN_MEDIATED_SIGNALING_PATHWAY; GOBP_HEMATOPOIETIC_PROGENITOR_CELL_DIFFERENTIATION; GOBP_HEMATOPOIETIC_STEM_CELL_MIGRATION; GOBP_MEGAKARYOCYTE_DEVELOPMENT">GOBP_ERYTHROCYTE_HOMEOSTASIS; GOBP_ERYTHROPOIETIN_MEDIATED_SIGNALING_PATHWAY; GO...</td>
+<td style="font-weight:bold">9.7</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs185354376</td><td>ELF2</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.7</td><td>3.0%</td><td>0.797</td><td>4</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;RC;RP">HLDRC;HLSRP;RC;RP</td>
+<td style="font-size:10px" title="CTCF(Increase);PRDM9(Decrease);SP1(Disrupt);ZNF148(Disrupt);ZNF281(Disrupt);ZNF320(Disrupt);ZNF460(Disrupt);ZNF530(Decrease);ZNF610(Create);ZNF701(Create);ZNF93(Increase)">CTCF(Increase);PRDM9(Decrease);SP1(Disrupt);ZNF148(Disrupt);...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">ELF2</td>
+<td style="font-size:10px;text-align:center">0.81</td>
+<td style="font-size:10px" title="ELF2 in pathway (BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN); TF link uncharacterized">ELF2 in pathway (BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN); TF link uncharacterized</td>
+<td style="font-size:10px" title="BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN">BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN</td>
+<td style="font-weight:bold">9.1</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs2071646</td><td>ABCB4</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.1</td><td>25.9%</td><td>0.798</td><td>6</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;MSCV;RBCDW;RC;RP">HLDRC;HLSRP;MSCV;RBCDW;RC;RP</td>
+<td style="font-size:10px" title="FEZF2(Create);KLF12(Create);KLF15(Create);KLF2(Create);KLF3(Create);NFIB(Create);ZKSCAN3(Disrupt);ZNF213(Increase)">FEZF2(Create);KLF12(Create);KLF15(Create);KLF2(Create);KLF3(...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="ABCB4">ABCB4</td>
+<td style="font-size:10px;text-align:center">2</td>
+<td style="font-size:10px;color:#27ae60">ABCB4</td>
+<td style="font-size:10px;text-align:center">0.87</td>
+<td style="font-size:10px" title="ABCB4 is known erythroid gene; TF link uncharacterized">ABCB4 is known erythroid gene; TF link uncharacterized</td>
+<td style="font-size:10px" title=""></td>
+<td style="font-weight:bold">9.0</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs150817108</td><td>PIK3CA</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.2</td><td>2.5%</td><td>1.000</td><td>2</td>
+<td style="font-size:10px" title="MCH;MCV">MCH;MCV</td>
+<td style="font-size:10px" title="PATZ1(Disrupt);ZNF331(Disrupt);ZNF530(Decrease)">PATZ1(Disrupt);ZNF331(Disrupt);ZNF530(Decrease)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">PIK3CA</td>
+<td style="font-size:10px;text-align:center">0.85</td>
+<td style="font-size:10px" title="PIK3CA in pathway (GOBP_PLATELET_ACTIVATION); TF link uncharacterized">PIK3CA in pathway (GOBP_PLATELET_ACTIVATION); TF link uncharacterized</td>
+<td style="font-size:10px" title="GOBP_PLATELET_ACTIVATION; KEGG_ACUTE_MYELOID_LEUKEMIA; KEGG_CHRONIC_MYELOID_LEUKEMIA; REACTOME_ERYTHROPOIETIN_ACTIVATES_PHOSPHOINOSITIDE_3_KINASE_PI3K; REACTOME_PLATELET_ACTIVATION_SIGNALING_AND_AGGREGATION">GOBP_PLATELET_ACTIVATION; KEGG_ACUTE_MYELOID_LEUKEMIA; KEGG_CHRONIC_MYELOID_LEUK...</td>
+<td style="font-weight:bold">8.8</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs11735662</td><td>GYPA</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">35.8</td><td>3.3%</td><td>1.000</td><td>7</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;MCH;MCHC;MSCV;RC;RP">HLDRC;HLSRP;MCH;MCHC;MSCV;RC;RP</td>
+<td style="font-size:10px" title="KLF6(Disrupt);RREB1(Disrupt);ZSCAN4(Disrupt)">KLF6(Disrupt);RREB1(Disrupt);ZSCAN4(Disrupt)</td>
+<td style="font-size:10px;text-align:center">0.008</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">GYPA</td>
+<td style="font-size:10px;text-align:center">0.84</td>
+<td style="font-size:10px" title="GYPA is known erythroid gene; TF link uncharacterized">GYPA is known erythroid gene; TF link uncharacterized</td>
+<td style="font-size:10px" title="ADDYA_ERYTHROID_DIFFERENTIATION_BY_HEMIN; JAATINEN_HEMATOPOIETIC_STEM_CELL_DN; OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_DN; KEGG_HEMATOPOIETIC_CELL_LINEAGE; WP_HEMATOPOIETIC_STEM_CELL_DIFFERENTIATION">ADDYA_ERYTHROID_DIFFERENTIATION_BY_HEMIN; JAATINEN_HEMATOPOIETIC_STEM_CELL_DN; O...</td>
+<td style="font-weight:bold">8.8</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs2232015</td><td>PRMT6</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.4</td><td>35.1%</td><td>0.503</td><td>1</td>
+<td style="font-size:10px" title="RBCDW">RBCDW</td>
+<td style="font-size:10px" title="NKX2-4(Create);NKX2-8(Create);THAP11(Decrease)">NKX2-4(Create);NKX2-8(Create);THAP11(Decrease)</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="PRMT6">PRMT6 <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">19</td>
+<td style="font-size:10px;color:#27ae60">PRMT6</td>
+<td style="font-size:10px;text-align:center">0.87</td>
+<td style="font-size:10px" title="PRMT6 in pathway (GOBP_MEGAKARYOCYTE_DIFFERENTIATION); TF link uncharacterized">PRMT6 in pathway (GOBP_MEGAKARYOCYTE_DIFFERENTIATION); TF link uncharacterized</td>
+<td style="font-size:10px" title="GOBP_MEGAKARYOCYTE_DIFFERENTIATION; GOBP_MYELOID_CELL_DIFFERENTIATION; GOBP_REGULATION_OF_MEGAKARYOCYTE_DIFFERENTIATION; GOBP_REGULATION_OF_MYELOID_CELL_DIFFERENTIATION; REACTOME_RUNX1_REGULATES_GENES_INVOLVED_IN_MEGAKARYOCYTE_DIFFERENTIATION_AND_PLATELET_FUNCTION">GOBP_MEGAKARYOCYTE_DIFFERENTIATION; GOBP_MYELOID_CELL_DIFFERENTIATION; GOBP_REGU...</td>
+<td style="font-weight:bold">8.7</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs533281866</td><td>EGLN1</td><td style="font-size:9px;text-align:center">genic</td><td style="font-size:10px;text-align:center">3.1</td><td>2.1%</td><td>0.752</td><td>3</td>
+<td style="font-size:10px" title="HC;HP;RBC">HC;HP;RBC</td>
+<td style="font-size:10px" title="KLF10(Create);KLF7(Create);RARA::RXRG(Disrupt);SP1(Create);SP4(Create);TFAP2A(Create);ZBED4(Increase)">KLF10(Create);KLF7(Create);RARA::RXRG(Disrupt);SP1(Create);S...</td>
+<td style="font-size:10px;text-align:center">0.603</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">EGLN1</td>
+<td style="font-size:10px;text-align:center">0.85</td>
+<td style="font-size:10px" title="EGLN1 is known erythroid gene; TF link uncharacterized">EGLN1 is known erythroid gene; TF link uncharacterized</td>
+<td style="font-size:10px" title="GOBP_INTRACELLULAR_IRON_ION_HOMEOSTASIS; GOMF_IRON_ION_BINDING; ROSS_ACUTE_MYELOID_LEUKEMIA_CBF">GOBP_INTRACELLULAR_IRON_ION_HOMEOSTASIS; GOMF_IRON_ION_BINDING; ROSS_ACUTE_MYELO...</td>
+<td style="font-weight:bold">8.4</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs4669320</td><td>ID2</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">36.9</td><td>36.3%</td><td>0.794</td><td>5</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;IRF;RC;RP">HLDRC;HLSRP;IRF;RC;RP</td>
+<td style="font-size:10px" title="CTCF(Increase);PAX5(Create);ZIC1(Decrease);ZIC4(Decrease);ZIC5(Decrease);ZNF320(Create);ZNF423(Decrease)">CTCF(Increase);PAX5(Create);ZIC1(Decrease);ZIC4(Decrease);ZI...</td>
+<td style="font-size:10px;text-align:center">0.008</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">ID2</td>
+<td style="font-size:10px;text-align:center">0.84</td>
+<td style="font-size:10px" title="ID2 is known erythroid gene; TF link uncharacterized">ID2 is known erythroid gene; TF link uncharacterized</td>
+<td style="font-size:10px" title="GOBP_ENUCLEATE_ERYTHROCYTE_DIFFERENTIATION; GOBP_ERYTHROCYTE_HOMEOSTASIS; GOBP_HEMATOPOIETIC_OR_LYMPHOID_ORGAN_DEVELOPMENT; GOBP_MYELOID_CELL_DIFFERENTIATION; GOBP_MYELOID_CELL_HOMEOSTASIS">GOBP_ENUCLEATE_ERYTHROCYTE_DIFFERENTIATION; GOBP_ERYTHROCYTE_HOMEOSTASIS; GOBP_H...</td>
+<td style="font-weight:bold">8.3</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs12277563</td><td>FTH1</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">74.5</td><td>45.2%</td><td>0.988</td><td>1</td>
+<td style="font-size:10px" title="RBCDW">RBCDW</td>
+<td style="font-size:10px" title="REST(Disrupt)">REST(Disrupt)</td>
+<td style="font-size:10px;text-align:center">0.014</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">FTH1</td>
+<td style="font-size:10px;text-align:center">0.26</td>
+<td style="font-size:10px" title="FTH1 is known erythroid gene; TF link uncharacterized">FTH1 is known erythroid gene; TF link uncharacterized</td>
+<td style="font-size:10px" title="GOBP_INTRACELLULAR_IRON_ION_HOMEOSTASIS; GOBP_IRON_ION_TRANSPORT; GOMF_IRON_ION_BINDING; ADDYA_ERYTHROID_DIFFERENTIATION_BY_HEMIN; GNATENKO_PLATELET_SIGNATURE">GOBP_INTRACELLULAR_IRON_ION_HOMEOSTASIS; GOBP_IRON_ION_TRANSPORT; GOMF_IRON_ION_...</td>
+<td style="font-weight:bold">8.1</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs76402227</td><td>TNRC6C</td><td style="font-size:9px;text-align:center">genic</td><td style="font-size:10px;text-align:center">9.8</td><td>5.7%</td><td>0.774</td><td>4</td>
+<td style="font-size:10px" title="HC;HP;MSCV;RBC">HC;HP;MSCV;RBC</td>
+<td style="font-size:10px" title="CTCF(Decrease);ZNF16(Disrupt);ZNF707(Disrupt)">CTCF(Decrease);ZNF16(Disrupt);ZNF707(Disrupt)</td>
+<td style="font-size:10px;text-align:center">0.046</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">TNRC6C</td>
+<td style="font-size:10px;text-align:center">0.49</td>
+<td style="font-size:10px" title="TNRC6C in pathway (REACTOME_RUNX1_REGULATES_GENES_INVOLVED_IN_MEGAKAR); TF link uncharacterized">TNRC6C in pathway (REACTOME_RUNX1_REGULATES_GENES_INVOLVED_IN_MEGAKAR); TF link uncharacterized</td>
+<td style="font-size:10px" title="REACTOME_RUNX1_REGULATES_GENES_INVOLVED_IN_MEGAKARYOCYTE_DIFFERENTIATION_AND_PLATELET_FUNCTION">REACTOME_RUNX1_REGULATES_GENES_INVOLVED_IN_MEGAKARYOCYTE_DIFFERENTIATION_AND_PLA...</td>
+<td style="font-weight:bold">7.9</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs2298058</td><td>TGDS</td><td style="font-size:9px;text-align:center">promoter</td><td style="font-size:10px;text-align:center">0.0</td><td>29.9%</td><td>0.560</td><td>1</td>
+<td style="font-size:10px" title="RBCDW">RBCDW</td>
+<td style="font-size:10px" title="CTCF(Decrease);KLF1(Decrease);KLF10(Decrease);KLF12(Disrupt);KLF14(Decrease);KLF15(Disrupt);KLF17(Create);KLF2(Decrease);KLF3(Disrupt);KLF4(Increase);KLF5(Decrease);KLF6(Disrupt);KLF7(Decrease);KLF9(Increase);PATZ1(Decrease);PLAGL1(Create);SP1(Disrupt);SP2(Disrupt);SP3(Disrupt);SP4(Disrupt);SP8(Disrupt);SP9(Disrupt);ZBED4(Disrupt)">CTCF(Decrease);KLF1(Decrease);KLF10(Decrease);KLF12(Disrupt)...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:10px;color:#27ae60" title="GPR180;TGDS">GPR180;TGDS</td>
+<td style="font-size:10px;text-align:center">2</td>
+<td style="font-size:10px;color:#e74c3c">GPR180</td>
+<td style="font-size:10px;text-align:center">0.89</td>
+<td style="font-size:10px" title="TGDS in pathway (BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN); TF link uncharacterized">TGDS in pathway (BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN); TF link uncharacterized</td>
+<td style="font-size:10px" title="BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN">BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN</td>
+<td style="font-weight:bold">7.8</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs145980981</td><td>GSPT1</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">11.7</td><td>1.8%</td><td>0.530</td><td>4</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;RC;RP">HLDRC;HLSRP;RC;RP</td>
+<td style="font-size:10px" title="EWSR1-FLI1(Disrupt);KLF4(Disrupt);KLF5(Disrupt)">EWSR1-FLI1(Disrupt);KLF4(Disrupt);KLF5(Disrupt)</td>
+<td style="font-size:10px;text-align:center">0.068</td>
+<td style="font-size:10px;color:#27ae60" title="GSPT1">GSPT1 <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">2</td>
+<td style="font-size:10px;color:#e74c3c">NPIPB2</td>
+<td style="font-size:10px;text-align:center">0.91</td>
+<td style="font-size:10px" title="GSPT1 in pathway (BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN); TF link uncharacterized">GSPT1 in pathway (BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN); TF link uncharacterized</td>
+<td style="font-size:10px" title="BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN">BERGER_PLATELET_HYPERREACTIVITY_PRESS_DOWN</td>
+<td style="font-weight:bold">7.4</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs78112077</td><td>LARP1</td><td style="font-size:9px;text-align:center">genic</td><td style="font-size:10px;text-align:center">42.9</td><td>7.6%</td><td>0.585</td><td>3</td>
+<td style="font-size:10px" title="MCH;MCV;RBC">MCH;MCV;RBC</td>
+<td style="font-size:10px" title="PRDM9(Disrupt);ZNF701(Disrupt);ZNF816(Create)">PRDM9(Disrupt);ZNF701(Disrupt);ZNF816(Create)</td>
+<td style="font-size:10px;text-align:center">0.182</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">LARP1</td>
+<td style="font-size:10px;text-align:center">0.88</td>
+<td style="font-size:10px" title="LARP1 in pathway (OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_UP); TF link uncharacterized">LARP1 in pathway (OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_UP); TF link uncharacterized</td>
+<td style="font-size:10px" title="OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_UP">OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_UP</td>
+<td style="font-weight:bold">7.0</td></tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Partially Known</td>
+<td>rs34484514</td><td>RSRP1</td><td style="font-size:9px;text-align:center">genic</td><td style="font-size:10px;text-align:center">1.1</td><td>4.2%</td><td>0.606</td><td>3</td>
+<td style="font-size:10px" title="MSCV;RC;RP">MSCV;RC;RP</td>
+<td style="font-size:10px" title="ZBTB6(Create)">ZBTB6(Create)</td>
+<td style="font-size:10px;text-align:center">0.051</td>
+<td style="font-size:10px;color:#e74c3c" title="TMEM50A">TMEM50A <span style="color:#c0392b;font-weight:bold" title="Whole Blood eQTL">WB</span></td>
+<td style="font-size:10px;text-align:center">7</td>
+<td style="font-size:10px;color:#27ae60">RSRP1</td>
+<td style="font-size:10px;text-align:center">0.62</td>
+<td style="font-size:10px" title="RSRP1 in pathway (OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_DN); TF link uncharacterized">RSRP1 in pathway (OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_DN); TF link uncharacterized</td>
+<td style="font-size:10px" title="OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_DN">OSWALD_HEMATOPOIETIC_STEM_CELL_IN_COLLAGEN_GEL_DN</td>
+<td style="font-weight:bold">6.8</td></tr><tr>
+<td style="background:#27ae60;color:white;font-weight:bold;text-align:center;padding:4px 8px;border-radius:4px">Known</td>
+<td>rs112233623</td><td>CCND3</td><td style="font-size:9px;text-align:center">intergenic</td><td style="font-size:10px;text-align:center">15.2</td><td>1.0%</td><td>1.000</td><td>9</td>
+<td style="font-size:10px" title="HLDRC;HLSRP;MCH;MCV;MSCV;RBC;RBCDW;RC;RP">HLDRC;HLSRP;MCH;MCV;MSCV;RBC;RBCDW;RC;RP</td>
+<td style="font-size:10px" title="GATA1::TAL1(Disrupt)">GATA1::TAL1(Disrupt)</td>
+<td style="font-size:10px;text-align:center">0.017</td>
+<td style="font-size:10px;color:#999" title=""></td>
+<td style="font-size:10px;text-align:center"></td>
+<td style="font-size:10px;color:#27ae60">CCND3</td>
+<td style="font-size:10px;text-align:center">0.40</td>
+<td style="font-size:10px" title="GATA1::TAL1->CCND3 in literature">GATA1::TAL1->CCND3 in literature</td>
+<td style="font-size:10px" title="ROSS_ACUTE_MYELOID_LEUKEMIA_CBF; TENEDINI_MEGAKARYOCYTE_MARKERS">ROSS_ACUTE_MYELOID_LEUKEMIA_CBF; TENEDINI_MEGAKARYOCYTE_MARKERS</td>
+<td style="font-weight:bold">9.5</td></tr></tbody></table></div>
+<div class="section">
+<h2>Literature Sources</h2>
+<p style="color:#555;font-size:13px">References supporting the curated knowledge base. All PMIDs verified against PubMed.</p>
+<table style="font-size:12px">
+<thead><tr><th style="width:100px">TF / Gene</th><th>Citation</th><th style="width:120px">PubMed</th></tr></thead>
+<tbody><tr><td style="white-space:nowrap"><strong>GATA1</strong></td><td>Cantor AB, Orkin SH (2002). "Transcriptional regulation of erythropoiesis: an affair involving multiple partners." <em>Oncogene</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/12032775/" target="_blank">PMID:12032775</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA1</strong></td><td>Fujiwara T, O'Geen H, Keles S, et al. (2009). "Discovering hematopoietic mechanisms through genome-wide analysis of GATA factor chromatin occupancy." <em>Mol Cell</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/19941826/" target="_blank">PMID:19941826</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA1::TAL1</strong></td><td>Cheng Y, Wu W, Kumar SA, et al. (2009). "Erythroid GATA1 function revealed by genome-wide analysis of transcription factor occupancy, histone modifications, and mRNA expression." <em>Genome Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/19887574/" target="_blank">PMID:19887574</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA1::TAL1</strong></td><td>Wadman IA, Osada H, Grutz GG, et al. (1997). "The LIM-only protein Lmo2 is a bridging molecule assembling an erythroid, DNA-binding complex which includes the TAL1, E47, GATA-1 and Ldb1 proteins." <em>EMBO J</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/9214632/" target="_blank">PMID:9214632</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>KLF1</strong></td><td>Tallack MR, Whitington T, Yuen WS, et al. (2010). "A global role for KLF1 in erythropoiesis revealed by ChIP-seq in primary erythroid cells." <em>Genome Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/20508144/" target="_blank">PMID:20508144</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>KLF1</strong></td><td>Siatecka M, Bieker JJ (2011). "The multifunctional role of EKLF/KLF1 during erythropoiesis." <em>Blood</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/21613252/" target="_blank">PMID:21613252</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA2</strong></td><td>Bresnick EH, Katsumura KR, Lee HY, et al. (2012). "Master regulatory GATA transcription factors: mechanistic principles and emerging links to hematologic malignancies." <em>Nucleic Acids Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/22492510/" target="_blank">PMID:22492510</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA2</strong></td><td>Grass JA, Boyer ME, Pal S, et al. (2003). "GATA-1-dependent transcriptional repression of GATA-2 via disruption of positive autoregulation and domain-wide chromatin remodeling." <em>Proc Natl Acad Sci USA</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/12857952/" target="_blank">PMID:12857952</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>TAL1</strong></td><td>Kassouf MT, Hughes JR, Taylor S, et al. (2010). "Genome-wide identification of TAL1's functional targets: insights into its mechanisms of action in primary erythroid cells." <em>Genome Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/20566737/" target="_blank">PMID:20566737</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>NFE2</strong></td><td>Andrews NC, Erdjument-Bromage H, Davidson MB, et al. (1993). "Erythroid transcription factor NF-E2 is a haematopoietic-specific basic-leucine zipper protein." <em>Nature</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/8469283/" target="_blank">PMID:8469283</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>CTCF</strong></td><td>Splinter E, Heath H, Kooren J, et al. (2006). "CTCF mediates long-range chromatin looping and local histone modification in the beta-globin locus." <em>Genes Dev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/16951251/" target="_blank">PMID:16951251</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>ID2</strong></td><td>Ji M, Li H, Suh HC, et al. (2008). "Id2 intrinsically regulates lymphoid and erythroid development via interaction with different target proteins." <em>Blood</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/18523151/" target="_blank">PMID:18523151</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>EGLN1</strong></td><td>Percy MJ, Zhao Q, Flores A, et al. (2006). "A family with erythrocytosis establishes a role for prolyl hydroxylase domain protein 2 in oxygen homeostasis." <em>Proc Natl Acad Sci USA</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/16407130/" target="_blank">PMID:16407130</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>EGLN1</strong></td><td>Haase VH (2013). "Regulation of erythropoiesis by hypoxia-inducible factors." <em>Blood Rev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/23291219/" target="_blank">PMID:23291219</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>FTH1</strong></td><td>Muckenthaler MU, Rivella S, Hentze MW, Galy B (2017). "A Red Carpet for Iron Metabolism." <em>Cell</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/28129536/" target="_blank">PMID:28129536</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>CCND3</strong></td><td>Sankaran VG, Ludwig LS, Sicinska E, et al. (2012). "Cyclin D3 coordinates the cell cycle during differentiation to regulate erythrocyte size and number." <em>Genes Dev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/22929040/" target="_blank">PMID:22929040</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>SP1</strong></td><td>Gillemans N, Tewari R, Lindeboom F, et al. (1998). "Altered DNA-binding specificity mutants of EKLF and Sp1 show that EKLF is an activator of the beta-globin locus control region in vivo." <em>Genes Dev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/9744863/" target="_blank">PMID:9744863</a></td></tr></tbody></table></div>
+<script>
+Plotly.newPlot('plot-novelty', [{
+    x: ['Known', 'Partially Known', 'Novel'],
+    y: [1, 15, 19],
+    type: 'bar',
+    marker: { color: ['#27ae60', '#f39c12', '#e74c3c'] },
+    text: [1, 15, 19],
+    textposition: 'outside'
+}], {
+    title: 'Novelty Classification of Gold-Tier TF-Gene-Trait Links',
+    yaxis: { title: 'Number of Variants' },
+    margin: { t: 60, b: 50 },
+    plot_bgcolor: 'white'
+}, { responsive: true });
+</script></body></html>

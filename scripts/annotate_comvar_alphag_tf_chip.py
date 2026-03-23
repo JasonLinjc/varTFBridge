@@ -57,28 +57,46 @@ def load_alphag_tf_chip(alphag_path):
 def load_var2tfbs(var2tfbs_path):
     """Load FIMO-predicted TF binding changes (affected only).
 
-    Returns a lookup: (rsID, TF_component_upper) -> (TF_motif, TF_change, p_ref, p_alt).
+    Returns a lookup: (rsID, TF_component_upper) -> (TF_motif, TF_change, p_ref, p_alt, motif_db).
     Co-binding TFs are expanded so both components map to the same motif entry.
+    When the same TF appears from both databases, keeps the entry with the best p-value.
     """
     var2tfbs = pd.read_csv(var2tfbs_path)
     var2tfbs = var2tfbs[var2tfbs['TF_change'] != 'Unchange'].reset_index(drop=True)
-    keep = var2tfbs[['rsID', 'TF', 'TF_change', 'p-value_ref', 'p-value_alt']].drop_duplicates()
+    keep_cols = ['rsID', 'TF', 'TF_change', 'p-value_ref', 'p-value_alt']
+    if 'motif_db' in var2tfbs.columns:
+        keep_cols.append('motif_db')
+    keep = var2tfbs[keep_cols].drop_duplicates()
     print(f'  var2tfbs (affected): {keep["rsID"].nunique():,} variants, '
           f'{len(keep):,} rsID-TF pairs')
 
     # Build lookup: (rsID, TF_component_upper) -> motif info
     # For co-binding TFs, both components point to the same motif entry
+    # When same key from multiple databases, keep the one with best (lowest) p-value
     tfbs_lookup = {}
     for _, row in keep.iterrows():
         components = row['TF'].split('::')
+        p_best = min(
+            row['p-value_ref'] if pd.notna(row['p-value_ref']) else 1.0,
+            row['p-value_alt'] if pd.notna(row['p-value_alt']) else 1.0,
+        )
+        entry = {
+            'TF_motif': row['TF'],
+            'TF_change': row['TF_change'],
+            'p-value_ref': row['p-value_ref'],
+            'p-value_alt': row['p-value_alt'],
+            'motif_db': row.get('motif_db', 'jaspar'),
+        }
         for comp in components:
             key = (row['rsID'], comp.upper())
-            tfbs_lookup[key] = {
-                'TF_motif': row['TF'],
-                'TF_change': row['TF_change'],
-                'p-value_ref': row['p-value_ref'],
-                'p-value_alt': row['p-value_alt'],
-            }
+            if key in tfbs_lookup:
+                existing_p = tfbs_lookup[key].get('_p_best', 1.0)
+                if p_best < existing_p:
+                    entry['_p_best'] = p_best
+                    tfbs_lookup[key] = entry
+            else:
+                entry['_p_best'] = p_best
+                tfbs_lookup[key] = entry
     return tfbs_lookup
 
 
@@ -146,6 +164,7 @@ def main():
             'max_PIP': pip70_lookup[rsid],
             'TF_motif': tfbs_info.get('TF_motif'),
             'TF_change': tfbs_info.get('TF_change'),
+            'motif_db': tfbs_info.get('motif_db'),
             'p-value_ref': tfbs_info.get('p-value_ref'),
             'p-value_alt': tfbs_info.get('p-value_alt'),
             'TF_alphag': tf_name,
@@ -163,7 +182,8 @@ def main():
     ).drop(columns=['_sort_q']).reset_index(drop=True)
 
     col_order = [
-        'rsID', 'max_PIP', 'TF_motif', 'TF_change', 'p-value_ref', 'p-value_alt',
+        'rsID', 'max_PIP', 'TF_motif', 'TF_change', 'motif_db',
+        'p-value_ref', 'p-value_alt',
         'TF_alphag', 'TF_alphag_K562_rna_tpm',
         'alphag_TF_chip_score', 'alphag_TF_chip_quantile',
     ]

@@ -67,7 +67,7 @@ def main():
     # Select and order columns
     col_order = [
         'rsID', 'max_PIP', 'Chromosome', 'Start', 'End', 'A1', 'A2',
-        'TF', 'TF_change', 'p-value_ref', 'p-value_alt', 'TF_K562_rna_tpm',
+        'TF', 'TF_change', 'motif_db', 'p-value_ref', 'p-value_alt', 'TF_K562_rna_tpm',
         'TargetGene', 'ABC.Score.FP', 'trait', 'PIP',
     ]
     out = affected[col_order].sort_values(

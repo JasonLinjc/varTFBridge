@@ -37,7 +37,7 @@ def load_var2tfbs(var2tfbs_path):
     """Load var2tfbs results, filter to affected TF changes."""
     var2tfbs = pd.read_csv(var2tfbs_path)
     var2tfbs = var2tfbs[var2tfbs['TF_change'] != 'Unchange'].reset_index(drop=True)
-    keep_cols = ['TF', 'p-value_ref', 'p-value_alt', 'rsID', 'foodie_id', 'TF_change']
+    keep_cols = ['TF', 'p-value_ref', 'p-value_alt', 'rsID', 'foodie_id', 'TF_change', 'motif_db']
     var2tfbs = var2tfbs[keep_cols]
     print(f'  var2tfbs: {var2tfbs["rsID"].nunique():,} variants, '
           f'{len(var2tfbs):,} rsID-TF pairs (affected only)')
@@ -175,7 +175,7 @@ def main():
     col_order = [
         'rsID', 'Chromosome', 'Position', 'REF', 'ALT', 'footprint_region',
         'trait', 'burden_p', 'driver_loo_p', 'driver_MAC',
-        'TF', 'TF_change', 'p-value_ref', 'p-value_alt', 'TF_K562_rna_tpm',
+        'TF', 'TF_change', 'motif_db', 'p-value_ref', 'p-value_alt', 'TF_K562_rna_tpm',
         'TargetGene', 'ABC.Score', 'ABC.Score.FP', 'distance', 'enhancer_class',
         'alphag_H3K27ac_score', 'alphag_H3K27ac_quantile',
         'alphag_ATAC_score', 'alphag_ATAC_quantile',

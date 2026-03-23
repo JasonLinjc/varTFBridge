@@ -3,6 +3,10 @@
 Rare variant VAR2TFBS: Identify driver rare variants from burden test
 leave-one-out analysis and predict their effects on TF binding sites.
 
+Supports two motif databases:
+  - jaspar: JASPAR MEME format. Deduplicates by TF name.
+  - h14core: HOCOMOCO v14 MEME format. Deduplicates by motif ID.
+
 Pipeline:
 1. Load burden test results per trait and find significant footprints (p < 5e-8)
 2. For each significant footprint, use leave-one-out (LOO) results to find the
@@ -16,7 +20,8 @@ Usage:
         --burden-dir data/burdentest_erythroids \
         --loo-file data/leaveoneout_results/K562.leave_one_out.all_traits.20251120.csv \
         --ref-genome data/reference/hg38.fa \
-        --jaspar-meme data/JASPAR_MEME/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt \
+        --meme-file data/JASPAR_MEME/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt \
+        --motif-db jaspar \
         --out-dir results/rarevar_var2tfbs_results
 """
 
@@ -316,10 +321,14 @@ def write_fasta(df, out_path, allele="ref"):
 # FIMO motif scanning (shared with comvar_var2tfbs.py)
 # ---------------------------------------------------------------------------
 
-def run_fimo(motifs, fasta_path, ext_bp, threshold=0.0001):
+def run_fimo(motifs, fasta_path, ext_bp, threshold=0.0001, db_type="jaspar"):
     """Run FIMO and post-process hits.
 
     Returns a DataFrame of hits where the variant falls within the motif.
+
+    db_type controls motif name parsing:
+      - "jaspar": "MA0001.1 ARNT" -> motif_id="MA0001.1+", motif_name="ARNT+"
+      - "h14core": "AHR.H14CORE.0.P.B" -> motif_id="AHR.H14CORE.0.P.B+", motif_name="AHR+"
     """
     hits = run_fimo_engine(motifs, fasta_path, threshold=threshold)
     dfs = [h for h in hits if not h.empty]
@@ -327,8 +336,12 @@ def run_fimo(motifs, fasta_path, ext_bp, threshold=0.0001):
         return pd.DataFrame()
 
     df = pd.concat(dfs, ignore_index=True)
-    df["motif_id"] = df["motif_name"].str.split(" ").str[0] + df["strand"]
-    df["motif_name"] = df["motif_name"].str.split(" ").str[1] + df["strand"]
+    if db_type == "h14core":
+        df["motif_id"] = df["motif_name"] + df["strand"]
+        df["motif_name"] = df["motif_name"].str.split(".").str[0] + df["strand"]
+    else:
+        df["motif_id"] = df["motif_name"].str.split(" ").str[0] + df["strand"]
+        df["motif_name"] = df["motif_name"].str.split(" ").str[1] + df["strand"]
     df["motif_info"] = (
         df["motif_id"] + "-" + df["motif_name"]
         + "_" + df["start"].astype(str)
@@ -383,27 +396,45 @@ def classify_tf_changes(ref_alt_df):
     return ref_alt_df
 
 
-def deduplicate_tf_hits(ref_alt_df):
-    """Keep only the best p-value per TF per variant."""
+def deduplicate_tf_hits(ref_alt_df, db_type="jaspar"):
+    """Keep only the best p-value per dedup key per variant.
+
+    Dedup key depends on db_type:
+      - "jaspar": by TF name (one row per TF per variant)
+      - "h14core": by motif_id (each PWM variant compared independently)
+    """
+    if db_type == "h14core":
+        dedup_key = "motif_id_stripped"
+        ref_alt_df = ref_alt_df.copy()
+        ref_alt_df["motif_id_stripped"] = (
+            ref_alt_df["motif_id_ref"]
+            .fillna(ref_alt_df["motif_id_alt"])
+            .str[:-1]
+        )
+    else:
+        dedup_key = "TF"
+
     results = []
     for rsid, var_tfbs in ref_alt_df.groupby("rsID"):
         foodie_id = var_tfbs["foodie_id"].iloc[0]
 
-        ref_cols = ["TF", "motif_name_ref", "motif_id_ref", "p-value_ref", "start_ref", "end_ref"]
+        ref_cols = [dedup_key, "TF", "motif_name_ref", "motif_id_ref", "p-value_ref", "start_ref", "end_ref"]
+        ref_cols = list(dict.fromkeys(c for c in ref_cols if c in var_tfbs.columns))
         var_ref = var_tfbs[ref_cols].dropna(subset=["p-value_ref"])
         if not var_ref.empty:
             var_ref = (
-                var_ref.sort_values(by=["TF", "p-value_ref"])
-                .drop_duplicates(subset=["TF"], keep="first")
+                var_ref.sort_values(by=[dedup_key, "p-value_ref"])
+                .drop_duplicates(subset=[dedup_key], keep="first")
                 .reset_index(drop=True)
             )
 
-        alt_cols = ["TF", "motif_name_alt", "motif_id_alt", "p-value_alt", "start_alt", "end_alt"]
+        alt_cols = [dedup_key, "TF", "motif_name_alt", "motif_id_alt", "p-value_alt", "start_alt", "end_alt"]
+        alt_cols = list(dict.fromkeys(c for c in alt_cols if c in var_tfbs.columns))
         var_alt = var_tfbs[alt_cols].dropna(subset=["p-value_alt"])
         if not var_alt.empty:
             var_alt = (
-                var_alt.sort_values(by=["TF", "p-value_alt"])
-                .drop_duplicates(subset=["TF"], keep="first")
+                var_alt.sort_values(by=[dedup_key, "p-value_alt"])
+                .drop_duplicates(subset=[dedup_key], keep="first")
                 .reset_index(drop=True)
             )
 
@@ -414,7 +445,8 @@ def deduplicate_tf_hits(ref_alt_df):
         elif var_alt.empty:
             merged = var_ref.copy()
         else:
-            merged = var_ref.merge(var_alt, on="TF", how="outer").reset_index(drop=True)
+            merge_on = list(dict.fromkeys([dedup_key, "TF"]))
+            merged = var_ref.merge(var_alt, on=merge_on, how="outer").reset_index(drop=True)
 
         merged["rsID"] = rsid
         merged["foodie_id"] = foodie_id
@@ -424,16 +456,18 @@ def deduplicate_tf_hits(ref_alt_df):
         return pd.DataFrame()
 
     deduped = pd.concat(results, ignore_index=True)
+    if "motif_id_stripped" in deduped.columns:
+        deduped = deduped.drop(columns=["motif_id_stripped"])
     deduped = classify_tf_changes(deduped)
     return deduped
 
 
-def var2tfbs(motifs, ref_fasta, alt_fasta, ext_bp, fimo_threshold=0.0001):
+def var2tfbs(motifs, ref_fasta, alt_fasta, ext_bp, fimo_threshold=0.0001, db_type="jaspar"):
     """Run FIMO on ref and alt FASTA, merge, and classify TF changes."""
     print("Running FIMO on ref sequences ...")
-    ref_hits = run_fimo(motifs, ref_fasta, ext_bp, threshold=fimo_threshold)
+    ref_hits = run_fimo(motifs, ref_fasta, ext_bp, threshold=fimo_threshold, db_type=db_type)
     print("Running FIMO on alt sequences ...")
-    alt_hits = run_fimo(motifs, alt_fasta, ext_bp, threshold=fimo_threshold)
+    alt_hits = run_fimo(motifs, alt_fasta, ext_bp, threshold=fimo_threshold, db_type=db_type)
 
     if ref_hits.empty and alt_hits.empty:
         return pd.DataFrame()
@@ -470,8 +504,11 @@ def var2tfbs(motifs, ref_fasta, alt_fasta, ext_bp, fimo_threshold=0.0001):
 
     ref_alt = classify_tf_changes(ref_alt)
 
-    print("Deduplicating: keeping best p-value per TF per variant ...")
-    ref_alt_corrected = deduplicate_tf_hits(ref_alt)
+    if db_type == "h14core":
+        print("Deduplicating: keeping best p-value per motif ID per variant ...")
+    else:
+        print("Deduplicating: keeping best p-value per TF per variant ...")
+    ref_alt_corrected = deduplicate_tf_hits(ref_alt, db_type=db_type)
 
     return ref_alt_corrected
 
@@ -493,10 +530,19 @@ def parse_args():
         help="Leave-one-out results CSV (all traits combined)",
     )
     p.add_argument("--ref-genome", required=True, help="Path to hg38.fa reference genome")
-    p.add_argument("--jaspar-meme", required=True, help="Path to JASPAR MEME motif file")
+    p.add_argument("--meme-file", required=True, help="Path to motif MEME file (JASPAR or H14CORE)")
+    p.add_argument(
+        "--motif-db", choices=["jaspar", "h14core"], default="jaspar",
+        help="Motif database type: jaspar or h14core (default: jaspar)",
+    )
     p.add_argument(
         "--out-dir", default="./results/rarevar_var2tfbs_results",
         help="Output directory (default: ./results/rarevar_var2tfbs_results)",
+    )
+    p.add_argument(
+        "--fasta-dir", default=None,
+        help="Directory for FASTA files (default: <out-dir>/fasta). "
+             "Use a shared path to avoid redundant extraction across databases.",
     )
     p.add_argument("--ext-bp", type=int, default=30, help="Sequence extension in bp (default: 30)")
     p.add_argument("--fimo-threshold", type=float, default=0.0001, help="FIMO p-value threshold (default: 0.0001)")
@@ -508,16 +554,19 @@ def parse_args():
 def main():
     args = parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
-    fasta_dir = os.path.join(args.out_dir, "fasta")
+    fasta_dir = args.fasta_dir if args.fasta_dir else os.path.join(args.out_dir, "fasta")
     os.makedirs(fasta_dir, exist_ok=True)
 
     total_steps = 4
 
-    print_header("Rare Variant VAR2TFBS Analysis")
+    db_type = args.motif_db
+    db_label = "H14CORE" if db_type == "h14core" else "JASPAR"
+
+    print_header(f"Rare Variant VAR2TFBS Analysis ({db_label})")
     print_info(f"Burden test dir: {args.burden_dir}")
     print_info(f"LOO file:        {args.loo_file}")
     print_info(f"Reference genome: {args.ref_genome}")
-    print_info(f"JASPAR motifs:   {args.jaspar_meme}")
+    print_info(f"Motif database:  {db_label} ({args.meme_file})")
     print_info(f"Significance:    p < {args.sig_threshold}")
     print_info(f"Min carrier:     MAC > {args.min_carrier}")
     print_info(f"Seq extension:   {args.ext_bp} bp")
@@ -541,31 +590,40 @@ def main():
     print_step(3, total_steps, "Extracting ref/alt sequences")
     bed_df = prepare_driver_bed(driver_df)
 
-    print_info("Loading reference genome ...")
-    seq_extractor = FastaStringExtractor(args.ref_genome)
-    print_info("Loading JASPAR motifs ...")
-    motifs = read_meme(args.jaspar_meme)
-
-    bed_df = extract_sequences(bed_df, seq_extractor, args.ext_bp)
-    bed_df = bed_df.drop_duplicates(subset=["seq_name"]).reset_index(drop=True)
-    seq_extractor.close()
-
     ref_fasta = os.path.join(fasta_dir, "K562_rarevar_ref_seqExt{ext}bp.fa".format(ext=args.ext_bp))
     alt_fasta = os.path.join(fasta_dir, "K562_rarevar_alt_seqExt{ext}bp.fa".format(ext=args.ext_bp))
-    write_fasta(bed_df, ref_fasta, allele="ref")
-    write_fasta(bed_df, alt_fasta, allele="alt")
-    print_success(f"Wrote {ref_fasta}")
-    print_success(f"Wrote {alt_fasta}")
+
+    if os.path.exists(ref_fasta) and os.path.getsize(ref_fasta) > 0 \
+       and os.path.exists(alt_fasta) and os.path.getsize(alt_fasta) > 0:
+        print_info(f"Reusing existing FASTA files:")
+        print_info(f"  {ref_fasta}")
+        print_info(f"  {alt_fasta}")
+    else:
+        print_info("Loading reference genome ...")
+        seq_extractor = FastaStringExtractor(args.ref_genome)
+
+        bed_df = extract_sequences(bed_df, seq_extractor, args.ext_bp)
+        bed_df = bed_df.drop_duplicates(subset=["seq_name"]).reset_index(drop=True)
+        seq_extractor.close()
+
+        write_fasta(bed_df, ref_fasta, allele="ref")
+        write_fasta(bed_df, alt_fasta, allele="alt")
+        print_success(f"Wrote {ref_fasta}")
+        print_success(f"Wrote {alt_fasta}")
+
+    print_info(f"Loading {db_label} motifs ...")
+    motifs = read_meme(args.meme_file)
 
     # Step 4: FIMO motif scanning + TF change classification
-    print_step(4, total_steps, "FIMO motif scanning + TF change classification")
-    result = var2tfbs(motifs, ref_fasta, alt_fasta, args.ext_bp, args.fimo_threshold)
+    print_step(4, total_steps, f"FIMO motif scanning + TF change classification ({db_label})")
+    result = var2tfbs(motifs, ref_fasta, alt_fasta, args.ext_bp, args.fimo_threshold, db_type=db_type)
 
     if result.empty:
         print_info("No motif hits found.")
         return
 
     result["cell"] = "K562"
+    result["motif_db"] = db_type
     out_path = os.path.join(args.out_dir, "K562_rarevar_var2tfbs.csv")
     result.to_csv(out_path, index=False)
 

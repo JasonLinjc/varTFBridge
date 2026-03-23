@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rare Variant Regulatory Discovery Report — K562</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 20px; background: #f5f5f5; }
+h1 { color: #2c3e50; border-bottom: 3px solid #8e44ad; padding-bottom: 10px; }
+h2 { color: #34495e; margin-top: 30px; }
+.summary-cards { display: flex; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+.card { padding: 15px 20px; border-radius: 8px; color: white; min-width: 140px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.card .count { font-size: 32px; font-weight: bold; }
+.card .label { font-size: 12px; margin-top: 4px; }
+.desc-box { background: #f3eeff; border-left: 4px solid #8e44ad; padding: 15px; margin: 15px 0; border-radius: 4px; font-size: 13px; line-height: 1.6; }
+table { border-collapse: collapse; width: 100%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+th { background: #2c3e50; color: white; padding: 6px 8px; font-size: 11px; position: sticky; top: 0; }
+td { padding: 5px 8px; border-bottom: 1px solid #ecf0f1; font-size: 11px; }
+tr:hover { background: #f0f7ff; }
+.section { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body>
+<div style="display:flex;align-items:center;gap:18px;margin-bottom:8px">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60">
+  <g transform="translate(18,30)">
+    <path d="M-10,-14 C-4,-8 4,-8 10,-14" stroke="#8e44ad" stroke-width="2.5" fill="none"/>
+    <path d="M-10,-7 C-4,-1 4,-1 10,-7" stroke="#8e44ad" stroke-width="2.5" fill="none"/>
+    <path d="M-10,0 C-4,6 4,6 10,0" stroke="#6c3483" stroke-width="2.5" fill="none"/>
+    <path d="M-10,7 C-4,13 4,13 10,7" stroke="#6c3483" stroke-width="2.5" fill="none"/>
+    <circle cx="0" cy="-3.5" r="3" fill="#f1c40f" stroke="#e67e22" stroke-width="1"/>
+  </g>
+  <text x="18" y="54" text-anchor="middle" font-size="8" font-family="Arial,sans-serif" fill="#555">Variant</text>
+  <line x1="34" y1="30" x2="62" y2="30" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrowG)"/>
+  <g transform="translate(82,30)">
+    <ellipse cx="0" cy="-2" rx="14" ry="12" fill="#3498db" opacity="0.15"/>
+    <text x="0" y="2" text-anchor="middle" font-size="13" font-weight="bold" font-family="Arial,sans-serif" fill="#2980b9">TF</text>
+  </g>
+  <text x="82" y="54" text-anchor="middle" font-size="8" font-family="Arial,sans-serif" fill="#555">Binding</text>
+  <line x1="100" y1="30" x2="128" y2="30" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrowG)"/>
+  <g transform="translate(152,28)">
+    <rect x="-16" y="-8" width="28" height="16" rx="3" fill="#27ae60" opacity="0.15"/>
+    <line x1="-12" y1="0" x2="10" y2="0" stroke="#27ae60" stroke-width="2.5"/>
+    <polygon points="10,-4 18,0 10,4" fill="#27ae60"/>
+    <rect x="-10" y="-3" width="6" height="6" rx="1" fill="#27ae60" opacity="0.5"/>
+    <rect x="0" y="-3" width="6" height="6" rx="1" fill="#27ae60" opacity="0.5"/>
+  </g>
+  <text x="152" y="54" text-anchor="middle" font-size="8" font-family="Arial,sans-serif" fill="#555">Gene</text>
+  <text x="200" y="22" font-size="11" font-weight="bold" font-family="Arial,sans-serif" fill="#2c3e50">var</text>
+  <text x="200" y="34" font-size="11" font-weight="bold" font-family="Arial,sans-serif" fill="#8e44ad">TF</text>
+  <text x="200" y="46" font-size="11" font-weight="bold" font-family="Arial,sans-serif" fill="#27ae60">Bridge</text>
+  <defs><marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7f8c8d"/></marker></defs>
+</svg>
+<div>
+<h1 style="margin:0">Rare Variant Regulatory Discovery Report</h1>
+<p style="color:#555;margin:4px 0 0 0;font-size:13px">Systematic ranking of 19 rare driver variants from burden test leave-one-out analysis.
+Combines burden test strength, TF binding changes, common variant co-localization, ChIP-seq evidence,
+AlphaGenome predictions, pathway membership, and literature novelty.</p>
+</div>
+</div>
+
+<div class="summary-cards">
+<div class="card" style="background:#3498db"><div class="count">19</div><div class="label">Total Variants</div></div>
+<div class="card" style="background:#27ae60"><div class="count">0</div><div class="label">Known</div></div>
+<div class="card" style="background:#f39c12"><div class="count">9</div><div class="label">Partially Known</div></div>
+<div class="card" style="background:#e74c3c"><div class="count">10</div><div class="label">Novel</div></div>
+<div class="card" style="background:#8e44ad"><div class="count">8</div><div class="label">With Common Vars</div></div>
+<div class="card" style="background:#2980b9"><div class="count">9(6)</div><div class="label">GTEx eQTL (conc.)</div></div>
+<div class="card" style="background:#16a085"><div class="count">2(1)</div><div class="label">Open Targets (conc.)</div></div>
+<div class="card" style="background:#7f8c8d"><div class="count">7.6</div><div class="label">Mean Score</div></div>
+</div>
+
+<div class="desc-box">
+<strong>Discovery score (0-17.0):</strong> Burden test signal (0-3) + LOO driver strength (0-1) + TF change type (0-2) +
+multi-trait pleiotropy (0-2) + ABC score (0-1) + AlphaGenome H3K27ac/ATAC (0-0.5) +
+common variant concordance (0-2) + ChIP evidence (0-1) + CRISPR (0-1.5) + GTEx eQTL (0-1.5) + Open Targets (0-1)<br>
+<strong>Novelty:</strong> Known = TF&rarr;Gene in literature; Partially Known = gene in erythroid pathway but TF link uncharacterized;
+Novel = neither established<br>
+<strong>Common variant concordance:</strong> +1.0 if GWFM credible variant inside the footprint,
++0.5 if nearby (&le;500bp), +0.5 if same target gene, +0.5 if same functional TF<br>
+<strong>GTEx eQTL:</strong> +1.0 if gene concordant, +0.25 if nearby only, +0.25 Whole Blood, +0.25 &ge;3 tissues<br>
+<strong>Open Targets:</strong> +0.5 if L2G gene concordant, +0.25 if nearby only, +0.5&times;L2G score
+</div>
+
+<div id="plot-scatter" style="height:500px"></div>
+
+<div class="section">
+<h2>All Candidates (Ranked by Discovery Score)</h2>
+<p style="color:#555;font-size:13px">All 19 rare driver variants ranked by evidence strength.</p>
+<div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#1 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:180725:G:C</strong> &rarr; <strong style="font-size:15px">HBQ1</strong>
+&nbsp;|&nbsp; Dist=0.1kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=4.69e-43 &nbsp;|&nbsp; LOO_p=0.022 &nbsp;|&nbsp; MAC=261 &nbsp;|&nbsp; 5 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">10.5</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">EGR3</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">EGR3=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF11</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">KLF11=1.3</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF12</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">KLF12=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF16</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">KLF16=3.3</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">PATZ1</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">PATZ1=0.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">SP2</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">SP2=1.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">SP3</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">SP3=4.4</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP8</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">SP8=1.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP9</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">SP9=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF148</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZNF148=1.9</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ZNF257</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZNF257=1.3</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ZNF281</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZNF281=2.3</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ZNF460</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZNF460=3.7</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.20, ATAC=0.98, TF ChIP: KLF16(Create,Q=0.99); ZNF148(Create,Q=0.98); ZNF281(Create,Q=0.98); ZNF148(Create,Q=0.98); KLF16(Create,Q=0.98); ZNF281(Create,Q=0.96)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 1 credible set var(s) nearby (146bp): rs11863726(PIP=0.979,146bp); traits: HC, LP, MCH, MCHC, MCV</span><br>
+<span style="font-size:11px;color:#2980b9"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 270bp away, 1 tissue(s), genes: HBQ1; max_PIP=0.022; CONCORDANT (HBQ1)</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (23 TFs, C=Clustered E2/3/4=ENCODE): ADNP(C=-,E2=-,E3=42.5,E4=-); AGO1(C=1000,E2=-,E3=6.5,E4=-); CTCF(C=1000,E2=-,E3=-,E4=-); CTCFL(C=-,E2=14.8,E3=-,E4=-); E2F6(C=294,E2=30.0,E3=-,E4=-)...</span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No overlap</span><br>
+<span style="font-size:11px;color:#777">HBQ1 in pathway (GOCC_HAPTOGLOBIN_HEMOGLOBIN_COMPLEX); TF link uncharacterized</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#2 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:234778:C:G</strong> &rarr; <strong style="font-size:15px">FAM234A</strong>
+&nbsp;|&nbsp; Dist=0.1kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=1.47e-98 &nbsp;|&nbsp; LOO_p=0.001 &nbsp;|&nbsp; MAC=543 &nbsp;|&nbsp; 8 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">10.1</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">EGR1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">EGR1=3.0</td><td style="color:#27ae60">C:1000,E2:126.5</td></tr><tr><td style="font-weight:bold">EGR2</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">EGR2=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">EGR3</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">EGR3=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">EGR4</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">EGR4=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ELK1</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ELK1=4.8</td><td style="color:#27ae60">C:579</td></tr><tr><td style="font-weight:bold">ELK3</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">ELK3=0.5</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ELK4</td><td style="color:#f39c12">Increase</td><td style="color:#27ae60">ELK4=1.2</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ERF</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ERF=3.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ETS1</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">ETS1=0.0</td><td style="color:#27ae60">C:552,E2:30.0</td></tr><tr><td style="font-weight:bold">ETS2</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ETS2=2.6</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ETV2</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">ETV2=0.6</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ETV3</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">ETV3=0.9</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ETV4</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ETV4=7.9</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ETV5</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ETV5=1.8</td><td style="color:#27ae60">E4:25.5</td></tr><tr><td style="font-weight:bold">ETV6</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">ETV6=0.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ETV7</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">ETV7=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">FEV</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">FEV=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">FLI1</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">FLI1=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF14</td><td style="color:#e74c3c">Disrupt</td><td style="color:#999">N/A</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF16</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">KLF16=3.3</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">KLF3</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">KLF3=2.6</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">PATZ1</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">PATZ1=0.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">SP1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">SP1=4.3</td><td style="color:#27ae60">C:465</td></tr><tr><td style="font-weight:bold">SP2</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">SP2=1.7</td><td style="color:#27ae60">E2:16.9</td></tr><tr><td style="font-weight:bold">SP3</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">SP3=4.4</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">WT1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">WT1=2.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZBED4</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZBED4=1.8</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZBTB11</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZBTB11=3.6</td><td style="color:#27ae60">C:79</td></tr><tr><td style="font-weight:bold">ZBTB7A</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZBTB7A=2.1</td><td style="color:#27ae60">C:897,E2:64.3</td></tr><tr><td style="font-weight:bold">ZNF140</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ZNF140=0.5</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ZNF281</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZNF281=2.3</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.58, ATAC=0.09, TF ChIP: ETS1(Create,Q=1.00); ETV5(Create,Q=1.00); EGR1(Disrupt,Q=1.00); SP1(Disrupt,Q=1.00); ZBTB11(Create,Q=1.00); SP1(Disrupt,Q=1.00); ZBTB11(Create,Q=1.00); ETV6(Decrease,Q=1.00); ZBTB7A(Create,Q=1.00); EGR1(Disrupt,Q=-0.99); ZNF281(Disrupt,Q=0.99); ZBTB11(Create,Q=0.99); ZBTB11(Create,Q=0.99); KLF16(Create,Q=0.99); KLF16(Create,Q=-0.98); SP1(Disrupt,Q=0.98); ZNF281(Disrupt,Q=-0.97); SP1(Disrupt,Q=0.93); ETV6(Decrease,Q=0.85); ETV5(Create,Q=0.85); ZBTB7A(Create,Q=-0.84); ETS1(Create,Q=0.49)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (110 TFs, C=Clustered E2/3/4=ENCODE): ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=144,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-); BCOR(C=312,E2=-,E3=18.6,E4=-); BHLHE40(C=1000,E2=67.0,E3=-,E4=-)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> EGR1(Disrupt)[clustered:EGR1(1000),ENCODE2:EGR1(126.5)]; ELK1(Create)[clustered:ELK1(579)]; ETS1(Create)[clustered:ETS1(552),ENCODE2:ETS1(30.0)]; ETV5(Create)[ENCODE4:ETV5(25.5)]; SP1(Disrupt)[clustered:SP1(465)]; SP2(Disrupt)[ENCODE2:SP2(16.9)]; ZBTB11(Create)[clustered:ZBTB11(79)]; ZBTB7A(Create)[clustered:ZBTB7A(897),ENCODE2:ZBTB7A(64.3)]</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for FAM234A; potential novel target</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#3 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:234810:C:T</strong> &rarr; <strong style="font-size:15px">FAM234A</strong>
+&nbsp;|&nbsp; Dist=0.1kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=1.78e-90 &nbsp;|&nbsp; LOO_p=0.027 &nbsp;|&nbsp; MAC=491 &nbsp;|&nbsp; 6 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">9.9</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">CREB3L4</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">CREB3L4=0.7</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">CTCF</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">CTCF=5.1</td><td style="color:#27ae60">C:878</td></tr><tr><td style="font-weight:bold">CTCFL</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">CTCFL=20.8</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ELK1::SREBF2</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">ELK1=4.8,SREBF2=4.8</td><td style="color:#27ae60">C:579</td></tr><tr><td style="font-weight:bold">FOSL1::JUND</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">FOSL1=2.5,JUND=34.0</td><td style="color:#27ae60">C:438,E2:36.8</td></tr><tr><td style="font-weight:bold">FOSL2::JUN</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">FOSL2=0.2,JUN=5.4</td><td style="color:#27ae60">C:296</td></tr><tr><td style="font-weight:bold">PLAG1</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">PLAG1=0.2</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.92, ATAC=0.65, TF ChIP: CTCF(Decrease,Q=0.99); CTCF(Decrease,Q=0.96)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#5dade2"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 489bp away, 1 tissue(s), genes: HBQ1; max_PIP=0.035</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (105 TFs, C=Clustered E2/3/4=ENCODE): ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=144,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-); BCOR(C=312,E2=-,E3=18.6,E4=-); BHLHE40(C=1000,E2=67.0,E3=-,E4=-)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> CTCF(Decrease)[clustered:CTCF(878)]; ELK1::SREBF2(Decrease)[clustered:ELK1(579)]; FOSL1::JUND(Disrupt)[clustered:JUND(438),ENCODE2:JUND(36.8)]; FOSL2::JUN(Disrupt)[clustered:JUN(296)]</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for FAM234A; potential novel target</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#4 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:234850:G:C</strong> &rarr; <strong style="font-size:15px">FAM234A</strong>
+&nbsp;|&nbsp; Dist=0.1kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=2.25e-76 &nbsp;|&nbsp; LOO_p=0.180 &nbsp;|&nbsp; MAC=611 &nbsp;|&nbsp; 6 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">9.8</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">ETV2::FIGLA</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ETV2=0.6,FIGLA=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ETV5::FIGLA</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ETV5=1.8,FIGLA=0.0</td><td style="color:#27ae60">E4:21.1</td></tr><tr><td style="font-weight:bold">NHLH2</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">NHLH2=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">PRDM9</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">PRDM9=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">TFAP4::ETV1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">TFAP4=5.3,ETV1=0.7</td><td style="color:#27ae60">E4:79.2</td></tr><tr><td style="font-weight:bold">ZFX</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZFX=1.5</td><td style="color:#27ae60">E4:394.3</td></tr><tr><td style="font-weight:bold">ZNF460</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZNF460=3.7</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF93</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">ZNF93=1.5</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.75, ATAC=0.34, TF ChIP: ZFX(Disrupt,Q=1.00); ZFX(Disrupt,Q=-0.69)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#5dade2"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 449bp away, 1 tissue(s), genes: HBQ1; max_PIP=0.035</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (99 TFs, C=Clustered E2/3/4=ENCODE): ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=-,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-); BHLHE40(C=1000,E2=67.0,E3=-,E4=-); CBX1(C=660,E2=-,E3=34.9,E4=-)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> ETV5::FIGLA(Disrupt)[ENCODE4:ETV5(21.1)]; TFAP4::ETV1(Disrupt)[ENCODE4:TFAP4(79.2)]; ZFX(Disrupt)[ENCODE4:ZFX(394.3)]</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for FAM234A; potential novel target</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#5 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:173004:AGAGGT:A</strong> &rarr; <strong style="font-size:15px">HBA2</strong>
+&nbsp;|&nbsp; Dist=0.2kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=2.70e-38 &nbsp;|&nbsp; LOO_p=0.015 &nbsp;|&nbsp; MAC=53 &nbsp;|&nbsp; 6 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">8.7</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">RARA</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">RARA=1.4</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZKSCAN5</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZKSCAN5=1.0</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.96, ATAC=-0.87</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (0 TFs, C=Clustered E2/3/4=ENCODE): </span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No ChIP data</span><br>
+<span style="font-size:11px;color:#777">HBA2 is known erythroid gene; TF link uncharacterized</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#6 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:145021:C:T</strong> &rarr; <strong style="font-size:15px">HBZ</strong>
+&nbsp;|&nbsp; Dist=7.8kb &nbsp;|&nbsp; intergenic
+&nbsp;|&nbsp; burden_p=4.68e-14 &nbsp;|&nbsp; LOO_p=0.056 &nbsp;|&nbsp; MAC=719 &nbsp;|&nbsp; 4 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">8.6</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">EWSR1-FLI1</td><td style="color:#e74c3c">Create</td><td style="color:#999">N/A</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">HNF4A</td><td style="color:#f39c12">Increase</td><td style="color:#e74c3c">HNF4A=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">HNF4G</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">HNF4G=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">NR1H2::RXRA</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">NR1H2=9.2,RXRA=2.0</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">NR2C2</td><td style="color:#f39c12">Increase</td><td style="color:#27ae60">NR2C2=1.4</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">NR2F1</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">NR2F1=0.0</td><td style="color:#27ae60">C:148,E3:43.7</td></tr><tr><td style="font-weight:bold">NR2F6</td><td style="color:#f39c12">Increase</td><td style="color:#27ae60">NR2F6=22.2</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">NR4A1</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">NR4A1=0.1</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">PPARD</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">PPARD=0.8</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">PPARG::RXRA</td><td style="color:#f39c12">Increase</td><td style="color:#27ae60">PPARG=0.0,RXRA=2.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">RXRA</td><td style="color:#f39c12">Increase</td><td style="color:#27ae60">RXRA=2.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">RXRB</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">RXRB=2.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">RXRG</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">RXRG=0.0</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.96, ATAC=0.96, TF ChIP: NR4A1(Create,Q=1.00); NR2F6(Increase,Q=1.00); NR2F1(Create,Q=0.99); NR2C2(Increase,Q=0.99); NR2F1(Create,Q=0.99); NR2C2(Increase,Q=0.98); NR2C2(Increase,Q=0.98); NR2F6(Increase,Q=0.98); NR4A1(Create,Q=0.95); NR2C2(Increase,Q=0.94)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.055</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 1 credible set var(s) nearby (352bp): rs9652781(PIP=0.105,352bp); traits: MSCV</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>CRISPR:</strong> HBZ(ES=-0.222,p=1.2e-04,Gasperini2019)</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (109 TFs, C=Clustered E2/3/4=ENCODE): ADNP(C=-,E2=-,E3=81.4,E4=-); ARID1B(C=440,E2=-,E3=408.7,E4=-); ARNT(C=631,E2=-,E3=76.7,E4=-); ATF2(C=63,E2=-,E3=-,E4=-); ATF3(C=190,E2=-,E3=-,E4=-)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> NR2F1(Create)[clustered:NR2F1(148),ENCODE3:NR2F1(43.7)]</span><br>
+<span style="font-size:11px;color:#777">HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF link uncharacterized</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#7 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:589115:G:A</strong> &rarr; <strong style="font-size:15px">RAB40C</strong>
+&nbsp;|&nbsp; Dist=0.5kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=5.84e-18 &nbsp;|&nbsp; LOO_p=0.023 &nbsp;|&nbsp; MAC=256 &nbsp;|&nbsp; 3 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">8.6</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">EPAS1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">EPAS1=0.3</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.76, ATAC=0.57</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#2980b9"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 74bp away, 4 tissue(s), genes: RAB40C, WFIKKN1; max_PIP=0.089; CONCORDANT (RAB40C)</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (104 TFs, C=Clustered E2/3/4=ENCODE): AFF4(C=-,E2=-,E3=-,E4=39.8); AGO1(C=1000,E2=-,E3=61.3,E4=-); ARID4B(C=-,E2=-,E3=-,E4=59.4); ATF3(C=-,E2=-,E3=-,E4=56.6); ATF6(C=-,E2=-,E3=-,E4=33.1)...</span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No overlap</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for RAB40C; potential novel target</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#8 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr7:134316632:C:T</strong> &rarr; <strong style="font-size:15px">SLC35B4</strong>
+&nbsp;|&nbsp; Dist=0.2kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=5.31e-09 &nbsp;|&nbsp; LOO_p=0.000 &nbsp;|&nbsp; MAC=11 &nbsp;|&nbsp; 2 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">8.5</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">EWSR1-FLI1</td><td style="color:#f39c12">Increase</td><td style="color:#999">N/A</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">KLF1=41.6</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">KLF10</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">KLF10=1.5</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">KLF12</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF12=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF14</td><td style="color:#f39c12">Decrease</td><td style="color:#999">N/A</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF15</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">KLF15=0.9</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF16</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">KLF16=3.3</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">KLF2</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF2=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF4</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF4=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF5</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">KLF5=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF6</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF6=0.9</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">KLF7</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF7=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">PATZ1</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">PATZ1=0.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">PRDM9</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">PRDM9=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP1</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">SP1=4.3</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">SP2</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">SP2=1.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">SP3</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">SP3=4.4</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP4</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">SP4=0.7</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP9</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">SP9=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">TFDP1</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">TFDP1=7.1</td><td style="color:#27ae60">E4:114.3</td></tr><tr><td style="font-weight:bold">ZBED4</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZBED4=1.8</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF148</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZNF148=1.9</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.96, ATAC=-0.94, TF ChIP: TFDP1(Create,Q=1.00); SP1(Decrease,Q=0.99); TFDP1(Create,Q=0.99); SP1(Decrease,Q=-0.99); SP1(Decrease,Q=0.99); ZNF148(Disrupt,Q=-0.98); KLF16(Disrupt,Q=-0.98); SP1(Decrease,Q=-0.98); KLF16(Disrupt,Q=0.96); ZNF148(Disrupt,Q=0.91); TFDP1(Create,Q=-0.88); TFDP1(Create,Q=-0.66)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 1 credible set var(s) nearby (485bp): rs1646724(PIP=0.175,485bp); traits: MCH, MCV, RBC</span><br>
+<span style="font-size:11px;color:#2980b9"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 490bp away, 3 tissue(s), genes: LRGUK, SLC35B4; max_PIP=0.210; CONCORDANT (SLC35B4)</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (100 TFs, C=Clustered E2/3/4=ENCODE): AFF4(C=-,E2=-,E3=-,E4=65.8); AGO1(C=381,E2=-,E3=34.7,E4=-); ARID1B(C=-,E2=-,E3=64.6,E4=-); ARID3B(C=-,E2=-,E3=-,E4=40.9); ARID4B(C=-,E2=-,E3=-,E4=111.2)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> TFDP1(Create)[ENCODE4:TFDP1(114.3)]</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for SLC35B4; potential novel target</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#9 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:622306:C:CG</strong> &rarr; <strong style="font-size:15px">WFIKKN1</strong>
+&nbsp;|&nbsp; Dist=8.6kb &nbsp;|&nbsp; genic
+&nbsp;|&nbsp; burden_p=1.10e-16 &nbsp;|&nbsp; LOO_p=0.000 &nbsp;|&nbsp; MAC=182 &nbsp;|&nbsp; 3 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">8.0</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">CTCF</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">CTCF=5.1</td><td style="color:#27ae60">C:612,E2:112.7</td></tr><tr><td style="font-weight:bold">EGR1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">EGR1=3.0</td><td style="color:#27ae60">C:561,E2:77.1</td></tr><tr><td style="font-weight:bold">GLIS2</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">GLIS2=0.2</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF320</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ZNF320=0.9</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF701</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">ZNF701=0.8</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF740</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZNF740=1.5</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-1.00, ATAC=-1.00, TF ChIP: CTCF(Decrease,Q=-1.00); EGR1(Disrupt,Q=0.99); EGR1(Disrupt,Q=-0.99); ZNF740(Create,Q=0.98); ZNF740(Create,Q=0.98); CTCF(Decrease,Q=0.98); ZNF740(Create,Q=-0.84); ZNF740(Create,Q=-0.71)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.064</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#2980b9"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 267bp away, 5 tissue(s), genes: PIGQ, RAB40C; 320bp away, 6 tissue(s), genes: PIGQ, RAB40C, WFIKKN1; 492bp away, 1 tissue(s), genes: RAB40C; max_PIP=0.084; CONCORDANT (WFIKKN1)</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (93 TFs, C=Clustered E2/3/4=ENCODE): ARID1B(C=165,E2=-,E3=166.4,E4=-); ARID4B(C=-,E2=-,E3=-,E4=43.2); ATF3(C=-,E2=-,E3=-,E4=56.5); ATF6(C=-,E2=-,E3=-,E4=28.2); ATF7(C=207,E2=-,E3=110.6,E4=-)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> CTCF(Decrease)[clustered:CTCF(612),ENCODE2:CTCF(112.7)]; EGR1(Disrupt)[clustered:EGR1(561),ENCODE2:EGR1(77.1)]</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for WFIKKN1; potential novel target</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#10 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr19:40807065:G:T</strong> &rarr; <strong style="font-size:15px">EGLN2</strong>
+&nbsp;|&nbsp; Dist=7.6kb &nbsp;|&nbsp; genic
+&nbsp;|&nbsp; burden_p=3.50e-11 &nbsp;|&nbsp; LOO_p=0.504 &nbsp;|&nbsp; MAC=853 &nbsp;|&nbsp; 2 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">7.6</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">CTCF</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">CTCF=5.1</td><td style="color:#27ae60">C:1000,E2:187.3</td></tr><tr><td style="font-weight:bold">ZNF701</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">ZNF701=0.8</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-1.00, ATAC=-1.00, TF ChIP: CTCF(Decrease,Q=-1.00); CTCF(Decrease,Q=1.00)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.035</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 1 credible set var(s) nearby (343bp): rs76443752(PIP=0.207,343bp); traits: HC, HP, RBC</span><br>
+<span style="font-size:11px;color:#2980b9"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 231bp away, 2 tissue(s), genes: EGLN2; max_PIP=0.176; CONCORDANT (EGLN2)</span><br>
+<span style="font-size:11px;color:#16a085"><strong>Open Targets:</strong> 1 OT variant(s): rs76403165; L2G=EGLN2(0.24); CONCORDANT (EGLN2); 1 trait(s)</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (74 TFs, C=Clustered E2/3/4=ENCODE): ARNT(C=288,E2=-,E3=43.6,E4=-); ATF7(C=697,E2=-,E3=371.2,E4=-); BHLHE40(C=722,E2=24.6,E3=-,E4=-); CBX1(C=533,E2=-,E3=28.2,E4=-); CREB1(C=-,E2=-,E3=-,E4=102.3)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> CTCF(Decrease)[clustered:CTCF(1000),ENCODE2:CTCF(187.3)]</span><br>
+<span style="font-size:11px;color:#777">EGLN2 in pathway (GOMF_IRON_ION_BINDING); TF link uncharacterized</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#11 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr6:27132003:G:A</strong> &rarr; <strong style="font-size:15px">HIST1H2BJ</strong>
+&nbsp;|&nbsp; Dist=0.6kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=5.24e-17 &nbsp;|&nbsp; LOO_p=0.706 &nbsp;|&nbsp; MAC=609 &nbsp;|&nbsp; 3 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">7.5</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">EGR1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">EGR1=3.0</td><td style="color:#27ae60">C:176,E2:30.2</td></tr><tr><td style="font-weight:bold">KLF15</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF15=0.9</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP2</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">SP2=1.7</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.72, ATAC=-0.74, TF ChIP: EGR1(Disrupt,Q=0.97); EGR1(Disrupt,Q=-0.96)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 1 credible set var(s) nearby (307bp): rs41269245(PIP=0.142,307bp); traits: MCV</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (142 TFs, C=Clustered E2/3/4=ENCODE): AFF4(C=-,E2=-,E3=-,E4=45.6); ARID3A(C=553,E2=30.1,E3=-,E4=-); ASH1L(C=274,E2=-,E3=137.4,E4=-); BCLAF1(C=-,E2=39.3,E3=-,E4=-); BMI1(C=302,E2=-,E3=22.6,E4=-)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> EGR1(Disrupt)[clustered:EGR1(176),ENCODE2:EGR1(30.2)]</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for HIST1H2BJ; potential novel target</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#12 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr11:3379262:G:GC</strong> &rarr; <strong style="font-size:15px">ZNF195</strong>
+&nbsp;|&nbsp; Dist=0.0kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=1.55e-07 &nbsp;|&nbsp; LOO_p=0.022 &nbsp;|&nbsp; MAC=181 &nbsp;|&nbsp; 1 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">7.4</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">EGR1</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">EGR1=3.0</td><td style="color:#27ae60">C:578,E2:76.4</td></tr><tr><td style="font-weight:bold">EGR2</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">EGR2=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">EGR3</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">EGR3=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">EGR4</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">EGR4=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF11</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">KLF11=1.3</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF16</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">KLF16=3.3</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">KLF5</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF5=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">KLF9</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">KLF9=2.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">PATZ1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">PATZ1=0.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">PRDM9</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">PRDM9=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP3</td><td style="color:#f39c12">Decrease</td><td style="color:#27ae60">SP3=4.4</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">SP9</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">SP9=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">WT1</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">WT1=2.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZBED4</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZBED4=1.8</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF460</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZNF460=3.7</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZSCAN31</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">ZSCAN31=0.7</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.92, ATAC=0.90, TF ChIP: EGR1(Create,Q=0.99); KLF16(Decrease,Q=0.99); EGR1(Create,Q=0.98); KLF16(Decrease,Q=0.97)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#2980b9"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 360bp away, 1 tissue(s), genes: ZNF195; max_PIP=0.981; CONCORDANT (ZNF195)</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (143 TFs, C=Clustered E2/3/4=ENCODE): AFF1(C=87,E2=-,E3=70.7,E4=-); AFF4(C=-,E2=-,E3=-,E4=57.0); ARID1B(C=109,E2=-,E3=50.8,E4=-); ARID3A(C=706,E2=30.8,E3=-,E4=-); ARID4B(C=-,E2=-,E3=-,E4=83.6)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> EGR1(Create)[clustered:EGR1(578),ENCODE2:EGR1(76.4)]</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for ZNF195; potential novel target</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#13 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:88810611:G:A</strong> &rarr; <strong style="font-size:15px">APRT</strong>
+&nbsp;|&nbsp; Dist=1.4kb &nbsp;|&nbsp; genic
+&nbsp;|&nbsp; burden_p=4.83e-14 &nbsp;|&nbsp; LOO_p=0.211 &nbsp;|&nbsp; MAC=486 &nbsp;|&nbsp; 6 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">6.9</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">ZNF324</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">ZNF324=2.1</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.61, ATAC=-0.89</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.080</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 3 credible set var(s) nearby (5bp): rs150156607(PIP=0.104,123bp), rs8191487(PIP=0.116,5bp), rs8191489(PIP=0.105,343bp); traits: HC, MCH, MSCV, RBC</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (36 TFs, C=Clustered E2/3/4=ENCODE): AGO1(C=1000,E2=-,E3=75.3,E4=-); ARID4B(C=-,E2=-,E3=-,E4=42.4); ATF7(C=94,E2=-,E3=50.0,E4=-); C11orf30(C=150,E2=-,E3=99.0,E4=-); CREM(C=206,E2=-,E3=28.1,E4=-)...</span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No overlap</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for APRT; potential novel target</span>
+</div><div style="background:#fff5f5;border-left:4px solid #e74c3c;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#e74c3c;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#14 Novel</span>
+<br><strong style="font-size:15px">DRAGEN:chr6:139518262:G:A</strong> &rarr; <strong style="font-size:15px">LINC01625</strong>
+&nbsp;|&nbsp; Dist=43.9kb &nbsp;|&nbsp; intergenic
+&nbsp;|&nbsp; burden_p=7.23e-11 &nbsp;|&nbsp; LOO_p=0.735 &nbsp;|&nbsp; MAC=767 &nbsp;|&nbsp; 5 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">6.9</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">ESR1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ESR1=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ESR2</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ESR2=0.3</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">THRB</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">THRB=0.8</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.63, ATAC=0.88</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.092</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 5 credible set var(s) nearby (19bp): rs56822174(PIP=0.320,45bp), rs608662(PIP=0.115,40bp), rs61286700(PIP=0.142,108bp), rs643381(PIP=0.152,19bp), rs9376427(PIP=0.123,42bp); traits: HLSRP, MSCV, RBC, RBCDW; SAME gene (LINC01625)</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#1abc9c"><strong>Open Targets:</strong> 2 OT variant(s): rs589235, rs643381; L2G=CITED2(0.52); 17 trait(s)</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (46 TFs, C=Clustered E2/3/4=ENCODE): ADNP(C=-,E2=-,E3=147.1,E4=-); ATF4(C=-,E2=-,E3=-,E4=42.8); CBFA2T3(C=152,E2=-,E3=213.6,E4=-); CEBPB(C=756,E2=-,E3=386.9,E4=-); CEBPG(C=-,E2=-,E3=-,E4=103.5)...</span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No overlap</span><br>
+<span style="font-size:11px;color:#777">No known erythroid role for LINC01625; potential novel target</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#15 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr14:63543502:G:A</strong> &rarr; <strong style="font-size:15px">PPP2R5E</strong>
+&nbsp;|&nbsp; Dist=0.1kb &nbsp;|&nbsp; promoter
+&nbsp;|&nbsp; burden_p=2.59e-07 &nbsp;|&nbsp; LOO_p=0.069 &nbsp;|&nbsp; MAC=86 &nbsp;|&nbsp; 1 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">6.8</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">E2F1</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">E2F1=4.5</td><td style="color:#27ae60">C:138</td></tr><tr><td style="font-weight:bold">E2F7</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">E2F7=0.7</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">E2F8</td><td style="color:#e74c3c">Create</td><td style="color:#27ae60">E2F8=1.4</td><td style="color:#27ae60">C:271,E3:74.8</td></tr><tr><td style="font-weight:bold">ZIC5</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ZIC5=0.4</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZNF93</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZNF93=1.5</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.73, ATAC=-0.02, TF ChIP: E2F1(Create,Q=1.00); E2F8(Create,Q=1.00); E2F1(Create,Q=1.00); E2F1(Create,Q=0.94); E2F8(Create,Q=0.76); E2F1(Create,Q=0.67)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=1.000</span><br>
+<span style="font-size:11px;color:#8e44ad"><strong>GWFM credible set:</strong> 1 credible set var(s) nearby (326bp): rs189374035(PIP=0.164,326bp); traits: HP, RBC</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (81 TFs, C=Clustered E2/3/4=ENCODE): ASH1L(C=788,E2=-,E3=394.3,E4=-); ATF7(C=181,E2=-,E3=96.4,E4=-); C11orf30(C=176,E2=-,E3=116.4,E4=-); CC2D1A(C=219,E2=-,E3=41.8,E4=-); CEBPZ(C=-,E2=-,E3=23.6,E4=-)...</span><br>
+<span style="font-size:11px;color:#27ae60"><strong>ChIP-confirmed TFBS:</strong> E2F1(Create)[clustered:E2F1(138)]; E2F8(Create)[clustered:E2F8(271),ENCODE3:E2F8(74.8)]</span><br>
+<span style="font-size:11px;color:#777">PPP2R5E in pathway (REACTOME_PLATELET_HOMEOSTASIS); TF link uncharacterized</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#16 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:318854:T:C</strong> &rarr; <strong style="font-size:15px">PDIA2</strong>
+&nbsp;|&nbsp; Dist=35.8kb &nbsp;|&nbsp; genic
+&nbsp;|&nbsp; burden_p=1.60e-19 &nbsp;|&nbsp; LOO_p=0.046 &nbsp;|&nbsp; MAC=238 &nbsp;|&nbsp; 4 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">5.9</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">PLAGL2</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">PLAGL2=0.9</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">ZFX</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">ZFX=1.5</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.22, ATAC=0.07, TF ChIP: ZFX(Disrupt,Q=0.94); ZFX(Disrupt,Q=-0.72)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.012</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#5dade2"><strong>GTEx eQTL:</strong> Nearby eQTL(s): 131bp away, 1 tissue(s), genes: TMEM8A; 284bp away, 1 tissue(s), genes: AXIN1; max_PIP=0.016</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (4 TFs, C=Clustered E2/3/4=ENCODE): CTCF(C=1000,E2=90.7,E3=-,E4=-); RAD21(C=-,E2=-,E3=-,E4=59.3); RBM22(C=567,E2=-,E3=34.1,E4=-); ZBTB33(C=799,E2=-,E3=-,E4=310.7)</span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No overlap</span><br>
+<span style="font-size:11px;color:#777">PDIA2 in pathway (GOBP_PLATELET_ACTIVATION); TF link uncharacterized</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#17 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr8:41792615:C:T</strong> &rarr; <strong style="font-size:15px">ANK1</strong>
+&nbsp;|&nbsp; Dist=5.2kb &nbsp;|&nbsp; genic
+&nbsp;|&nbsp; burden_p=4.01e-08 &nbsp;|&nbsp; LOO_p=0.164 &nbsp;|&nbsp; MAC=795 &nbsp;|&nbsp; 1 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">5.0</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">KLF15</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">KLF15=0.9</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">PATZ1</td><td style="color:#f39c12">Decrease</td><td style="color:#e74c3c">PATZ1=0.7</td><td style="color:#e67e22">no overlap</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.92, ATAC=-0.44</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.205</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (137 TFs, C=Clustered E2/3/4=ENCODE): AFF1(C=114,E2=-,E3=92.2,E4=-); ARID1B(C=844,E2=-,E3=789.9,E4=-); ARID3A(C=919,E2=41.7,E3=-,E4=-); ARID4B(C=-,E2=-,E3=-,E4=56.5); ARNT(C=673,E2=-,E3=74.5,E4=-)...</span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No overlap</span><br>
+<span style="font-size:11px;color:#777">ANK1 is known erythroid gene; TF link uncharacterized</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#18 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:156415:T:C</strong> &rarr; <strong style="font-size:15px">HBZ</strong>
+&nbsp;|&nbsp; Dist=3.3kb &nbsp;|&nbsp; intergenic
+&nbsp;|&nbsp; burden_p=5.57e-12 &nbsp;|&nbsp; LOO_p=0.378 &nbsp;|&nbsp; MAC=552 &nbsp;|&nbsp; 2 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">4.3</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">ESRRG</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ESRRG=0.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">FEZF2</td><td style="color:#e74c3c">Create</td><td style="color:#e74c3c">FEZF2=0.1</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">PPARA::RXRA</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">PPARA=2.0,RXRA=2.0</td><td style="color:#999">no data</td></tr><tr><td style="font-weight:bold">THAP1</td><td style="color:#e74c3c">Disrupt</td><td style="color:#27ae60">THAP1=1.6</td><td style="color:#e67e22">no overlap</td></tr><tr><td style="font-weight:bold">ZBTB6</td><td style="color:#e74c3c">Disrupt</td><td style="color:#e74c3c">ZBTB6=0.7</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=-0.07, ATAC=0.13, TF ChIP: THAP1(Disrupt,Q=0.73); THAP1(Disrupt,Q=0.31)</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.139</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (1 TFs, C=Clustered E2/3/4=ENCODE): ZBTB33(C=199,E2=-,E3=-,E4=-)</span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No overlap</span><br>
+<span style="font-size:11px;color:#777">HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF link uncharacterized</span>
+</div><div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px;margin:8px 0;border-radius:4px">
+<span style="background:#f39c12;color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold">#19 Partially Known</span>
+<br><strong style="font-size:15px">DRAGEN:chr16:156520:C:T</strong> &rarr; <strong style="font-size:15px">HBZ</strong>
+&nbsp;|&nbsp; Dist=3.3kb &nbsp;|&nbsp; intergenic
+&nbsp;|&nbsp; burden_p=1.62e-10 &nbsp;|&nbsp; LOO_p=0.623 &nbsp;|&nbsp; MAC=51 &nbsp;|&nbsp; 2 traits &nbsp;|&nbsp;
+Discovery Score: <strong style="font-size:14px">3.4</strong><br>
+<table style="font-size:11px;border-collapse:collapse;margin:4px 0;width:100%"><tr style="background:#eee;font-weight:bold"><td style="padding:2px 6px">TF</td><td style="padding:2px 6px">Change</td><td style="padding:2px 6px">K562 TPM</td><td style="padding:2px 6px">ChIP at variant</td></tr><tr><td style="font-weight:bold">PITX2</td><td style="color:#f39c12">Increase</td><td style="color:#e74c3c">PITX2=0.0</td><td style="color:#999">no data</td></tr></table>
+<span style='font-size:11px;color:#8e44ad'>AlphaGenome: H3K27ac=0.00, ATAC=-0.67</span><br>
+<span style="font-size:11px;color:#16a085">V2G: ABC-Max=0.139</span><br>
+<span style="font-size:11px;color:#999"><strong>GWFM credible set:</strong> No credible set variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>GTEx eQTL:</strong> No GTEx eQTL within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>Open Targets:</strong> No Open Targets variants within 500bp</span><br>
+<span style="font-size:11px;color:#999"><strong>CRISPR:</strong> Not tested</span><br>
+<span style="font-size:11px;color:#2980b9">ChIP at variant (0 TFs, C=Clustered E2/3/4=ENCODE): </span><br>
+<span style="font-size:11px;color:#999"><strong>ChIP-confirmed TFBS:</strong> No ChIP data</span><br>
+<span style="font-size:11px;color:#777">HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF link uncharacterized</span>
+</div>
+</div>
+
+
+<div class="section">
+<h2>Common Variant Co-localization at Rare Variant Footprints</h2>
+<p style="color:#555;font-size:13px">Rare variant footprints that also contain GWFM credible set variants (PIP &gt; 0.1).
+Co-localization of common and rare variants at the same regulatory element provides independent
+genetic evidence that the footprint is functionally important. Common variant TF/gene annotations
+are shown only for variants that also passed the comvar pipeline.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr>
+<th>Footprint</th><th>Rare Variant</th><th>Rare TFs</th><th>Rare Gene</th>
+<th>Credible Set Variant(s)</th><th>Max PIP</th><th>Traits</th>
+<th>Common TFs</th><th>Common Gene(s)</th>
+<th>Same Gene?</th><th>Same TF?</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="font-size:10px">chr16:180724-180738</td>
+<td>DRAGEN:chr16:180725:G:C</td>
+<td style="font-size:10px">EGR3(Create); KLF11(Create); KLF12(Creat</td>
+<td>HBQ1</td>
+<td style="font-size:10px">rs11863726</td>
+<td style="font-size:10px;font-weight:bold">0.979</td>
+<td style="font-size:10px">HC, LP, MCH, MCHC, MCV, MSCV</td>
+<td style="font-size:10px"></td>
+<td style="font-size:10px"></td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr><tr>
+<td style="font-size:10px">chr16:145010-145040</td>
+<td>DRAGEN:chr16:145021:C:T</td>
+<td style="font-size:10px">EWSR1-FLI1(Create); HNF4A(Increase); HNF</td>
+<td>HBZ</td>
+<td style="font-size:10px">rs9652781</td>
+<td style="font-size:10px;font-weight:bold">0.105</td>
+<td style="font-size:10px">MSCV</td>
+<td style="font-size:10px"></td>
+<td style="font-size:10px"></td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr><tr>
+<td style="font-size:10px">chr7:134316621-134316638</td>
+<td>DRAGEN:chr7:134316632:C:T</td>
+<td style="font-size:10px">EWSR1-FLI1(Increase); KLF1(Disrupt); KLF</td>
+<td>SLC35B4</td>
+<td style="font-size:10px">rs1646724</td>
+<td style="font-size:10px;font-weight:bold">0.175</td>
+<td style="font-size:10px">MCH, MCV, RBC</td>
+<td style="font-size:10px"></td>
+<td style="font-size:10px"></td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr><tr>
+<td style="font-size:10px">chr19:40807049-40807071</td>
+<td>DRAGEN:chr19:40807065:G:T</td>
+<td style="font-size:10px">CTCF(Decrease); ZNF701(Create)</td>
+<td>EGLN2</td>
+<td style="font-size:10px">rs76443752</td>
+<td style="font-size:10px;font-weight:bold">0.207</td>
+<td style="font-size:10px">HC, HP, RBC</td>
+<td style="font-size:10px"></td>
+<td style="font-size:10px"></td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr><tr>
+<td style="font-size:10px">chr6:27131998-27132010</td>
+<td>DRAGEN:chr6:27132003:G:A</td>
+<td style="font-size:10px">EGR1(Disrupt); KLF15(Disrupt); SP2(Disru</td>
+<td>HIST1H2BJ</td>
+<td style="font-size:10px">rs41269245</td>
+<td style="font-size:10px;font-weight:bold">0.142</td>
+<td style="font-size:10px">MCV</td>
+<td style="font-size:10px"></td>
+<td style="font-size:10px"></td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr><tr>
+<td style="font-size:10px">chr16:88810600-88810618</td>
+<td>DRAGEN:chr16:88810611:G:A</td>
+<td style="font-size:10px">ZNF324(Create)</td>
+<td>APRT</td>
+<td style="font-size:10px">rs150156607, rs8191487, rs8191489</td>
+<td style="font-size:10px;font-weight:bold">0.116</td>
+<td style="font-size:10px">HC, MCH, MSCV, RBC</td>
+<td style="font-size:10px"></td>
+<td style="font-size:10px"></td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr><tr>
+<td style="font-size:10px">chr6:139518237-139518267</td>
+<td>DRAGEN:chr6:139518262:G:A</td>
+<td style="font-size:10px">ESR1(Disrupt); ESR2(Disrupt); THRB(Creat</td>
+<td>LINC01625</td>
+<td style="font-size:10px">rs56822174, rs608662, rs61286700, rs643381, rs9376</td>
+<td style="font-size:10px;font-weight:bold">0.320</td>
+<td style="font-size:10px">HLSRP, MSCV, RBC, RBCDW</td>
+<td style="font-size:10px">CTCF, EBF1, EBF3, EBF4, GLIS2, GLIS3, PR</td>
+<td style="font-size:10px">LINC01625</td>
+<td style="color:#27ae60;text-align:center;font-size:14px">&#10004;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr><tr>
+<td style="font-size:10px">chr14:63543473-63543503</td>
+<td>DRAGEN:chr14:63543502:G:A</td>
+<td style="font-size:10px">E2F1(Create); E2F7(Create); E2F8(Create)</td>
+<td>PPP2R5E</td>
+<td style="font-size:10px">rs189374035</td>
+<td style="font-size:10px;font-weight:bold">0.164</td>
+<td style="font-size:10px">HP, RBC</td>
+<td style="font-size:10px"></td>
+<td style="font-size:10px"></td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+<td style="color:#e74c3c;text-align:center;font-size:14px">&#10008;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div id="plot-tf-families" style="height:400px"></div>
+
+<h2>Full Assessment Table (19 variants)</h2>
+<div style="overflow-x:auto;max-height:700px;overflow-y:auto">
+<table>
+<thead><tr>
+<th>Novelty</th><th>rsID</th><th>Gene</th><th>Class</th><th>Dist (kb)</th>
+<th>burden_p</th><th>LOO_p</th><th>MAC</th><th>#Traits</th>
+<th>Functional TFs</th>
+<th>#ChIP TFs</th><th>ChIP TFs at Variant (top 3)</th>
+<th>ChIP-confirmed TFBS</th>
+<th>ABC-Max</th><th>Common Var at FP</th>
+<th>CRISPR</th>
+<th>AlphaG H3K27ac</th><th>AlphaG ATAC</th><th>AlphaG TF ChIP</th>
+<th>Lit. Classification</th><th>Discovery Score</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr16:180725:G:C</td>
+<td>HBQ1</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.1</td>
+<td style="font-size:10px">4.7e-43</td>
+<td style="font-size:10px">0.022</td>
+<td style="font-size:10px;text-align:center">261</td>
+<td style="text-align:center">5</td>
+<td style="font-size:10px" title="EGR3(Create); KLF11(Create); KLF12(Create); KLF16(Create); PATZ1(Create); SP2(Create); SP3(Create); SP8(Create); SP9(Create); ZNF148(Create); ZNF257(Create); ZNF281(Create); ZNF460(Create)">EGR3(Create); KLF11(Create); KLF12(Create); KLF16(...</td>
+<td style="font-size:9px;text-align:center">23</td>
+<td style="font-size:9px" title="ADNP(C=-,E2=-,E3=42.5,E4=-); AGO1(C=1000,E2=-,E3=6.5,E4=-); CTCF(C=1000,E2=-,E3=-,E4=-); CTCFL(C=-,E2=14.8,E3=-,E4=-); E2F6(C=294,E2=30.0,E3=-,E4=-); FIP1L1(C=-,E2=-,E3=8.1,E4=-); FUS(C=410,E2=-,E3=-,E4=-); HDAC1(C=579,E2=-,E3=-,E4=-); HDAC2(C=591,E2=-,E3=45.8,E4=-); HMGN3(C=-,E2=8.9,E3=-,E4=-); MAX(C=1000,E2=-,E3=-,E4=-); MTA2(C=-,E2=-,E3=37.3,E4=-); NFIC(C=-,E2=-,E3=58.1,E4=-); NRF1(C=713,E2=-,E3=1478.6,E4=-); POLR2A(C=596,E2=-,E3=-,E4=-); POLR2G(C=1000,E2=-,E3=372.6,E4=-); RBFOX2(C=1000,E2=-,E3=426.2,E4=-); SAFB(C=752,E2=-,E3=76.5,E4=-); SMAD5(C=285,E2=-,E3=16.2,E4=-); YY1(C=241,E2=-,E3=-,E4=-); ZNF282(C=-,E2=-,E3=-,E4=26.6); ZNF395(C=-,E2=-,E3=26.5,E4=-); ZNF639(C=80,E2=-,E3=-,E4=-)">ADNP(C=-,E2=-,E3=42.5,E4=-); AGO1(C=1000,E2=-,E3=6.5,E4=-); CTCF(C=1000,E2=-,E3=-,E4=-)...</td>
+<td style="font-size:9px;color:#999" title="No overlap">No overlap</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (146bp): rs11863726">nearby (146bp): rs11863726</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.20</td>
+<td style="font-size:9px;text-align:center">0.98</td>
+<td style="font-size:9px" title="KLF16(Create,Q=0.99); ZNF148(Create,Q=0.98); ZNF281(Create,Q=0.98); ZNF148(Create,Q=0.98); KLF16(Create,Q=0.98); ZNF281(Create,Q=0.96)">KLF16(Create,Q=0.99)</td>
+<td style="font-size:10px" title="HBQ1 in pathway (GOCC_HAPTOGLOBIN_HEMOGLOBIN_COMPLEX); TF link uncharacterized">HBQ1 in pathway (GOCC_HAPTOGLOBIN_HEMOGLOBIN_COMPL</td>
+<td style="font-weight:bold">10.5</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr16:234778:C:G</td>
+<td>FAM234A</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.1</td>
+<td style="font-size:10px">1.5e-98</td>
+<td style="font-size:10px">0.001</td>
+<td style="font-size:10px;text-align:center">543</td>
+<td style="text-align:center">8</td>
+<td style="font-size:10px" title="EGR1(Disrupt); EGR2(Disrupt); EGR3(Disrupt); EGR4(Disrupt); ELK1(Create); ELK3(Create); ELK4(Increase); ERF(Create); ETS1(Create); ETS2(Create); ETV2(Create); ETV3(Create); ETV4(Create); ETV5(Create); ETV6(Decrease); ETV7(Decrease); FEV(Create); FLI1(Create); KLF14(Disrupt); KLF16(Create); KLF3(Create); PATZ1(Decrease); SP1(Disrupt); SP2(Disrupt); SP3(Create); WT1(Disrupt); ZBED4(Create); ZBTB11(Create); ZBTB7A(Create); ZNF140(Disrupt); ZNF281(Disrupt)">EGR1(Disrupt); EGR2(Disrupt); EGR3(Disrupt); EGR4(...</td>
+<td style="font-size:9px;text-align:center">110</td>
+<td style="font-size:9px" title="ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=144,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-); BCOR(C=312,E2=-,E3=18.6,E4=-); BHLHE40(C=1000,E2=67.0,E3=-,E4=-); C11orf30(C=114,E2=-,E3=75.5,E4=-); CBX1(C=660,E2=-,E3=34.9,E4=-); CC2D1A(C=368,E2=-,E3=70.0,E4=-); CCNT2(C=-,E2=37.8,E3=-,E4=-); CEBPB(C=1000,E2=-,E3=430.4,E4=-); CEBPG(C=-,E2=-,E3=-,E4=92.6); CREB1(C=-,E2=-,E3=-,E4=162.0); CREB3L1(C=250,E2=-,E3=46.4,E4=-); CREM(C=1000,E2=-,E3=187.8,E4=-); CTBP1(C=1000,E2=-,E3=101.8,E4=-); CTCF(C=878,E2=-,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=252.1); DDX20(C=-,E2=-,E3=41.4,E4=-); DPF2(C=1000,E2=-,E3=-,E4=-); E2F1(C=261,E2=-,E3=-,E4=-); E2F6(C=802,E2=75.7,E3=-,E4=-); E2F8(C=645,E2=-,E3=79.1,E4=-); E4F1(C=979,E2=-,E3=-,E4=-); EGR1(C=1000,E2=126.5,E3=-,E4=-); ELF1(C=1000,E2=-,E3=-,E4=35.4); ELK1(C=579,E2=-,E3=-,E4=-); ETS1(C=552,E2=30.0,E3=-,E4=-); ETV5(C=-,E2=-,E3=-,E4=25.5); FOXJ2(C=-,E2=-,E3=51.1,E4=-); FOXK2(C=626,E2=-,E3=99.8,E4=-); GABPA(C=1000,E2=-,E3=958.5,E4=-); GABPB1(C=885,E2=-,E3=-,E4=202.3); GATAD2B(C=1000,E2=-,E3=94.9,E4=-); GTF2E2(C=-,E2=-,E3=45.5,E4=-); GTF2F1(C=-,E2=-,E3=65.0,E4=-); HCFC1(C=198,E2=-,E3=-,E4=-); HDAC2(C=1000,E2=-,E3=-,E4=-); HLTF(C=-,E2=-,E3=87.4,E4=-); HMGN3(C=-,E2=29.1,E3=-,E4=-); HMGXB4(C=-,E2=-,E3=-,E4=30.4); IKZF1(C=705,E2=-,E3=-,E4=-); IRF1(C=1000,E2=-,E3=-,E4=-); JUN(C=296,E2=-,E3=-,E4=-); JUND(C=438,E2=36.8,E3=-,E4=-); KDM4B(C=411,E2=-,E3=22.9,E4=-); KDM5B(C=681,E2=54.2,E3=-,E4=-); KLF1(C=-,E2=-,E3=63.7,E4=-); L3MBTL2(C=1000,E2=-,E3=231.6,E4=-); LARP7(C=-,E2=-,E3=84.9,E4=-); LEF1(C=360,E2=-,E3=56.4,E4=-); MAX(C=606,E2=-,E3=-,E4=100.6); MAZ(C=-,E2=-,E3=-,E4=114.1); MEIS2(C=105,E2=-,E3=73.7,E4=-); MNT(C=637,E2=-,E3=256.2,E4=-); MTA1(C=228,E2=-,E3=63.5,E4=-); MTA3(C=515,E2=-,E3=55.1,E4=-); MXI1(C=704,E2=34.1,E3=-,E4=-); MYC(C=640,E2=-,E3=-,E4=-); MYNN(C=147,E2=-,E3=-,E4=-); NCOR1(C=315,E2=-,E3=52.8,E4=-); NEUROD1(C=-,E2=-,E3=12.0,E4=-); NFRKB(C=648,E2=-,E3=66.8,E4=-); NRF1(C=664,E2=-,E3=118.8,E4=-); PCBP1(C=489,E2=-,E3=18.1,E4=-); PHF20(C=678,E2=-,E3=125.5,E4=-); PHF8(C=1000,E2=171.8,E3=-,E4=-); PKNOX1(C=34,E2=-,E3=71.2,E4=-); POLR2A(C=1000,E2=-,E3=322.9,E4=-); POLR2AphosphoS5(C=-,E2=60.0,E3=-,E4=-); POLR2G(C=1000,E2=-,E3=346.3,E4=-); POLR2H(C=-,E2=-,E3=128.6,E4=-); RB1(C=931,E2=-,E3=83.5,E4=-); RBFOX2(C=1000,E2=-,E3=371.1,E4=-); RCOR1(C=-,E2=49.5,E3=-,E4=-); REST(C=207,E2=-,E3=-,E4=-); RFX1(C=1000,E2=-,E3=2229.8,E4=-); SAP30(C=175,E2=-,E3=-,E4=-); SIN3A(C=1000,E2=17.3,E3=-,E4=-); SIN3B(C=260,E2=-,E3=60.3,E4=-); SMAD4(C=-,E2=-,E3=-,E4=54.9); SMAD5(C=612,E2=-,E3=77.1,E4=-); SMARCA5(C=726,E2=-,E3=-,E4=-); SOX6(C=180,E2=-,E3=59.9,E4=-); SP1(C=465,E2=-,E3=-,E4=-); SP2(C=-,E2=16.9,E3=-,E4=-); SUPT5H(C=-,E2=-,E3=211.9,E4=-); TAF1(C=-,E2=47.7,E3=-,E4=-); TAF9B(C=337,E2=-,E3=94.4,E4=-); TFAP4(C=-,E2=-,E3=-,E4=79.2); THAP12(C=-,E2=-,E3=-,E4=91.3); VEZF1(C=-,E2=-,E3=243.8,E4=-); YY1(C=1000,E2=113.4,E3=-,E4=-); ZBED1(C=445,E2=-,E3=13.5,E4=-); ZBTB11(C=79,E2=-,E3=-,E4=-); ZBTB12(C=-,E2=-,E3=-,E4=181.0); ZBTB40(C=499,E2=-,E3=-,E4=-); ZBTB7A(C=897,E2=64.3,E3=-,E4=-); ZBTB9(C=-,E2=-,E3=-,E4=65.3); ZEB2(C=355,E2=-,E3=-,E4=-); ZFP91(C=-,E2=-,E3=-,E4=23.7); ZFX(C=-,E2=-,E3=-,E4=394.3); ZHX1(C=951,E2=-,E3=10.5,E4=-); ZNF12(C=-,E2=-,E3=-,E4=33.6); ZNF263(C=-,E2=-,E3=-,E4=59.0); ZNF316(C=111,E2=-,E3=76.9,E4=-); ZNF395(C=-,E2=-,E3=44.2,E4=-); ZNF407(C=26,E2=-,E3=-,E4=-); ZNF639(C=588,E2=-,E3=-,E4=-); ZNF766(C=-,E2=-,E3=43.7,E4=-); ZSCAN29(C=674,E2=-,E3=21.0,E4=-)">ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=144,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="EGR1(Disrupt)[clustered:EGR1(1000),ENCODE2:EGR1(126.5)]; ELK1(Create)[clustered:ELK1(579)]; ETS1(Create)[clustered:ETS1(552),ENCODE2:ETS1(30.0)]; ETV5(Create)[ENCODE4:ETV5(25.5)]; SP1(Disrupt)[clustered:SP1(465)]; SP2(Disrupt)[ENCODE2:SP2(16.9)]; ZBTB11(Create)[clustered:ZBTB11(79)]; ZBTB7A(Create)[clustered:ZBTB7A(897),ENCODE2:ZBTB7A(64.3)]">EGR1(Disrupt)[clustered:EGR1(1000),ENCODE2:EGR1(126.5)]; ELK...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.58</td>
+<td style="font-size:9px;text-align:center">0.09</td>
+<td style="font-size:9px" title="ETS1(Create,Q=1.00); ETV5(Create,Q=1.00); EGR1(Disrupt,Q=1.00); SP1(Disrupt,Q=1.00); ZBTB11(Create,Q=1.00); SP1(Disrupt,Q=1.00); ZBTB11(Create,Q=1.00); ETV6(Decrease,Q=1.00); ZBTB7A(Create,Q=1.00); EGR1(Disrupt,Q=-0.99); ZNF281(Disrupt,Q=0.99); ZBTB11(Create,Q=0.99); ZBTB11(Create,Q=0.99); KLF16(Create,Q=0.99); KLF16(Create,Q=-0.98); SP1(Disrupt,Q=0.98); ZNF281(Disrupt,Q=-0.97); SP1(Disrupt,Q=0.93); ETV6(Decrease,Q=0.85); ETV5(Create,Q=0.85); ZBTB7A(Create,Q=-0.84); ETS1(Create,Q=0.49)">ETS1(Create,Q=1.00)</td>
+<td style="font-size:10px" title="No known erythroid role for FAM234A; potential novel target">No known erythroid role for FAM234A; potential nov</td>
+<td style="font-weight:bold">10.1</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr16:234810:C:T</td>
+<td>FAM234A</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.1</td>
+<td style="font-size:10px">1.8e-90</td>
+<td style="font-size:10px">0.027</td>
+<td style="font-size:10px;text-align:center">491</td>
+<td style="text-align:center">6</td>
+<td style="font-size:10px" title="CREB3L4(Disrupt); CTCF(Decrease); CTCFL(Decrease); ELK1::SREBF2(Decrease); FOSL1::JUND(Disrupt); FOSL2::JUN(Disrupt); PLAG1(Create)">CREB3L4(Disrupt); CTCF(Decrease); CTCFL(Decrease);...</td>
+<td style="font-size:9px;text-align:center">105</td>
+<td style="font-size:9px" title="ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=144,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-); BCOR(C=312,E2=-,E3=18.6,E4=-); BHLHE40(C=1000,E2=67.0,E3=-,E4=-); C11orf30(C=114,E2=-,E3=75.5,E4=-); CBX1(C=660,E2=-,E3=34.9,E4=-); CCNT2(C=-,E2=37.8,E3=-,E4=-); CEBPB(C=-,E2=-,E3=430.4,E4=-); CEBPG(C=-,E2=-,E3=-,E4=92.6); CREB1(C=-,E2=-,E3=-,E4=162.0); CREB3L1(C=250,E2=-,E3=46.4,E4=-); CREM(C=1000,E2=-,E3=187.8,E4=-); CTBP1(C=1000,E2=-,E3=101.8,E4=-); CTCF(C=878,E2=-,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=252.1); DPF2(C=1000,E2=-,E3=-,E4=-); E2F1(C=261,E2=-,E3=-,E4=-); E2F6(C=802,E2=75.7,E3=-,E4=-); E4F1(C=979,E2=-,E3=-,E4=-); EGR1(C=1000,E2=126.5,E3=-,E4=-); ELF1(C=1000,E2=-,E3=-,E4=35.4); ELK1(C=579,E2=-,E3=-,E4=-); ERF(C=-,E2=-,E3=-,E4=35.2); ESRRA(C=292,E2=-,E3=74.1,E4=-); ETS1(C=552,E2=30.0,E3=-,E4=-); ETV5(C=-,E2=-,E3=-,E4=25.5); FOXJ2(C=-,E2=-,E3=51.1,E4=-); FOXM1(C=-,E2=-,E3=-,E4=50.3); GABPA(C=1000,E2=-,E3=958.5,E4=-); GABPB1(C=885,E2=-,E3=-,E4=202.3); GATAD2B(C=1000,E2=-,E3=94.9,E4=-); GTF2E2(C=-,E2=-,E3=45.5,E4=-); GTF2F1(C=-,E2=-,E3=65.0,E4=-); HCFC1(C=198,E2=-,E3=-,E4=-); HMGN3(C=-,E2=29.1,E3=-,E4=-); HMGXB4(C=-,E2=-,E3=-,E4=30.4); IKZF1(C=705,E2=-,E3=-,E4=-); IRF1(C=1000,E2=-,E3=-,E4=-); JUN(C=296,E2=-,E3=-,E4=-); JUND(C=438,E2=36.8,E3=-,E4=-); KDM4B(C=411,E2=-,E3=22.9,E4=-); KDM5B(C=681,E2=54.2,E3=-,E4=-); KLF1(C=-,E2=-,E3=63.7,E4=-); L3MBTL2(C=1000,E2=-,E3=231.6,E4=-); LEF1(C=360,E2=-,E3=56.4,E4=-); MAX(C=606,E2=-,E3=-,E4=100.6); MAZ(C=-,E2=-,E3=-,E4=114.1); MEIS2(C=105,E2=-,E3=73.7,E4=-); MNT(C=637,E2=-,E3=-,E4=-); MTA3(C=515,E2=-,E3=55.1,E4=-); MXI1(C=704,E2=34.1,E3=-,E4=-); MYC(C=640,E2=-,E3=-,E4=-); MYNN(C=147,E2=-,E3=-,E4=-); NCOR1(C=315,E2=-,E3=52.8,E4=-); NEUROD1(C=-,E2=-,E3=12.0,E4=-); NFRKB(C=648,E2=-,E3=66.8,E4=-); NONO(C=-,E2=-,E3=68.1,E4=-); NRF1(C=664,E2=-,E3=118.8,E4=-); PCBP1(C=489,E2=-,E3=18.1,E4=-); PHF8(C=1000,E2=171.8,E3=-,E4=-); PKNOX1(C=34,E2=-,E3=71.2,E4=-); POLR2A(C=1000,E2=-,E3=322.9,E4=-); POLR2AphosphoS5(C=-,E2=60.0,E3=-,E4=-); POLR2G(C=1000,E2=-,E3=346.3,E4=-); POLR2H(C=-,E2=-,E3=128.6,E4=-); RB1(C=931,E2=-,E3=83.5,E4=-); RBBP5(C=-,E2=36.7,E3=-,E4=-); RBFOX2(C=1000,E2=-,E3=371.1,E4=-); RCOR1(C=-,E2=49.5,E3=-,E4=-); REST(C=207,E2=-,E3=-,E4=-); RFX1(C=1000,E2=-,E3=2229.8,E4=-); SAP30(C=175,E2=-,E3=-,E4=-); SIN3A(C=1000,E2=17.3,E3=-,E4=-); SIN3B(C=260,E2=-,E3=60.3,E4=-); SMAD4(C=-,E2=-,E3=-,E4=54.9); SMAD5(C=612,E2=-,E3=77.1,E4=-); SMARCA5(C=726,E2=-,E3=-,E4=-); SOX6(C=180,E2=-,E3=59.9,E4=-); SP1(C=465,E2=-,E3=-,E4=-); SP2(C=-,E2=16.9,E3=-,E4=-); SRF(C=-,E2=-,E3=-,E4=25.6); SUPT5H(C=-,E2=-,E3=211.9,E4=-); TAF1(C=-,E2=47.7,E3=-,E4=-); TEAD4(C=125,E2=-,E3=-,E4=-); TFAP4(C=-,E2=-,E3=-,E4=79.2); THAP12(C=-,E2=-,E3=-,E4=91.3); VEZF1(C=-,E2=-,E3=243.8,E4=-); YY1(C=1000,E2=113.4,E3=-,E4=-); ZBED1(C=445,E2=-,E3=13.5,E4=-); ZBTB11(C=79,E2=-,E3=-,E4=-); ZBTB12(C=-,E2=-,E3=-,E4=181.0); ZBTB40(C=499,E2=-,E3=-,E4=-); ZBTB7A(C=897,E2=64.3,E3=-,E4=-); ZBTB9(C=-,E2=-,E3=-,E4=65.3); ZEB2(C=355,E2=-,E3=-,E4=-); ZFX(C=-,E2=-,E3=-,E4=394.3); ZHX1(C=951,E2=-,E3=10.5,E4=-); ZNF12(C=-,E2=-,E3=-,E4=33.6); ZNF263(C=-,E2=-,E3=-,E4=59.0); ZNF395(C=-,E2=-,E3=44.2,E4=-); ZNF407(C=26,E2=-,E3=-,E4=-); ZNF639(C=588,E2=-,E3=-,E4=-); ZNF766(C=-,E2=-,E3=43.7,E4=-); ZSCAN29(C=674,E2=-,E3=21.0,E4=-)">ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=144,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="CTCF(Decrease)[clustered:CTCF(878)]; ELK1::SREBF2(Decrease)[clustered:ELK1(579)]; FOSL1::JUND(Disrupt)[clustered:JUND(438),ENCODE2:JUND(36.8)]; FOSL2::JUN(Disrupt)[clustered:JUN(296)]">CTCF(Decrease)[clustered:CTCF(878)]; ELK1::SREBF2(Decrease)[...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.92</td>
+<td style="font-size:9px;text-align:center">0.65</td>
+<td style="font-size:9px" title="CTCF(Decrease,Q=0.99); CTCF(Decrease,Q=0.96)">CTCF(Decrease,Q=0.99)</td>
+<td style="font-size:10px" title="No known erythroid role for FAM234A; potential novel target">No known erythroid role for FAM234A; potential nov</td>
+<td style="font-weight:bold">9.9</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr16:234850:G:C</td>
+<td>FAM234A</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.1</td>
+<td style="font-size:10px">2.2e-76</td>
+<td style="font-size:10px">0.180</td>
+<td style="font-size:10px;text-align:center">611</td>
+<td style="text-align:center">6</td>
+<td style="font-size:10px" title="ETV2::FIGLA(Disrupt); ETV5::FIGLA(Disrupt); NHLH2(Disrupt); PRDM9(Disrupt); TFAP4::ETV1(Disrupt); ZFX(Disrupt); ZNF460(Disrupt); ZNF93(Decrease)">ETV2::FIGLA(Disrupt); ETV5::FIGLA(Disrupt); NHLH2(...</td>
+<td style="font-size:9px;text-align:center">99</td>
+<td style="font-size:9px" title="ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=-,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-); BHLHE40(C=1000,E2=67.0,E3=-,E4=-); CBX1(C=660,E2=-,E3=34.9,E4=-); CCNT2(C=-,E2=37.8,E3=-,E4=-); CEBPG(C=-,E2=-,E3=-,E4=92.6); CREB1(C=-,E2=-,E3=-,E4=162.0); CREB3L1(C=250,E2=-,E3=46.4,E4=-); CREM(C=1000,E2=-,E3=187.8,E4=-); CTBP1(C=1000,E2=-,E3=101.8,E4=-); CTCF(C=878,E2=-,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=252.1); DPF2(C=1000,E2=-,E3=-,E4=-); E2F1(C=261,E2=-,E3=-,E4=-); E2F6(C=802,E2=75.7,E3=-,E4=-); E4F1(C=979,E2=-,E3=-,E4=-); EGR1(C=1000,E2=126.5,E3=-,E4=-); ELF1(C=1000,E2=-,E3=-,E4=35.4); ELK1(C=579,E2=-,E3=-,E4=-); ERF(C=-,E2=-,E3=-,E4=35.2); ESRRA(C=292,E2=-,E3=74.1,E4=-); ETS1(C=552,E2=30.0,E3=-,E4=-); ETV5(C=-,E2=-,E3=-,E4=21.1); FIP1L1(C=548,E2=-,E3=21.4,E4=-); FOXJ2(C=-,E2=-,E3=51.1,E4=-); FOXM1(C=-,E2=-,E3=-,E4=50.3); GABPA(C=1000,E2=-,E3=958.5,E4=-); GABPB1(C=885,E2=-,E3=-,E4=202.3); GATAD2B(C=1000,E2=-,E3=94.9,E4=-); GTF2E2(C=-,E2=-,E3=45.5,E4=-); HCFC1(C=198,E2=-,E3=-,E4=-); HMGN3(C=-,E2=29.1,E3=-,E4=-); HMGXB4(C=-,E2=-,E3=-,E4=30.4); HNRNPLL(C=335,E2=-,E3=47.3,E4=-); IKZF1(C=705,E2=-,E3=-,E4=-); ILF3(C=-,E2=-,E3=62.3,E4=-); IRF1(C=1000,E2=-,E3=-,E4=-); JUN(C=296,E2=-,E3=-,E4=-); JUND(C=438,E2=36.8,E3=-,E4=-); KDM4B(C=411,E2=-,E3=22.9,E4=-); KDM5B(C=681,E2=54.2,E3=-,E4=-); KLF1(C=-,E2=-,E3=63.7,E4=-); L3MBTL2(C=1000,E2=-,E3=231.6,E4=-); MAX(C=606,E2=-,E3=-,E4=40.2); MAZ(C=-,E2=-,E3=-,E4=114.1); MEIS2(C=105,E2=-,E3=73.7,E4=-); MNT(C=637,E2=-,E3=-,E4=-); MTA3(C=515,E2=-,E3=55.1,E4=-); MXI1(C=704,E2=34.1,E3=-,E4=-); MYC(C=640,E2=-,E3=-,E4=-); NEUROD1(C=-,E2=-,E3=12.0,E4=-); NONO(C=-,E2=-,E3=68.1,E4=-); NRF1(C=664,E2=-,E3=118.8,E4=-); PCBP1(C=489,E2=-,E3=18.1,E4=-); PHF8(C=1000,E2=171.8,E3=-,E4=-); POLR2A(C=1000,E2=-,E3=322.9,E4=-); POLR2AphosphoS5(C=-,E2=60.0,E3=-,E4=-); POLR2G(C=1000,E2=-,E3=346.3,E4=-); POLR2H(C=-,E2=-,E3=128.6,E4=-); RB1(C=931,E2=-,E3=83.5,E4=-); RBBP5(C=-,E2=36.7,E3=-,E4=-); RBFOX2(C=1000,E2=-,E3=371.1,E4=-); REST(C=207,E2=-,E3=-,E4=-); RFX1(C=1000,E2=-,E3=2229.8,E4=-); SIN3A(C=1000,E2=-,E3=-,E4=-); SIN3B(C=260,E2=-,E3=60.3,E4=-); SKIL(C=487,E2=-,E3=61.8,E4=-); SMAD4(C=-,E2=-,E3=-,E4=54.9); SMAD5(C=612,E2=-,E3=77.1,E4=-); SMARCA5(C=726,E2=-,E3=-,E4=-); SMARCE1(C=329,E2=-,E3=-,E4=-); SMC3(C=247,E2=-,E3=-,E4=-); SOX6(C=180,E2=-,E3=59.9,E4=-); SP1(C=465,E2=-,E3=-,E4=-); SP2(C=-,E2=16.9,E3=-,E4=-); SRF(C=-,E2=-,E3=-,E4=25.6); SUPT5H(C=-,E2=-,E3=168.2,E4=-); TAF1(C=-,E2=47.7,E3=-,E4=-); TEAD4(C=125,E2=-,E3=-,E4=-); TFAP4(C=-,E2=-,E3=-,E4=79.2); THAP12(C=-,E2=-,E3=-,E4=91.3); VEZF1(C=-,E2=-,E3=243.8,E4=-); YY1(C=1000,E2=113.4,E3=-,E4=-); ZBED1(C=445,E2=-,E3=13.5,E4=-); ZBTB11(C=79,E2=-,E3=-,E4=-); ZBTB12(C=-,E2=-,E3=-,E4=181.0); ZBTB40(C=499,E2=-,E3=-,E4=-); ZBTB7A(C=897,E2=64.3,E3=-,E4=-); ZBTB9(C=-,E2=-,E3=-,E4=65.3); ZFX(C=-,E2=-,E3=-,E4=394.3); ZHX1(C=951,E2=-,E3=10.5,E4=-); ZNF143(C=202,E2=-,E3=-,E4=-); ZNF263(C=-,E2=-,E3=-,E4=59.0); ZNF395(C=-,E2=-,E3=44.2,E4=-); ZNF407(C=26,E2=-,E3=-,E4=-); ZNF639(C=588,E2=-,E3=-,E4=-); ZNF766(C=-,E2=-,E3=43.7,E4=-); ZSCAN29(C=674,E2=-,E3=21.0,E4=-)">ARID1B(C=119,E2=-,E3=-,E4=-); ATF4(C=-,E2=-,E3=-,E4=49.6); ATF7(C=390,E2=-,E3=58.8,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="ETV5::FIGLA(Disrupt)[ENCODE4:ETV5(21.1)]; TFAP4::ETV1(Disrupt)[ENCODE4:TFAP4(79.2)]; ZFX(Disrupt)[ENCODE4:ZFX(394.3)]">ETV5::FIGLA(Disrupt)[ENCODE4:ETV5(21.1)]; TFAP4::ETV1(Disrup...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.75</td>
+<td style="font-size:9px;text-align:center">0.34</td>
+<td style="font-size:9px" title="ZFX(Disrupt,Q=1.00); ZFX(Disrupt,Q=-0.69)">ZFX(Disrupt,Q=1.00)</td>
+<td style="font-size:10px" title="No known erythroid role for FAM234A; potential novel target">No known erythroid role for FAM234A; potential nov</td>
+<td style="font-weight:bold">9.8</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr16:173004:AGAGGT:A</td>
+<td>HBA2</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.2</td>
+<td style="font-size:10px">2.7e-38</td>
+<td style="font-size:10px">0.015</td>
+<td style="font-size:10px;text-align:center">53</td>
+<td style="text-align:center">6</td>
+<td style="font-size:10px" title="RARA(Disrupt); ZKSCAN5(Disrupt)">RARA(Disrupt); ZKSCAN5(Disrupt)</td>
+<td style="font-size:9px;text-align:center">0</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:9px;color:#999" title="No ChIP data">No ChIP data</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.96</td>
+<td style="font-size:9px;text-align:center">-0.87</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:10px" title="HBA2 is known erythroid gene; TF link uncharacterized">HBA2 is known erythroid gene; TF link uncharacteri</td>
+<td style="font-weight:bold">8.7</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr16:145021:C:T</td>
+<td>HBZ</td>
+<td style="font-size:9px;text-align:center">intergenic</td>
+<td style="font-size:10px;text-align:center">7.8</td>
+<td style="font-size:10px">4.7e-14</td>
+<td style="font-size:10px">0.056</td>
+<td style="font-size:10px;text-align:center">719</td>
+<td style="text-align:center">4</td>
+<td style="font-size:10px" title="EWSR1-FLI1(Create); HNF4A(Increase); HNF4G(Create); NR1H2::RXRA(Create); NR2C2(Increase); NR2F1(Create); NR2F6(Increase); NR4A1(Create); PPARD(Create); PPARG::RXRA(Increase); RXRA(Increase); RXRB(Create); RXRG(Create)">EWSR1-FLI1(Create); HNF4A(Increase); HNF4G(Create)...</td>
+<td style="font-size:9px;text-align:center">109</td>
+<td style="font-size:9px" title="ADNP(C=-,E2=-,E3=81.4,E4=-); ARID1B(C=440,E2=-,E3=408.7,E4=-); ARNT(C=631,E2=-,E3=76.7,E4=-); ATF2(C=63,E2=-,E3=-,E4=-); ATF3(C=190,E2=-,E3=-,E4=-); ATF4(C=117,E2=-,E3=-,E4=-); ATF7(C=223,E2=-,E3=118.9,E4=-); BCOR(C=610,E2=-,E3=109.8,E4=-); BHLHE40(C=226,E2=31.2,E3=-,E4=-); BRD4(C=-,E2=-,E3=36.1,E4=-); CBFA2T2(C=251,E2=-,E3=207.2,E4=-); CBFA2T3(C=385,E2=-,E3=539.5,E4=-); CC2D1A(C=262,E2=-,E3=18.6,E4=-); CEBPB(C=1000,E2=-,E3=471.5,E4=-); CEBPG(C=-,E2=-,E3=-,E4=193.3); CREB1(C=-,E2=-,E3=-,E4=53.4); CREB3(C=-,E2=-,E3=33.2,E4=-); CTBP1(C=772,E2=-,E3=149.8,E4=-); CXXC5(C=-,E2=-,E3=-,E4=159.1); DDIT3(C=-,E2=-,E3=-,E4=45.9); DMBX1(C=-,E2=-,E3=-,E4=58.9); DPF2(C=556,E2=-,E3=132.7,E4=-); E4F1(C=53,E2=-,E3=-,E4=-); EP300(C=496,E2=59.5,E3=-,E4=-); EP400(C=238,E2=-,E3=115.2,E4=-); ESRRA(C=186,E2=-,E3=47.2,E4=-); FOSL1(C=-,E2=-,E3=60.5,E4=-); FOXM1(C=183,E2=-,E3=-,E4=-); GATA2(C=379,E2=-,E3=-,E4=-); GATAD2A(C=537,E2=-,E3=44.7,E4=-); GMEB1(C=171,E2=-,E3=-,E4=-); GTF2I(C=-,E2=-,E3=-,E4=89.6); HDAC1(C=726,E2=-,E3=35.8,E4=-); HDAC2(C=1000,E2=-,E3=204.6,E4=-); HDAC3(C=167,E2=-,E3=-,E4=-); HMBOX1(C=496,E2=-,E3=61.6,E4=-); HMG20A(C=-,E2=-,E3=-,E4=46.7); HNRNPLL(C=135,E2=-,E3=28.4,E4=-); HSF4(C=-,E2=-,E3=-,E4=57.4); IKZF1(C=1000,E2=-,E3=297.3,E4=-); IRF1(C=97,E2=-,E3=-,E4=-); IRF9(C=-,E2=-,E3=94.7,E4=-); JUND(C=285,E2=34.8,E3=-,E4=-); KDM1A(C=813,E2=-,E3=264.0,E4=-); KLF1(C=-,E2=-,E3=78.4,E4=-); KLF13(C=-,E2=-,E3=56.0,E4=-); L3MBTL2(C=224,E2=-,E3=91.1,E4=-); LCOR(C=-,E2=-,E3=-,E4=46.0); LEF1(C=319,E2=-,E3=49.9,E4=-); MAX(C=358,E2=-,E3=-,E4=-); MAZ(C=-,E2=-,E3=-,E4=55.2); MEIS2(C=122,E2=-,E3=86.3,E4=-); MGA(C=146,E2=-,E3=79.4,E4=-); MNT(C=42,E2=-,E3=-,E4=-); MTA2(C=163,E2=-,E3=-,E4=-); MTA3(C=303,E2=-,E3=52.2,E4=-); MYC(C=372,E2=-,E3=-,E4=-); NBN(C=615,E2=-,E3=62.9,E4=-); NCOA1(C=137,E2=-,E3=50.8,E4=-); NCOR1(C=271,E2=-,E3=99.1,E4=-); NEUROD1(C=340,E2=-,E3=20.1,E4=-); NFIC(C=115,E2=-,E3=108.5,E4=-); NFRKB(C=300,E2=-,E3=8.4,E4=-); NR2C1(C=-,E2=-,E3=28.7,E4=-); NR2F1(C=148,E2=-,E3=43.7,E4=-); NR2F2(C=375,E2=46.2,E3=-,E4=-); PHF8(C=145,E2=17.6,E3=-,E4=-); PKNOX1(C=40,E2=-,E3=92.6,E4=-); POLR2A(C=515,E2=-,E3=-,E4=-); POLR2AphosphoS5(C=-,E2=35.8,E3=-,E4=-); RBM25(C=923,E2=-,E3=104.9,E4=-); RCOR1(C=-,E2=73.7,E3=-,E4=-); RFX1(C=-,E2=-,E3=36.9,E4=-); RNF2(C=523,E2=-,E3=125.4,E4=-); SMAD4(C=-,E2=-,E3=-,E4=102.6); SMARCA4(C=522,E2=-,E3=116.9,E4=-); SMARCA5(C=555,E2=-,E3=76.6,E4=-); SMARCC2(C=359,E2=-,E3=41.7,E4=-); SMARCE1(C=335,E2=-,E3=-,E4=-); SOX6(C=347,E2=-,E3=115.2,E4=-); SP1(C=-,E2=-,E3=-,E4=72.0); STAT6(C=-,E2=-,E3=-,E4=33.5); TAL1(C=656,E2=-,E3=-,E4=-); TBL1XR1(C=430,E2=30.2,E3=-,E4=-); TCF12(C=213,E2=-,E3=175.9,E4=-); TCF3(C=-,E2=-,E3=-,E4=202.2); TEAD4(C=618,E2=-,E3=-,E4=-); TRIM24(C=334,E2=-,E3=90.0,E4=-); TRIM28(C=290,E2=-,E3=-,E4=-); VEZF1(C=-,E2=-,E3=44.8,E4=-); YY1(C=187,E2=-,E3=-,E4=-); ZBTB12(C=-,E2=-,E3=-,E4=66.9); ZBTB17(C=-,E2=-,E3=-,E4=61.6); ZBTB2(C=215,E2=-,E3=42.1,E4=-); ZBTB40(C=31,E2=-,E3=-,E4=-); ZBTB9(C=-,E2=-,E3=-,E4=53.6); ZC3H8(C=-,E2=-,E3=52.3,E4=-); ZEB2(C=-,E2=-,E3=45.4,E4=-); ZFP91(C=-,E2=-,E3=-,E4=32.1); ZFX(C=-,E2=-,E3=-,E4=42.5); ZMYM3(C=777,E2=-,E3=83.6,E4=-); ZNF184(C=135,E2=-,E3=-,E4=-); ZNF24(C=173,E2=-,E3=94.3,E4=-); ZNF281(C=-,E2=-,E3=-,E4=84.6); ZNF384(C=-,E2=23.9,E3=-,E4=-); ZNF583(C=-,E2=-,E3=-,E4=51.3); ZNF592(C=433,E2=-,E3=121.8,E4=-); ZNF700(C=-,E2=-,E3=-,E4=17.9); ZNF76(C=-,E2=-,E3=-,E4=57.7)">ADNP(C=-,E2=-,E3=81.4,E4=-); ARID1B(C=440,E2=-,E3=408.7,E4=-); ARNT(C=631,E2=-,E3=76.7,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="NR2F1(Create)[clustered:NR2F1(148),ENCODE3:NR2F1(43.7)]">NR2F1(Create)[clustered:NR2F1(148),ENCODE3:NR2F1(43.7)]</td>
+<td style="font-size:10px;text-align:center">0.055</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (352bp): rs9652781">nearby (352bp): rs9652781</td>
+<td style="font-size:9px;color:#27ae60" title="HBZ(ES=-0.222,p=1.2e-04,Gasperini2019)">HBZ(ES=-0.222,p=1.2e-04,Gasperini2019)</td>
+<td style="font-size:9px;text-align:center">0.96</td>
+<td style="font-size:9px;text-align:center">0.96</td>
+<td style="font-size:9px" title="NR4A1(Create,Q=1.00); NR2F6(Increase,Q=1.00); NR2F1(Create,Q=0.99); NR2C2(Increase,Q=0.99); NR2F1(Create,Q=0.99); NR2C2(Increase,Q=0.98); NR2C2(Increase,Q=0.98); NR2F6(Increase,Q=0.98); NR4A1(Create,Q=0.95); NR2C2(Increase,Q=0.94)">NR4A1(Create,Q=1.00)</td>
+<td style="font-size:10px" title="HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF link uncharacterized">HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF </td>
+<td style="font-weight:bold">8.6</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr16:589115:G:A</td>
+<td>RAB40C</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.5</td>
+<td style="font-size:10px">5.8e-18</td>
+<td style="font-size:10px">0.023</td>
+<td style="font-size:10px;text-align:center">256</td>
+<td style="text-align:center">3</td>
+<td style="font-size:10px" title="EPAS1(Disrupt)">EPAS1(Disrupt)</td>
+<td style="font-size:9px;text-align:center">104</td>
+<td style="font-size:9px" title="AFF4(C=-,E2=-,E3=-,E4=39.8); AGO1(C=1000,E2=-,E3=61.3,E4=-); ARID4B(C=-,E2=-,E3=-,E4=59.4); ATF3(C=-,E2=-,E3=-,E4=56.6); ATF6(C=-,E2=-,E3=-,E4=33.1); BRD4(C=-,E2=-,E3=31.0,E4=-); CBX3(C=399,E2=30.2,E3=-,E4=-); CCNT2(C=-,E2=16.1,E3=-,E4=-); CEBPG(C=-,E2=-,E3=-,E4=35.3); CREB3L1(C=570,E2=-,E3=58.5,E4=-); CTBP1(C=917,E2=-,E3=177.8,E4=-); CTCF(C=453,E2=-,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=122.4); E2F1(C=-,E2=-,E3=-,E4=51.0); E2F6(C=453,E2=23.3,E3=-,E4=-); EGR1(C=1000,E2=-,E3=-,E4=-); ELF1(C=511,E2=-,E3=-,E4=66.1); EP400(C=-,E2=-,E3=450.7,E4=-); ESRRA(C=359,E2=-,E3=91.1,E4=-); ETS1(C=513,E2=26.2,E3=-,E4=-); ETS2(C=-,E2=-,E3=38.4,E4=-); FIP1L1(C=718,E2=-,E3=28.2,E4=-); FOXA3(C=-,E2=-,E3=-,E4=53.6); FOXM1(C=-,E2=-,E3=-,E4=39.3); FOXP1(C=-,E2=-,E3=-,E4=55.9); FUS(C=816,E2=-,E3=23.5,E4=-); GABPA(C=1000,E2=-,E3=1112.6,E4=-); GABPB1(C=1000,E2=-,E3=-,E4=-); GMEB1(C=-,E2=-,E3=-,E4=94.3); GTF2F1(C=-,E2=-,E3=53.5,E4=-); HCFC1(C=-,E2=32.8,E3=-,E4=-); HDAC2(C=524,E2=-,E3=-,E4=-); HMGN3(C=-,E2=30.2,E3=-,E4=-); HMGXB4(C=-,E2=-,E3=-,E4=56.8); HNRNPK(C=-,E2=-,E3=13.3,E4=-); HNRNPL(C=681,E2=-,E3=35.1,E4=-); HNRNPLL(C=947,E2=-,E3=-,E4=-); IRF1(C=335,E2=-,E3=-,E4=-); JUN(C=-,E2=-,E3=-,E4=42.9); JUND(C=217,E2=26.4,E3=-,E4=-); KAT7(C=-,E2=-,E3=-,E4=35.7); KDM5B(C=-,E2=40.5,E3=-,E4=-); KLF1(C=-,E2=-,E3=52.7,E4=-); L3MBTL2(C=408,E2=-,E3=70.5,E4=-); MAFG(C=-,E2=-,E3=45.8,E4=-); MAX(C=815,E2=-,E3=-,E4=76.3); MBD2(C=283,E2=-,E3=24.3,E4=-); MTA3(C=646,E2=-,E3=111.2,E4=-); MXI1(C=791,E2=-,E3=-,E4=-); MYC(C=736,E2=-,E3=-,E4=-); NFE2(C=-,E2=-,E3=27.8,E4=-); NONO(C=-,E2=-,E3=67.1,E4=-); PHF8(C=1000,E2=196.7,E3=-,E4=-); PML(C=294,E2=31.2,E3=-,E4=-); POLR2A(C=1000,E2=-,E3=289.4,E4=-); POLR2AphosphoS5(C=-,E2=84.7,E3=-,E4=-); POLR2G(C=1000,E2=-,E3=469.5,E4=-); RAD21(C=-,E2=-,E3=-,E4=37.8); RB1(C=557,E2=-,E3=45.2,E4=-); RBBP5(C=-,E2=37.1,E3=-,E4=-); RBFOX2(C=1000,E2=-,E3=604.7,E4=-); RBM22(C=551,E2=-,E3=33.1,E4=-); RBM39(C=605,E2=-,E3=-,E4=-); REST(C=158,E2=-,E3=-,E4=-); RNF2(C=-,E2=-,E3=81.6,E4=-); SAFB(C=519,E2=-,E3=52.3,E4=-); SAP30(C=697,E2=29.0,E3=-,E4=-); SIN3A(C=-,E2=24.2,E3=-,E4=-); SIN3B(C=378,E2=-,E3=57.4,E4=-); SKIL(C=610,E2=-,E3=77.2,E4=-); SMAD1(C=700,E2=-,E3=36.3,E4=-); SMAD4(C=-,E2=-,E3=-,E4=69.9); SMAD5(C=1000,E2=-,E3=172.5,E4=-); SOX6(C=214,E2=-,E3=71.0,E4=-); STAG1(C=-,E2=-,E3=-,E4=17.7); SUPT5H(C=-,E2=-,E3=167.9,E4=-); TAF1(C=-,E2=78.3,E3=-,E4=-); TAL1(C=94,E2=-,E3=-,E4=-); TARDBP(C=-,E2=-,E3=67.9,E4=-); TBP(C=830,E2=-,E3=-,E4=-); TCF12(C=468,E2=-,E3=-,E4=-); TEAD1(C=-,E2=-,E3=-,E4=53.6); TEAD4(C=-,E2=-,E3=-,E4=41.5); TFDP1(C=-,E2=-,E3=-,E4=41.9); THAP1(C=158,E2=18.7,E3=-,E4=-); THAP12(C=-,E2=-,E3=-,E4=71.9); UBTF(C=341,E2=18.0,E3=-,E4=-); USF2(C=-,E2=-,E3=-,E4=31.6); YY1(C=434,E2=45.6,E3=-,E4=-); ZBED1(C=391,E2=-,E3=25.1,E4=-); ZBTB1(C=-,E2=-,E3=-,E4=38.1); ZBTB33(C=-,E2=-,E3=-,E4=69.2); ZBTB40(C=1000,E2=-,E3=-,E4=-); ZBTB43(C=-,E2=-,E3=-,E4=41.1); ZBTB7A(C=479,E2=10.5,E3=-,E4=-); ZBTB9(C=-,E2=-,E3=-,E4=29.9); ZFX(C=-,E2=-,E3=-,E4=151.8); ZKSCAN8(C=-,E2=-,E3=-,E4=28.2); ZNF24(C=221,E2=-,E3=-,E4=-); ZNF316(C=165,E2=-,E3=114.3,E4=-); ZNF431(C=-,E2=-,E3=-,E4=10.2); ZNF511(C=-,E2=-,E3=-,E4=46.5); ZNF583(C=-,E2=-,E3=-,E4=55.0); ZNF592(C=315,E2=-,E3=82.6,E4=-)">AFF4(C=-,E2=-,E3=-,E4=39.8); AGO1(C=1000,E2=-,E3=61.3,E4=-); ARID4B(C=-,E2=-,E3=-,E4=59.4)...</td>
+<td style="font-size:9px;color:#999" title="No overlap">No overlap</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.76</td>
+<td style="font-size:9px;text-align:center">0.57</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:10px" title="No known erythroid role for RAB40C; potential novel target">No known erythroid role for RAB40C; potential nove</td>
+<td style="font-weight:bold">8.6</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr7:134316632:C:T</td>
+<td>SLC35B4</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.2</td>
+<td style="font-size:10px">5.3e-09</td>
+<td style="font-size:10px">0.000</td>
+<td style="font-size:10px;text-align:center">11</td>
+<td style="text-align:center">2</td>
+<td style="font-size:10px" title="EWSR1-FLI1(Increase); KLF1(Disrupt); KLF10(Decrease); KLF12(Disrupt); KLF14(Decrease); KLF15(Decrease); KLF16(Disrupt); KLF2(Disrupt); KLF4(Disrupt); KLF5(Decrease); KLF6(Disrupt); KLF7(Disrupt); PATZ1(Decrease); PRDM9(Disrupt); SP1(Decrease); SP2(Decrease); SP3(Disrupt); SP4(Disrupt); SP9(Disrupt); TFDP1(Create); ZBED4(Disrupt); ZNF148(Disrupt)">EWSR1-FLI1(Increase); KLF1(Disrupt); KLF10(Decreas...</td>
+<td style="font-size:9px;text-align:center">100</td>
+<td style="font-size:9px" title="AFF4(C=-,E2=-,E3=-,E4=65.8); AGO1(C=381,E2=-,E3=34.7,E4=-); ARID1B(C=-,E2=-,E3=64.6,E4=-); ARID3B(C=-,E2=-,E3=-,E4=40.9); ARID4B(C=-,E2=-,E3=-,E4=111.2); ATF6(C=-,E2=-,E3=-,E4=88.9); BHLHE40(C=286,E2=-,E3=-,E4=-); CAMTA2(C=-,E2=-,E3=-,E4=46.0); CCNT2(C=-,E2=23.4,E3=-,E4=-); CHD1(C=-,E2=30.1,E3=-,E4=-); DMTF1(C=-,E2=-,E3=-,E4=49.8); E2F5(C=-,E2=-,E3=-,E4=56.3); EGR1(C=1000,E2=185.6,E3=-,E4=-); EP400(C=870,E2=-,E3=416.3,E4=-); ERF(C=-,E2=-,E3=-,E4=77.0); FIP1L1(C=843,E2=-,E3=31.2,E4=-); FOSL1(C=-,E2=-,E3=91.2,E4=-); FOXP4(C=-,E2=-,E3=-,E4=55.9); GABPA(C=-,E2=-,E3=786.6,E4=-); GABPB1(C=1000,E2=-,E3=-,E4=-); GATAD2A(C=524,E2=-,E3=43.7,E4=-); HDAC1(C=928,E2=-,E3=-,E4=-); HDAC2(C=474,E2=-,E3=-,E4=-); HDAC8(C=-,E2=-,E3=45.7,E4=-); HMGN3(C=-,E2=33.8,E3=-,E4=-); HMGXB4(C=-,E2=-,E3=-,E4=52.6); HNRNPLL(C=562,E2=-,E3=71.2,E4=-); HOMEZ(C=-,E2=-,E3=-,E4=38.0); IKZF1(C=1000,E2=-,E3=-,E4=-); IRF1(C=-,E2=-,E3=-,E4=29.3); KAT7(C=-,E2=-,E3=-,E4=86.2); KDM5B(C=758,E2=59.1,E3=-,E4=-); L3MBTL2(C=395,E2=-,E3=-,E4=-); MAX(C=1000,E2=-,E3=-,E4=186.2); MLX(C=-,E2=-,E3=-,E4=32.4); MNT(C=549,E2=-,E3=214.1,E4=-); MTA3(C=546,E2=-,E3=93.9,E4=-); MXI1(C=832,E2=-,E3=-,E4=-); MYC(C=979,E2=-,E3=-,E4=76.0); NBN(C=505,E2=-,E3=-,E4=-); NCOA6(C=449,E2=-,E3=118.9,E4=-); NFRKB(C=366,E2=-,E3=17.3,E4=-); NR1H2(C=-,E2=-,E3=-,E4=53.6); NR3C1(C=580,E2=-,E3=-,E4=36.8); NRF1(C=158,E2=-,E3=168.1,E4=-); PCBP1(C=1000,E2=-,E3=37.3,E4=-); PHF20(C=383,E2=-,E3=70.9,E4=-); PHF8(C=1000,E2=275.8,E3=-,E4=-); POLR2A(C=998,E2=-,E3=425.5,E4=-); POLR2B(C=-,E2=-,E3=72.0,E4=-); POLR2G(C=1000,E2=-,E3=401.2,E4=-); PREB(C=-,E2=-,E3=-,E4=42.4); RBBP5(C=-,E2=107.8,E3=-,E4=-); RBFOX2(C=1000,E2=-,E3=506.1,E4=-); RERE(C=-,E2=-,E3=-,E4=42.6); REST(C=1000,E2=-,E3=-,E4=-); RNF2(C=664,E2=-,E3=184.5,E4=-); RREB1(C=-,E2=-,E3=-,E4=70.3); SAP30(C=347,E2=19.6,E3=-,E4=-); SIN3A(C=1000,E2=-,E3=-,E4=-); SIN3B(C=330,E2=-,E3=58.5,E4=-); SMAD4(C=-,E2=-,E3=-,E4=95.1); SMARCE1(C=287,E2=-,E3=66.4,E4=-); SMC3(C=323,E2=-,E3=-,E4=-); STAT6(C=-,E2=-,E3=-,E4=50.3); TCF3(C=-,E2=-,E3=-,E4=54.7); TCF7(C=221,E2=-,E3=13.9,E4=-); TFDP1(C=-,E2=-,E3=-,E4=114.3); TGIF2(C=-,E2=-,E3=-,E4=57.8); THAP1(C=206,E2=24.4,E3=-,E4=-); THAP12(C=-,E2=-,E3=-,E4=44.8); TOE1(C=-,E2=-,E3=-,E4=58.1); TRIM24(C=96,E2=-,E3=25.8,E4=-); TRIM28(C=690,E2=-,E3=-,E4=-); UBTF(C=593,E2=-,E3=-,E4=-); USF2(C=-,E2=-,E3=-,E4=38.2); VEZF1(C=-,E2=-,E3=44.5,E4=-); ZBTB1(C=-,E2=-,E3=-,E4=75.5); ZBTB33(C=-,E2=-,E3=-,E4=64.2); ZBTB40(C=-,E2=-,E3=-,E4=27.2); ZBTB43(C=-,E2=-,E3=-,E4=42.3); ZBTB49(C=-,E2=-,E3=-,E4=34.5); ZBTB7A(C=448,E2=24.6,E3=-,E4=-); ZFX(C=-,E2=-,E3=-,E4=546.4); ZKSCAN8(C=-,E2=-,E3=-,E4=48.1); ZNF12(C=-,E2=-,E3=-,E4=64.5); ZNF133(C=-,E2=-,E3=-,E4=61.4); ZNF134(C=-,E2=-,E3=-,E4=141.9); ZNF212(C=-,E2=-,E3=-,E4=40.4); ZNF24(C=215,E2=-,E3=-,E4=-); ZNF263(C=-,E2=-,E3=-,E4=38.2); ZNF317(C=-,E2=-,E3=-,E4=40.4); ZNF324(C=-,E2=-,E3=-,E4=26.1); ZNF431(C=-,E2=-,E3=-,E4=54.2); ZNF583(C=-,E2=-,E3=-,E4=44.9); ZNF639(C=170,E2=-,E3=-,E4=-); ZNF7(C=-,E2=-,E3=-,E4=48.3); ZNF740(C=-,E2=-,E3=-,E4=31.1); ZNF84(C=-,E2=-,E3=-,E4=58.8); ZSCAN29(C=79,E2=-,E3=10.8,E4=-)">AFF4(C=-,E2=-,E3=-,E4=65.8); AGO1(C=381,E2=-,E3=34.7,E4=-); ARID1B(C=-,E2=-,E3=64.6,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="TFDP1(Create)[ENCODE4:TFDP1(114.3)]">TFDP1(Create)[ENCODE4:TFDP1(114.3)]</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (485bp): rs1646724">nearby (485bp): rs1646724</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.96</td>
+<td style="font-size:9px;text-align:center">-0.94</td>
+<td style="font-size:9px" title="TFDP1(Create,Q=1.00); SP1(Decrease,Q=0.99); TFDP1(Create,Q=0.99); SP1(Decrease,Q=-0.99); SP1(Decrease,Q=0.99); ZNF148(Disrupt,Q=-0.98); KLF16(Disrupt,Q=-0.98); SP1(Decrease,Q=-0.98); KLF16(Disrupt,Q=0.96); ZNF148(Disrupt,Q=0.91); TFDP1(Create,Q=-0.88); TFDP1(Create,Q=-0.66)">TFDP1(Create,Q=1.00)</td>
+<td style="font-size:10px" title="No known erythroid role for SLC35B4; potential novel target">No known erythroid role for SLC35B4; potential nov</td>
+<td style="font-weight:bold">8.5</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr16:622306:C:CG</td>
+<td>WFIKKN1</td>
+<td style="font-size:9px;text-align:center">genic</td>
+<td style="font-size:10px;text-align:center">8.6</td>
+<td style="font-size:10px">1.1e-16</td>
+<td style="font-size:10px">0.000</td>
+<td style="font-size:10px;text-align:center">182</td>
+<td style="text-align:center">3</td>
+<td style="font-size:10px" title="CTCF(Decrease); EGR1(Disrupt); GLIS2(Create); ZNF320(Disrupt); ZNF701(Decrease); ZNF740(Create)">CTCF(Decrease); EGR1(Disrupt); GLIS2(Create); ZNF3...</td>
+<td style="font-size:9px;text-align:center">93</td>
+<td style="font-size:9px" title="ARID1B(C=165,E2=-,E3=166.4,E4=-); ARID4B(C=-,E2=-,E3=-,E4=43.2); ATF3(C=-,E2=-,E3=-,E4=56.5); ATF6(C=-,E2=-,E3=-,E4=28.2); ATF7(C=207,E2=-,E3=110.6,E4=-); BCOR(C=424,E2=-,E3=76.4,E4=-); BHLHE40(C=1000,E2=160.3,E3=-,E4=-); C11orf30(C=114,E2=-,E3=75.4,E4=-); CBFA2T3(C=32,E2=-,E3=45.5,E4=-); CCNT2(C=-,E2=26.4,E3=-,E4=-); CEBPB(C=480,E2=-,E3=167.7,E4=-); CREB1(C=-,E2=-,E3=-,E4=71.9); CREB3L1(C=570,E2=-,E3=105.5,E4=-); CTCF(C=612,E2=112.7,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=288.1); DACH1(C=260,E2=-,E3=36.6,E4=-); DEAF1(C=-,E2=-,E3=-,E4=55.2); DPF2(C=501,E2=-,E3=-,E4=-); E2F1(C=-,E2=-,E3=-,E4=52.0); E2F6(C=312,E2=-,E3=-,E4=-); EGR1(C=561,E2=77.1,E3=-,E4=-); EP400(C=699,E2=-,E3=342.4,E4=-); ETS1(C=425,E2=28.4,E3=-,E4=-); ETV5(C=-,E2=-,E3=-,E4=60.0); FOSL1(C=-,E2=-,E3=262.6,E4=-); FOXK2(C=298,E2=-,E3=47.5,E4=-); GABPA(C=-,E2=-,E3=32.9,E4=-); GABPB1(C=-,E2=-,E3=-,E4=44.2); GATAD2A(C=705,E2=-,E3=58.8,E4=-); GMEB1(C=222,E2=-,E3=-,E4=56.7); HBP1(C=-,E2=-,E3=46.5,E4=-); HCFC1(C=136,E2=31.7,E3=-,E4=-); HDAC1(C=501,E2=-,E3=93.3,E4=-); HMGN3(C=-,E2=37.9,E3=-,E4=-); HMGXB4(C=-,E2=-,E3=-,E4=20.2); HNRNPL(C=353,E2=-,E3=18.2,E4=-); JUND(C=581,E2=-,E3=-,E4=-); KDM4B(C=416,E2=-,E3=23.1,E4=-); KDM5B(C=362,E2=-,E3=-,E4=-); KLF13(C=-,E2=-,E3=35.9,E4=-); MAX(C=959,E2=-,E3=-,E4=119.6); MAZ(C=-,E2=-,E3=-,E4=359.7); MEIS2(C=106,E2=-,E3=74.6,E4=-); MNT(C=582,E2=-,E3=211.9,E4=-); MTA3(C=633,E2=-,E3=109.0,E4=-); MXI1(C=369,E2=-,E3=-,E4=-); MYC(C=1000,E2=-,E3=-,E4=-); MYNN(C=471,E2=-,E3=-,E4=-); NBN(C=481,E2=-,E3=49.2,E4=-); NCOR1(C=207,E2=-,E3=75.9,E4=-); NEUROD1(C=482,E2=-,E3=34.4,E4=-); NFIC(C=1000,E2=-,E3=1514.2,E4=-); NFIX(C=-,E2=-,E3=-,E4=43.7); NR2F1(C=310,E2=-,E3=91.3,E4=-); NR2F6(C=345,E2=-,E3=-,E4=-); NRF1(C=125,E2=-,E3=23.3,E4=-); PKNOX1(C=96,E2=-,E3=224.5,E4=-); POLR2A(C=578,E2=-,E3=213.7,E4=-); POLR2G(C=561,E2=-,E3=140.9,E4=-); RAD21(C=-,E2=-,E3=-,E4=166.8); RB1(C=625,E2=-,E3=56.1,E4=-); RBBP5(C=-,E2=26.7,E3=-,E4=-); RBFOX2(C=585,E2=-,E3=167.3,E4=-); RCOR1(C=-,E2=29.1,E3=-,E4=-); REST(C=107,E2=-,E3=-,E4=-); RNF2(C=724,E2=-,E3=202.0,E4=-); RREB1(C=-,E2=-,E3=-,E4=50.5); SAFB(C=329,E2=-,E3=32.9,E4=-); SKIL(C=435,E2=-,E3=55.2,E4=-); SMAD4(C=-,E2=-,E3=-,E4=136.6); SMC3(C=232,E2=17.6,E3=-,E4=-); SOX6(C=302,E2=-,E3=100.5,E4=-); SP1(C=-,E2=-,E3=-,E4=41.8); SRF(C=-,E2=-,E3=-,E4=45.7); STAT6(C=-,E2=-,E3=-,E4=31.6); TAF1(C=-,E2=23.0,E3=-,E4=-); TARDBP(C=-,E2=-,E3=73.9,E4=-); TBL1XR1(C=357,E2=25.1,E3=-,E4=-); TEAD1(C=-,E2=-,E3=-,E4=37.0); TFAP4(C=-,E2=-,E3=-,E4=97.8); TFDP1(C=-,E2=-,E3=-,E4=55.1); UBTF(C=504,E2=26.5,E3=-,E4=-); VEZF1(C=-,E2=-,E3=560.8,E4=-); XRCC5(C=658,E2=-,E3=33.0,E4=-); ZBTB2(C=265,E2=-,E3=51.8,E4=-); ZBTB7A(C=439,E2=31.5,E3=-,E4=-); ZFP36(C=-,E2=-,E3=24.3,E4=-); ZFX(C=-,E2=-,E3=-,E4=167.3); ZNF12(C=-,E2=-,E3=-,E4=54.5); ZNF263(C=-,E2=-,E3=-,E4=129.2); ZNF281(C=-,E2=-,E3=-,E4=71.7); ZNF395(C=-,E2=-,E3=54.5,E4=-); ZNF764(C=-,E2=-,E3=-,E4=162.3)">ARID1B(C=165,E2=-,E3=166.4,E4=-); ARID4B(C=-,E2=-,E3=-,E4=43.2); ATF3(C=-,E2=-,E3=-,E4=56.5)...</td>
+<td style="font-size:9px;color:#27ae60" title="CTCF(Decrease)[clustered:CTCF(612),ENCODE2:CTCF(112.7)]; EGR1(Disrupt)[clustered:EGR1(561),ENCODE2:EGR1(77.1)]">CTCF(Decrease)[clustered:CTCF(612),ENCODE2:CTCF(112.7)]; EGR...</td>
+<td style="font-size:10px;text-align:center">0.064</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-1.00</td>
+<td style="font-size:9px;text-align:center">-1.00</td>
+<td style="font-size:9px" title="CTCF(Decrease,Q=-1.00); EGR1(Disrupt,Q=0.99); EGR1(Disrupt,Q=-0.99); ZNF740(Create,Q=0.98); ZNF740(Create,Q=0.98); CTCF(Decrease,Q=0.98); ZNF740(Create,Q=-0.84); ZNF740(Create,Q=-0.71)">CTCF(Decrease,Q=-1.00)</td>
+<td style="font-size:10px" title="No known erythroid role for WFIKKN1; potential novel target">No known erythroid role for WFIKKN1; potential nov</td>
+<td style="font-weight:bold">8.0</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr19:40807065:G:T</td>
+<td>EGLN2</td>
+<td style="font-size:9px;text-align:center">genic</td>
+<td style="font-size:10px;text-align:center">7.6</td>
+<td style="font-size:10px">3.5e-11</td>
+<td style="font-size:10px">0.504</td>
+<td style="font-size:10px;text-align:center">853</td>
+<td style="text-align:center">2</td>
+<td style="font-size:10px" title="CTCF(Decrease); ZNF701(Create)">CTCF(Decrease); ZNF701(Create)</td>
+<td style="font-size:9px;text-align:center">74</td>
+<td style="font-size:9px" title="ARNT(C=288,E2=-,E3=43.6,E4=-); ATF7(C=697,E2=-,E3=371.2,E4=-); BHLHE40(C=722,E2=24.6,E3=-,E4=-); CBX1(C=533,E2=-,E3=28.2,E4=-); CREB1(C=-,E2=-,E3=-,E4=102.3); CREM(C=609,E2=-,E3=83.2,E4=-); CTBP1(C=818,E2=-,E3=158.7,E4=-); CTCF(C=1000,E2=187.3,E3=-,E4=-); CTCFL(C=-,E2=121.6,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=68.8); DEAF1(C=-,E2=-,E3=-,E4=43.6); E2F6(C=-,E2=6.4,E3=-,E4=-); E2F8(C=121,E2=-,E3=33.5,E4=-); EGR1(C=413,E2=58.9,E3=-,E4=-); ELF4(C=128,E2=-,E3=-,E4=-); ESRRA(C=251,E2=-,E3=63.6,E4=-); ETS1(C=-,E2=22.3,E3=-,E4=-); ETV1(C=-,E2=-,E3=46.1,E4=-); FOXP4(C=-,E2=-,E3=-,E4=37.8); GABPA(C=-,E2=-,E3=29.1,E4=-); GABPB1(C=-,E2=-,E3=-,E4=52.2); HCFC1(C=-,E2=30.7,E3=-,E4=-); HDAC1(C=331,E2=-,E3=62.6,E4=-); HDGF(C=-,E2=-,E3=36.2,E4=-); HMGN3(C=-,E2=21.2,E3=-,E4=-); IKZF1(C=300,E2=-,E3=60.2,E4=-); IRF1(C=268,E2=-,E3=-,E4=-); JUND(C=1000,E2=55.1,E3=-,E4=-); KAT7(C=-,E2=-,E3=-,E4=43.9); KLF13(C=-,E2=-,E3=39.0,E4=-); KLF16(C=234,E2=-,E3=23.7,E4=-); LEF1(C=247,E2=-,E3=38.7,E4=-); MAX(C=543,E2=-,E3=-,E4=-); MAZ(C=-,E2=-,E3=-,E4=209.4); MBD2(C=221,E2=-,E3=19.0,E4=-); MEIS2(C=259,E2=-,E3=182.5,E4=-); MNT(C=168,E2=-,E3=65.5,E4=-); MTA3(C=354,E2=-,E3=60.9,E4=-); MYC(C=660,E2=-,E3=-,E4=-); NBN(C=426,E2=-,E3=16.0,E4=-); NEUROD1(C=-,E2=-,E3=26.1,E4=-); NFIC(C=-,E2=-,E3=85.1,E4=-); NRF1(C=17,E2=-,E3=77.9,E4=-); PBX2(C=-,E2=-,E3=165.7,E4=-); PKNOX1(C=582,E2=-,E3=1357.5,E4=-); POLR2A(C=465,E2=-,E3=-,E4=-); POLR2AphosphoS2(C=-,E2=44.2,E3=-,E4=-); POLR2AphosphoS5(C=-,E2=31.5,E3=-,E4=-); POLR2B(C=-,E2=-,E3=21.3,E4=-); POLR2G(C=728,E2=-,E3=182.4,E4=-); PRDM10(C=956,E2=-,E3=2996.1,E4=-); RAD21(C=-,E2=-,E3=-,E4=188.3); RBFOX2(C=358,E2=-,E3=103.1,E4=-); RBM22(C=611,E2=-,E3=24.2,E4=-); RCOR1(C=-,E2=60.9,E3=-,E4=-); REST(C=154,E2=-,E3=-,E4=-); RFX1(C=591,E2=-,E3=1133.0,E4=-); SAFB(C=-,E2=-,E3=15.8,E4=-); SKIL(C=577,E2=-,E3=17.6,E4=-); SMAD4(C=-,E2=-,E3=-,E4=66.2); SMC3(C=1000,E2=41.2,E3=-,E4=-); SP1(C=696,E2=-,E3=-,E4=65.9); TEAD4(C=174,E2=-,E3=-,E4=-); TFAP4(C=-,E2=-,E3=-,E4=65.9); VEZF1(C=-,E2=-,E3=107.8,E4=-); YY1(C=396,E2=32.5,E3=-,E4=-); ZBTB33(C=1000,E2=-,E3=-,E4=462.0); ZBTB43(C=-,E2=-,E3=-,E4=43.1); ZEB2(C=294,E2=-,E3=57.5,E4=-); ZNF143(C=779,E2=-,E3=-,E4=-); ZNF24(C=149,E2=-,E3=-,E4=-); ZNF281(C=-,E2=-,E3=-,E4=78.9); ZNF282(C=271,E2=-,E3=-,E4=-); ZNF384(C=259,E2=26.0,E3=-,E4=-)">ARNT(C=288,E2=-,E3=43.6,E4=-); ATF7(C=697,E2=-,E3=371.2,E4=-); BHLHE40(C=722,E2=24.6,E3=-,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="CTCF(Decrease)[clustered:CTCF(1000),ENCODE2:CTCF(187.3)]">CTCF(Decrease)[clustered:CTCF(1000),ENCODE2:CTCF(187.3)]</td>
+<td style="font-size:10px;text-align:center">0.035</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (343bp): rs76443752">nearby (343bp): rs76443752</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-1.00</td>
+<td style="font-size:9px;text-align:center">-1.00</td>
+<td style="font-size:9px" title="CTCF(Decrease,Q=-1.00); CTCF(Decrease,Q=1.00)">CTCF(Decrease,Q=-1.00)</td>
+<td style="font-size:10px" title="EGLN2 in pathway (GOMF_IRON_ION_BINDING); TF link uncharacterized">EGLN2 in pathway (GOMF_IRON_ION_BINDING); TF link </td>
+<td style="font-weight:bold">7.6</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr6:27132003:G:A</td>
+<td>HIST1H2BJ</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.6</td>
+<td style="font-size:10px">5.2e-17</td>
+<td style="font-size:10px">0.706</td>
+<td style="font-size:10px;text-align:center">609</td>
+<td style="text-align:center">3</td>
+<td style="font-size:10px" title="EGR1(Disrupt); KLF15(Disrupt); SP2(Disrupt)">EGR1(Disrupt); KLF15(Disrupt); SP2(Disrupt)</td>
+<td style="font-size:9px;text-align:center">142</td>
+<td style="font-size:9px" title="AFF4(C=-,E2=-,E3=-,E4=45.6); ARID3A(C=553,E2=30.1,E3=-,E4=-); ASH1L(C=274,E2=-,E3=137.4,E4=-); BCLAF1(C=-,E2=39.3,E3=-,E4=-); BMI1(C=302,E2=-,E3=22.6,E4=-); BRD4(C=682,E2=-,E3=-,E4=-); BRD9(C=475,E2=-,E3=51.9,E4=-); CBFA2T2(C=36,E2=-,E3=29.5,E4=-); CBFA2T3(C=48,E2=-,E3=66.6,E4=-); CBX3(C=300,E2=22.8,E3=-,E4=-); CC2D1A(C=675,E2=-,E3=128.5,E4=-); CGGBP1(C=-,E2=-,E3=-,E4=99.8); CHAMP1(C=480,E2=-,E3=49.4,E4=-); CHCHD3(C=-,E2=-,E3=-,E4=95.0); CHD2(C=-,E2=48.0,E3=-,E4=-); CHD7(C=-,E2=5.3,E3=-,E4=-); CREB5(C=-,E2=-,E3=-,E4=58.6); CREM(C=677,E2=-,E3=92.5,E4=-); CSDE1(C=-,E2=-,E3=47.8,E4=-); CTCF(C=867,E2=-,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=337.2); DACH1(C=285,E2=-,E3=40.1,E4=-); DDX20(C=-,E2=-,E3=59.3,E4=-); DEAF1(C=-,E2=-,E3=-,E4=53.2); E2F1(C=1000,E2=-,E3=-,E4=109.2); E2F4(C=-,E2=-,E3=-,E4=196.8); E2F6(C=218,E2=22.5,E3=-,E4=-); E2F7(C=109,E2=-,E3=34.9,E4=-); E2F8(C=423,E2=-,E3=23.0,E4=-); E4F1(C=536,E2=-,E3=-,E4=85.0); EGR1(C=176,E2=30.2,E3=-,E4=-); ELF1(C=1000,E2=-,E3=-,E4=160.7); ELF2(C=-,E2=-,E3=-,E4=230.1); ELF4(C=1000,E2=-,E3=-,E4=96.6); EP300(C=1000,E2=44.4,E3=-,E4=-); EP400(C=974,E2=-,E3=470.8,E4=-); ERF(C=-,E2=-,E3=-,E4=56.9); ETV6(C=252,E2=-,E3=-,E4=-); FIP1L1(C=832,E2=-,E3=6.4,E4=-); FOS(C=-,E2=115.4,E3=-,E4=-); FOSL1(C=-,E2=-,E3=58.4,E4=-); FOXM1(C=1000,E2=-,E3=-,E4=-); FUS(C=799,E2=-,E3=23.9,E4=-); GABPA(C=271,E2=-,E3=284.9,E4=-); GABPB1(C=213,E2=-,E3=-,E4=-); GATAD2B(C=1000,E2=-,E3=137.3,E4=-); GTF2I(C=-,E2=-,E3=-,E4=32.9); HDAC1(C=1000,E2=-,E3=69.2,E4=-); HDAC2(C=724,E2=-,E3=-,E4=-); HDAC3(C=149,E2=-,E3=38.6,E4=-); HEY1(C=-,E2=-,E3=-,E4=61.8); HNRNPK(C=328,E2=-,E3=-,E4=-); HNRNPL(C=911,E2=-,E3=46.9,E4=-); HNRNPUL1(C=648,E2=-,E3=36.0,E4=-); IKZF1(C=444,E2=-,E3=97.4,E4=-); IRF1(C=589,E2=-,E3=-,E4=-); JUND(C=471,E2=29.7,E3=-,E4=-); KAT7(C=-,E2=-,E3=-,E4=38.5); KDM4B(C=365,E2=-,E3=20.3,E4=-); KLF1(C=-,E2=-,E3=194.1,E4=-); KLF6(C=-,E2=-,E3=-,E4=77.3); LARP7(C=-,E2=-,E3=46.9,E4=-); LEF1(C=334,E2=-,E3=-,E4=-); MAFF(C=139,E2=18.5,E3=-,E4=-); MAFG(C=-,E2=-,E3=46.0,E4=-); MAX(C=646,E2=-,E3=-,E4=-); MBD2(C=779,E2=-,E3=66.9,E4=-); MEIS2(C=205,E2=-,E3=144.5,E4=-); MGA(C=-,E2=-,E3=56.3,E4=-); MLLT1(C=1000,E2=-,E3=-,E4=-); MNT(C=328,E2=-,E3=92.4,E4=-); MTA2(C=497,E2=-,E3=-,E4=-); MXI1(C=617,E2=37.3,E3=-,E4=-); MYBL2(C=1000,E2=-,E3=-,E4=-); MYC(C=550,E2=-,E3=-,E4=-); NCOA1(C=198,E2=-,E3=52.4,E4=-); NCOA2(C=280,E2=-,E3=-,E4=-); NCOA6(C=133,E2=-,E3=35.3,E4=-); NCOR1(C=516,E2=-,E3=39.4,E4=-); NEUROD1(C=428,E2=-,E3=27.3,E4=-); NFIC(C=1000,E2=-,E3=11855.8,E4=-); NFIX(C=-,E2=-,E3=-,E4=755.5); NFRKB(C=1000,E2=-,E3=-,E4=-); NFYA(C=-,E2=-,E3=-,E4=215.7); NFYB(C=-,E2=418.4,E3=-,E4=-); PBX2(C=-,E2=-,E3=18.5,E4=-); PHF21A(C=471,E2=-,E3=48.8,E4=-); PHF8(C=229,E2=-,E3=-,E4=-); PKNOX1(C=182,E2=-,E3=340.5,E4=-); POLR2A(C=1000,E2=-,E3=3975.1,E4=-); POLR2AphosphoS2(C=-,E2=30.9,E3=-,E4=-); POLR2AphosphoS5(C=-,E2=82.9,E3=-,E4=-); POLR2G(C=1000,E2=-,E3=254.1,E4=-); PRDM10(C=28,E2=-,E3=88.6,E4=-); PRPF4(C=457,E2=-,E3=26.8,E4=-); PTBP1(C=544,E2=-,E3=33.4,E4=-); RB1(C=584,E2=-,E3=38.2,E4=-); RBBP5(C=-,E2=19.0,E3=-,E4=-); RBFOX2(C=1000,E2=-,E3=423.1,E4=-); RBM22(C=827,E2=-,E3=32.5,E4=-); RBM25(C=1000,E2=-,E3=222.9,E4=-); RBM39(C=180,E2=-,E3=7.1,E4=-); RCOR1(C=-,E2=36.2,E3=-,E4=-); RFX1(C=471,E2=-,E3=809.8,E4=-); RFX7(C=-,E2=-,E3=-,E4=40.1); RLF(C=485,E2=-,E3=38.0,E4=-); SFPQ(C=-,E2=-,E3=20.1,E4=-); SIN3A(C=1000,E2=43.5,E3=-,E4=-); SKIL(C=420,E2=-,E3=53.2,E4=-); SMAD1(C=1000,E2=-,E3=138.8,E4=-); SMAD5(C=1000,E2=-,E3=11.5,E4=-); SMARCE1(C=284,E2=-,E3=71.4,E4=-); SPI1(C=-,E2=42.9,E3=-,E4=-); SUPT5H(C=-,E2=-,E3=115.5,E4=-); TAF9B(C=95,E2=-,E3=26.5,E4=-); TAL1(C=39,E2=-,E3=-,E4=-); TBL1XR1(C=534,E2=37.5,E3=-,E4=-); TEAD4(C=320,E2=-,E3=-,E4=-); TFAP4(C=-,E2=-,E3=-,E4=24.9); TFDP1(C=-,E2=-,E3=-,E4=83.0); THAP12(C=-,E2=-,E3=-,E4=54.7); TRIM24(C=177,E2=-,E3=-,E4=-); TRIM28(C=401,E2=-,E3=24.7,E4=-); U2AF1(C=745,E2=-,E3=13.3,E4=-); VEZF1(C=-,E2=-,E3=105.7,E4=-); YY1(C=554,E2=-,E3=-,E4=-); ZBTB12(C=-,E2=-,E3=-,E4=34.6); ZBTB40(C=88,E2=-,E3=-,E4=-); ZC3H4(C=-,E2=-,E3=-,E4=46.2); ZC3H8(C=-,E2=-,E3=26.4,E4=-); ZFX(C=-,E2=-,E3=-,E4=48.7); ZKSCAN1(C=271,E2=-,E3=22.8,E4=-); ZMIZ1(C=-,E2=21.5,E3=-,E4=-); ZNF148(C=-,E2=-,E3=16.3,E4=-); ZNF175(C=-,E2=-,E3=45.4,E4=-); ZNF197(C=-,E2=-,E3=6.5,E4=-); ZNF445(C=-,E2=-,E3=-,E4=41.4); ZNF551(C=-,E2=-,E3=-,E4=44.2); ZNF644(C=-,E2=-,E3=56.8,E4=-); ZNF766(C=-,E2=-,E3=65.6,E4=-); ZNF778(C=-,E2=-,E3=-,E4=48.4); ZNF83(C=-,E2=-,E3=47.7,E4=-)">AFF4(C=-,E2=-,E3=-,E4=45.6); ARID3A(C=553,E2=30.1,E3=-,E4=-); ASH1L(C=274,E2=-,E3=137.4,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="EGR1(Disrupt)[clustered:EGR1(176),ENCODE2:EGR1(30.2)]">EGR1(Disrupt)[clustered:EGR1(176),ENCODE2:EGR1(30.2)]</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (307bp): rs41269245">nearby (307bp): rs41269245</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.72</td>
+<td style="font-size:9px;text-align:center">-0.74</td>
+<td style="font-size:9px" title="EGR1(Disrupt,Q=0.97); EGR1(Disrupt,Q=-0.96)">EGR1(Disrupt,Q=0.97)</td>
+<td style="font-size:10px" title="No known erythroid role for HIST1H2BJ; potential novel target">No known erythroid role for HIST1H2BJ; potential n</td>
+<td style="font-weight:bold">7.5</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr11:3379262:G:GC</td>
+<td>ZNF195</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.0</td>
+<td style="font-size:10px">1.6e-07</td>
+<td style="font-size:10px">0.022</td>
+<td style="font-size:10px;text-align:center">181</td>
+<td style="text-align:center">1</td>
+<td style="font-size:10px" title="EGR1(Create); EGR2(Create); EGR3(Create); EGR4(Create); KLF11(Create); KLF16(Decrease); KLF5(Disrupt); KLF9(Disrupt); PATZ1(Disrupt); PRDM9(Create); SP3(Decrease); SP9(Create); WT1(Create); ZBED4(Disrupt); ZNF460(Create); ZSCAN31(Create)">EGR1(Create); EGR2(Create); EGR3(Create); EGR4(Cre...</td>
+<td style="font-size:9px;text-align:center">143</td>
+<td style="font-size:9px" title="AFF1(C=87,E2=-,E3=70.7,E4=-); AFF4(C=-,E2=-,E3=-,E4=57.0); ARID1B(C=109,E2=-,E3=50.8,E4=-); ARID3A(C=706,E2=30.8,E3=-,E4=-); ARID4B(C=-,E2=-,E3=-,E4=83.6); ARNT(C=473,E2=-,E3=-,E4=-); ASH1L(C=301,E2=-,E3=150.8,E4=-); ATF6(C=-,E2=-,E3=-,E4=27.6); BCLAF1(C=-,E2=49.7,E3=-,E4=-); BCOR(C=372,E2=-,E3=67.0,E4=-); BHLHE40(C=441,E2=60.1,E3=-,E4=-); CBX1(C=1000,E2=-,E3=60.5,E4=-); CBX3(C=1000,E2=95.1,E3=-,E4=-); CC2D1A(C=163,E2=-,E3=25.4,E4=-); CHAMP1(C=59,E2=-,E3=58.1,E4=-); CHD2(C=-,E2=59.6,E3=-,E4=-); CREB1(C=-,E2=-,E3=-,E4=46.1); CREB3L1(C=385,E2=-,E3=71.3,E4=-); CREM(C=549,E2=-,E3=-,E4=-); CTBP1(C=532,E2=-,E3=103.2,E4=-); CTCF(C=238,E2=35.6,E3=-,E4=-); CXXC5(C=-,E2=-,E3=-,E4=96.9); DDX20(C=-,E2=-,E3=76.4,E4=-); DIDO1(C=-,E2=-,E3=36.1,E4=-); DPF2(C=625,E2=-,E3=52.3,E4=-); E2F1(C=56,E2=-,E3=-,E4=-); E2F6(C=856,E2=27.0,E3=-,E4=-); E4F1(C=327,E2=-,E3=-,E4=-); EGR1(C=578,E2=76.4,E3=-,E4=-); ELF1(C=1000,E2=-,E3=-,E4=165.8); ELF2(C=-,E2=-,E3=-,E4=100.0); ELF4(C=1000,E2=-,E3=-,E4=54.1); EP300(C=780,E2=30.2,E3=-,E4=-); EP400(C=1000,E2=-,E3=622.6,E4=-); ESRRA(C=357,E2=-,E3=90.5,E4=-); ETS1(C=407,E2=24.0,E3=-,E4=-); ETV1(C=-,E2=-,E3=84.2,E4=-); ETV5(C=-,E2=-,E3=-,E4=74.6); ETV6(C=506,E2=-,E3=-,E4=-); FOS(C=-,E2=97.8,E3=-,E4=-); FOSL1(C=-,E2=-,E3=61.9,E4=-); FOXK2(C=350,E2=-,E3=55.8,E4=-); FOXM1(C=-,E2=-,E3=-,E4=28.2); GABPA(C=1000,E2=-,E3=1087.9,E4=-); GABPB1(C=1000,E2=-,E3=-,E4=382.6); GATA2(C=235,E2=-,E3=-,E4=-); GMEB1(C=101,E2=-,E3=-,E4=-); GTF2B(C=-,E2=28.1,E3=-,E4=-); GTF2E2(C=-,E2=-,E3=50.1,E4=-); GTF2F1(C=-,E2=-,E3=92.1,E4=-); HCFC1(C=577,E2=83.5,E3=-,E4=-); HDAC1(C=1000,E2=-,E3=91.2,E4=-); HDAC2(C=715,E2=-,E3=96.9,E4=-); HNRNPLL(C=140,E2=-,E3=22.7,E4=-); IRF1(C=1000,E2=-,E3=-,E4=-); IRF2(C=234,E2=-,E3=-,E4=-); JUND(C=361,E2=28.5,E3=-,E4=-); KAT7(C=-,E2=-,E3=-,E4=68.7); KDM4B(C=748,E2=-,E3=41.6,E4=-); KDM5B(C=-,E2=67.9,E3=-,E4=-); L3MBTL2(C=677,E2=-,E3=122.2,E4=-); LCOR(C=-,E2=-,E3=-,E4=29.3); LEF1(C=327,E2=-,E3=51.2,E4=-); MAFK(C=-,E2=25.4,E3=-,E4=-); MAX(C=1000,E2=-,E3=-,E4=-); MAZ(C=-,E2=-,E3=-,E4=113.9); MBD2(C=659,E2=-,E3=56.6,E4=-); MEIS2(C=466,E2=-,E3=328.4,E4=-); MGA(C=496,E2=-,E3=250.2,E4=-); MITF(C=82,E2=-,E3=34.8,E4=-); MLLT1(C=194,E2=-,E3=87.4,E4=-); MNT(C=965,E2=-,E3=371.9,E4=-); MTA3(C=628,E2=-,E3=108.1,E4=-); MYC(C=1000,E2=-,E3=-,E4=80.0); NBN(C=766,E2=-,E3=78.3,E4=-); NCOA1(C=1000,E2=-,E3=61.6,E4=-); NCOR1(C=143,E2=-,E3=52.5,E4=-); NEUROD1(C=397,E2=-,E3=25.9,E4=-); NFE2(C=487,E2=-,E3=55.3,E4=-); NFIC(C=-,E2=-,E3=121.4,E4=-); NFYA(C=-,E2=-,E3=-,E4=274.3); NFYB(C=-,E2=185.4,E3=-,E4=-); NR2C1(C=71,E2=-,E3=123.1,E4=-); NR2F1(C=148,E2=-,E3=23.9,E4=-); NR2F2(C=354,E2=43.6,E3=-,E4=-); NRF1(C=81,E2=-,E3=134.4,E4=-); PBX2(C=-,E2=-,E3=781.7,E4=-); PCBP1(C=-,E2=-,E3=10.2,E4=-); PHF21A(C=457,E2=-,E3=47.4,E4=-); PHF8(C=1000,E2=215.7,E3=-,E4=-); PKNOX1(C=1000,E2=-,E3=7707.1,E4=-); PML(C=606,E2=64.3,E3=-,E4=-); POLR2A(C=1000,E2=-,E3=719.1,E4=-); POLR2G(C=1000,E2=-,E3=535.3,E4=-); POLR2H(C=-,E2=-,E3=77.1,E4=-); RAD51(C=53,E2=-,E3=38.9,E4=-); RBBP5(C=-,E2=99.4,E3=-,E4=-); RBFOX2(C=1000,E2=-,E3=674.5,E4=-); RBM25(C=837,E2=-,E3=92.5,E4=-); RBM39(C=682,E2=-,E3=26.8,E4=-); RLF(C=1000,E2=-,E3=85.0,E4=-); RNF2(C=986,E2=-,E3=97.9,E4=-); SIN3A(C=1000,E2=-,E3=-,E4=-); SIN3B(C=422,E2=-,E3=10.5,E4=-); SIX5(C=189,E2=-,E3=-,E4=-); SMAD4(C=-,E2=-,E3=-,E4=87.8); SMARCA4(C=505,E2=-,E3=69.4,E4=-); SOX6(C=425,E2=-,E3=141.3,E4=-); SP1(C=1000,E2=-,E3=-,E4=113.4); SP2(C=-,E2=39.0,E3=-,E4=-); SUPT5H(C=-,E2=-,E3=381.5,E4=-); TAF9B(C=568,E2=-,E3=159.2,E4=-); TBL1XR1(C=209,E2=-,E3=-,E4=-); TBP(C=1000,E2=134.2,E3=-,E4=-); TEAD1(C=-,E2=-,E3=-,E4=63.4); TEAD4(C=239,E2=-,E3=-,E4=-); TFAP4(C=-,E2=-,E3=-,E4=117.8); TFDP1(C=-,E2=-,E3=-,E4=29.3); TRIM28(C=449,E2=-,E3=51.0,E4=-); UBTF(C=991,E2=52.1,E3=-,E4=-); USF1(C=-,E2=-,E3=-,E4=135.4); VEZF1(C=-,E2=-,E3=86.7,E4=-); XRCC5(C=991,E2=-,E3=36.5,E4=-); YY1(C=928,E2=-,E3=-,E4=-); ZBED1(C=595,E2=-,E3=38.2,E4=-); ZBTB1(C=-,E2=-,E3=-,E4=15.4); ZBTB11(C=1000,E2=-,E3=-,E4=1520.6); ZBTB40(C=1000,E2=-,E3=-,E4=-); ZBTB7A(C=476,E2=34.1,E3=-,E4=-); ZC3H8(C=-,E2=-,E3=76.7,E4=-); ZEB2(C=-,E2=-,E3=57.2,E4=-); ZFX(C=-,E2=-,E3=-,E4=513.7); ZHX1(C=659,E2=-,E3=6.1,E4=-); ZKSCAN1(C=233,E2=-,E3=-,E4=-); ZNF175(C=-,E2=-,E3=28.6,E4=-); ZNF184(C=220,E2=-,E3=-,E4=-); ZNF232(C=-,E2=-,E3=-,E4=13.1); ZNF24(C=992,E2=-,E3=-,E4=-); ZNF384(C=-,E2=19.8,E3=-,E4=-); ZNF511(C=-,E2=-,E3=-,E4=47.0); ZNF589(C=-,E2=-,E3=44.8,E4=-); ZNF639(C=392,E2=-,E3=-,E4=-); ZNF7(C=-,E2=-,E3=-,E4=46.8)">AFF1(C=87,E2=-,E3=70.7,E4=-); AFF4(C=-,E2=-,E3=-,E4=57.0); ARID1B(C=109,E2=-,E3=50.8,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="EGR1(Create)[clustered:EGR1(578),ENCODE2:EGR1(76.4)]">EGR1(Create)[clustered:EGR1(578),ENCODE2:EGR1(76.4)]</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.92</td>
+<td style="font-size:9px;text-align:center">0.90</td>
+<td style="font-size:9px" title="EGR1(Create,Q=0.99); KLF16(Decrease,Q=0.99); EGR1(Create,Q=0.98); KLF16(Decrease,Q=0.97)">EGR1(Create,Q=0.99)</td>
+<td style="font-size:10px" title="No known erythroid role for ZNF195; potential novel target">No known erythroid role for ZNF195; potential nove</td>
+<td style="font-weight:bold">7.4</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr16:88810611:G:A</td>
+<td>APRT</td>
+<td style="font-size:9px;text-align:center">genic</td>
+<td style="font-size:10px;text-align:center">1.4</td>
+<td style="font-size:10px">4.8e-14</td>
+<td style="font-size:10px">0.211</td>
+<td style="font-size:10px;text-align:center">486</td>
+<td style="text-align:center">6</td>
+<td style="font-size:10px" title="ZNF324(Create)">ZNF324(Create)</td>
+<td style="font-size:9px;text-align:center">36</td>
+<td style="font-size:9px" title="AGO1(C=1000,E2=-,E3=75.3,E4=-); ARID4B(C=-,E2=-,E3=-,E4=42.4); ATF7(C=94,E2=-,E3=50.0,E4=-); C11orf30(C=150,E2=-,E3=99.0,E4=-); CREM(C=206,E2=-,E3=28.1,E4=-); E2F6(C=-,E2=20.1,E3=-,E4=-); ELF1(C=-,E2=-,E3=-,E4=36.2); ETS1(C=-,E2=25.2,E3=-,E4=-); GABPB1(C=-,E2=-,E3=-,E4=41.3); HCFC1(C=119,E2=23.6,E3=-,E4=-); HDAC1(C=410,E2=-,E3=-,E4=-); KAT7(C=-,E2=-,E3=-,E4=42.5); LCOR(C=-,E2=-,E3=-,E4=30.3); MAX(C=822,E2=-,E3=-,E4=-); MAZ(C=-,E2=-,E3=-,E4=45.9); MEIS2(C=215,E2=-,E3=151.8,E4=-); MNT(C=378,E2=-,E3=133.7,E4=-); MXI1(C=533,E2=33.1,E3=-,E4=-); MYC(C=271,E2=-,E3=-,E4=-); NFE2(C=668,E2=-,E3=70.1,E4=-); PKNOX1(C=121,E2=-,E3=282.2,E4=-); POLR2A(C=1000,E2=-,E3=251.6,E4=-); POLR2AphosphoS2(C=-,E2=30.2,E3=-,E4=-); POLR2G(C=1000,E2=-,E3=273.8,E4=-); POLR2H(C=-,E2=-,E3=86.0,E4=-); PRDM10(C=38,E2=-,E3=119.2,E4=-); RB1(C=442,E2=-,E3=39.7,E4=-); RBFOX2(C=1000,E2=-,E3=383.8,E4=-); SIN3A(C=635,E2=54.1,E3=-,E4=-); SIN3B(C=135,E2=-,E3=31.2,E4=-); SPI1(C=-,E2=43.4,E3=-,E4=-); SUPT5H(C=-,E2=-,E3=217.8,E4=-); THAP7(C=-,E2=-,E3=-,E4=61.7); VEZF1(C=-,E2=-,E3=49.9,E4=-); ZNF316(C=98,E2=-,E3=67.8,E4=-); ZNF592(C=217,E2=-,E3=55.9,E4=-)">AGO1(C=1000,E2=-,E3=75.3,E4=-); ARID4B(C=-,E2=-,E3=-,E4=42.4); ATF7(C=94,E2=-,E3=50.0,E4=-)...</td>
+<td style="font-size:9px;color:#999" title="No overlap">No overlap</td>
+<td style="font-size:10px;text-align:center">0.080</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (5bp): rs150156607, rs8191487, rs8191489">nearby (5bp): rs150156607, rs8191487, rs...</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.61</td>
+<td style="font-size:9px;text-align:center">-0.89</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:10px" title="No known erythroid role for APRT; potential novel target">No known erythroid role for APRT; potential novel </td>
+<td style="font-weight:bold">6.9</td>
+</tr><tr>
+<td style="background:#e74c3c;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Novel</td>
+<td>DRAGEN:chr6:139518262:G:A</td>
+<td>LINC01625</td>
+<td style="font-size:9px;text-align:center">intergenic</td>
+<td style="font-size:10px;text-align:center">43.9</td>
+<td style="font-size:10px">7.2e-11</td>
+<td style="font-size:10px">0.735</td>
+<td style="font-size:10px;text-align:center">767</td>
+<td style="text-align:center">5</td>
+<td style="font-size:10px" title="ESR1(Disrupt); ESR2(Disrupt); THRB(Create)">ESR1(Disrupt); ESR2(Disrupt); THRB(Create)</td>
+<td style="font-size:9px;text-align:center">46</td>
+<td style="font-size:9px" title="ADNP(C=-,E2=-,E3=147.1,E4=-); ATF4(C=-,E2=-,E3=-,E4=42.8); CBFA2T3(C=152,E2=-,E3=213.6,E4=-); CEBPB(C=756,E2=-,E3=386.9,E4=-); CEBPG(C=-,E2=-,E3=-,E4=103.5); CHAMP1(C=340,E2=-,E3=59.3,E4=-); CREB3L1(C=227,E2=-,E3=42.1,E4=-); CTBP1(C=595,E2=-,E3=53.8,E4=-); EP400(C=245,E2=-,E3=-,E4=-); ESRRA(C=243,E2=-,E3=61.6,E4=-); ETV5(C=-,E2=-,E3=-,E4=45.2); FOSL1(C=-,E2=-,E3=23.1,E4=-); GTF2I(C=-,E2=-,E3=-,E4=59.4); HDAC2(C=547,E2=-,E3=-,E4=-); HMBOX1(C=406,E2=-,E3=50.4,E4=-); HMG20A(C=-,E2=-,E3=-,E4=50.6); KDM1A(C=422,E2=-,E3=137.1,E4=-); KDM4B(C=506,E2=-,E3=13.4,E4=-); KLF16(C=275,E2=-,E3=-,E4=-); MAX(C=211,E2=-,E3=-,E4=-); MNT(C=257,E2=-,E3=62.8,E4=-); MTA3(C=161,E2=-,E3=27.7,E4=-); MYC(C=295,E2=-,E3=-,E4=70.5); NCOR1(C=116,E2=-,E3=42.3,E4=-); NFE2(C=185,E2=-,E3=-,E4=-); NR2C1(C=65,E2=-,E3=-,E4=-); NR2F1(C=712,E2=-,E3=92.6,E4=-); NRF1(C=106,E2=-,E3=57.1,E4=-); POLR2A(C=566,E2=-,E3=-,E4=-); RAD21(C=-,E2=-,E3=-,E4=53.9); RCOR1(C=-,E2=34.4,E3=-,E4=-); SMAD4(C=-,E2=-,E3=-,E4=90.2); SMARCA4(C=1000,E2=-,E3=-,E4=-); SOX6(C=304,E2=-,E3=100.9,E4=-); SREBF2(C=-,E2=-,E3=-,E4=15.9); TAL1(C=32,E2=-,E3=-,E4=-); TBL1XR1(C=515,E2=36.2,E3=-,E4=-); TCF3(C=-,E2=-,E3=-,E4=56.2); TEAD4(C=254,E2=-,E3=-,E4=-); TRIM24(C=299,E2=-,E3=-,E4=-); VEZF1(C=-,E2=-,E3=77.5,E4=-); ZNF12(C=-,E2=-,E3=-,E4=50.4); ZNF263(C=-,E2=-,E3=-,E4=42.6); ZNF592(C=227,E2=-,E3=59.0,E4=-); ZNF740(C=-,E2=-,E3=-,E4=63.1); ZNF766(C=-,E2=-,E3=42.1,E4=-)">ADNP(C=-,E2=-,E3=147.1,E4=-); ATF4(C=-,E2=-,E3=-,E4=42.8); CBFA2T3(C=152,E2=-,E3=213.6,E4=-)...</td>
+<td style="font-size:9px;color:#999" title="No overlap">No overlap</td>
+<td style="font-size:10px;text-align:center">0.092</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (19bp): rs56822174, rs608662, rs61286700, rs643381, rs9376427">nearby (19bp): rs56822174, rs608662, rs6...</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.63</td>
+<td style="font-size:9px;text-align:center">0.88</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:10px" title="No known erythroid role for LINC01625; potential novel target">No known erythroid role for LINC01625; potential n</td>
+<td style="font-weight:bold">6.9</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr14:63543502:G:A</td>
+<td>PPP2R5E</td>
+<td style="font-size:9px;text-align:center">promoter</td>
+<td style="font-size:10px;text-align:center">0.1</td>
+<td style="font-size:10px">2.6e-07</td>
+<td style="font-size:10px">0.069</td>
+<td style="font-size:10px;text-align:center">86</td>
+<td style="text-align:center">1</td>
+<td style="font-size:10px" title="E2F1(Create); E2F7(Create); E2F8(Create); ZIC5(Disrupt); ZNF93(Disrupt)">E2F1(Create); E2F7(Create); E2F8(Create); ZIC5(Dis...</td>
+<td style="font-size:9px;text-align:center">81</td>
+<td style="font-size:9px" title="ASH1L(C=788,E2=-,E3=394.3,E4=-); ATF7(C=181,E2=-,E3=96.4,E4=-); C11orf30(C=176,E2=-,E3=116.4,E4=-); CC2D1A(C=219,E2=-,E3=41.8,E4=-); CEBPZ(C=-,E2=-,E3=23.6,E4=-); CHD2(C=-,E2=67.2,E3=-,E4=-); CREB1(C=-,E2=-,E3=-,E4=115.2); CREB3L1(C=199,E2=-,E3=14.0,E4=-); CTBP1(C=127,E2=-,E3=24.7,E4=-); CXXC5(C=-,E2=-,E3=-,E4=89.2); DDX20(C=-,E2=-,E3=281.1,E4=-); DIDO1(C=-,E2=-,E3=31.4,E4=-); DMTF1(C=-,E2=-,E3=-,E4=313.9); E2F1(C=138,E2=-,E3=-,E4=-); E2F6(C=226,E2=21.5,E3=-,E4=-); E2F8(C=271,E2=-,E3=74.8,E4=-); E4F1(C=179,E2=-,E3=-,E4=-); EGR1(C=-,E2=16.4,E3=-,E4=-); ELF1(C=1000,E2=-,E3=-,E4=116.5); ELF2(C=-,E2=-,E3=-,E4=157.9); ELF4(C=780,E2=-,E3=-,E4=47.1); EP400(C=481,E2=-,E3=233.0,E4=-); ETV1(C=-,E2=-,E3=81.6,E4=-); FOS(C=-,E2=125.6,E3=-,E4=-); FOXK2(C=351,E2=-,E3=55.9,E4=-); FOXM1(C=192,E2=-,E3=-,E4=-); GABPA(C=1000,E2=-,E3=263.5,E4=-); GABPB1(C=366,E2=-,E3=-,E4=73.1); GTF2E2(C=-,E2=-,E3=74.0,E4=-); HCFC1(C=364,E2=57.7,E3=-,E4=-); HDAC1(C=697,E2=-,E3=-,E4=-); HMG20A(C=-,E2=-,E3=-,E4=41.0); HNRNPLL(C=724,E2=-,E3=15.2,E4=-); IRF1(C=1000,E2=-,E3=-,E4=-); IRF2(C=283,E2=-,E3=-,E4=-); JUND(C=301,E2=23.0,E3=-,E4=-); KDM5B(C=592,E2=-,E3=-,E4=-); L3MBTL2(C=279,E2=-,E3=113.1,E4=-); MAX(C=1000,E2=-,E3=-,E4=-); MAZ(C=-,E2=-,E3=-,E4=63.2); MBD2(C=1000,E2=-,E3=102.2,E4=-); MEIS2(C=64,E2=-,E3=45.4,E4=-); MLLT1(C=368,E2=-,E3=-,E4=-); MNT(C=753,E2=-,E3=208.0,E4=-); MTA3(C=141,E2=-,E3=24.3,E4=-); MYC(C=642,E2=-,E3=-,E4=-); NEUROD1(C=1000,E2=-,E3=66.9,E4=-); NFYA(C=-,E2=-,E3=-,E4=454.9); NFYB(C=-,E2=83.2,E3=-,E4=-); NRF1(C=498,E2=-,E3=32.8,E4=-); PBX2(C=-,E2=-,E3=549.3,E4=-); PCBP1(C=956,E2=-,E3=-,E4=-); PHF20(C=309,E2=-,E3=57.1,E4=-); PHF8(C=1000,E2=153.8,E3=-,E4=-); PKNOX1(C=1000,E2=-,E3=3559.2,E4=-); PML(C=300,E2=31.8,E3=-,E4=-); POLR2A(C=1000,E2=-,E3=431.5,E4=-); POLR2G(C=1000,E2=-,E3=463.4,E4=-); POLR2H(C=-,E2=-,E3=64.0,E4=-); PRDM10(C=59,E2=-,E3=184.2,E4=-); RB1(C=546,E2=-,E3=29.7,E4=-); RBFOX2(C=1000,E2=-,E3=491.7,E4=-); RBM25(C=1000,E2=-,E3=122.7,E4=-); SMAD5(C=595,E2=-,E3=39.9,E4=-); SP1(C=1000,E2=-,E3=-,E4=39.7); SP2(C=-,E2=81.8,E3=-,E4=-); SPI1(C=-,E2=17.6,E3=-,E4=-); SUPT5H(C=-,E2=-,E3=263.2,E4=-); TAF9B(C=313,E2=-,E3=87.6,E4=-); TBL1XR1(C=394,E2=9.0,E3=-,E4=-); TBP(C=604,E2=53.3,E3=-,E4=-); TFAP4(C=-,E2=-,E3=-,E4=108.4); THAP1(C=1000,E2=120.0,E3=-,E4=-); VEZF1(C=-,E2=-,E3=180.6,E4=-); XRCC5(C=924,E2=-,E3=9.8,E4=-); YY1(C=1000,E2=-,E3=-,E4=-); ZBTB11(C=283,E2=-,E3=-,E4=53.2); ZBTB40(C=365,E2=-,E3=-,E4=-); ZNF143(C=1000,E2=-,E3=-,E4=-); ZNF148(C=-,E2=-,E3=21.0,E4=-); ZNF639(C=127,E2=-,E3=-,E4=-)">ASH1L(C=788,E2=-,E3=394.3,E4=-); ATF7(C=181,E2=-,E3=96.4,E4=-); C11orf30(C=176,E2=-,E3=116.4,E4=-)...</td>
+<td style="font-size:9px;color:#27ae60" title="E2F1(Create)[clustered:E2F1(138)]; E2F8(Create)[clustered:E2F8(271),ENCODE3:E2F8(74.8)]">E2F1(Create)[clustered:E2F1(138)]; E2F8(Create)[clustered:E2...</td>
+<td style="font-size:10px;text-align:center">1.000</td>
+<td style="font-size:9px;color:#8e44ad" title="nearby (326bp): rs189374035">nearby (326bp): rs189374035</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.73</td>
+<td style="font-size:9px;text-align:center">-0.02</td>
+<td style="font-size:9px" title="E2F1(Create,Q=1.00); E2F8(Create,Q=1.00); E2F1(Create,Q=1.00); E2F1(Create,Q=0.94); E2F8(Create,Q=0.76); E2F1(Create,Q=0.67)">E2F1(Create,Q=1.00)</td>
+<td style="font-size:10px" title="PPP2R5E in pathway (REACTOME_PLATELET_HOMEOSTASIS); TF link uncharacterized">PPP2R5E in pathway (REACTOME_PLATELET_HOMEOSTASIS)</td>
+<td style="font-weight:bold">6.8</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr16:318854:T:C</td>
+<td>PDIA2</td>
+<td style="font-size:9px;text-align:center">genic</td>
+<td style="font-size:10px;text-align:center">35.8</td>
+<td style="font-size:10px">1.6e-19</td>
+<td style="font-size:10px">0.046</td>
+<td style="font-size:10px;text-align:center">238</td>
+<td style="text-align:center">4</td>
+<td style="font-size:10px" title="PLAGL2(Create); ZFX(Disrupt)">PLAGL2(Create); ZFX(Disrupt)</td>
+<td style="font-size:9px;text-align:center">4</td>
+<td style="font-size:9px" title="CTCF(C=1000,E2=90.7,E3=-,E4=-); RAD21(C=-,E2=-,E3=-,E4=59.3); RBM22(C=567,E2=-,E3=34.1,E4=-); ZBTB33(C=799,E2=-,E3=-,E4=310.7)">CTCF(C=1000,E2=90.7,E3=-,E4=-); RAD21(C=-,E2=-,E3=-,E4=59.3); RBM22(C=567,E2=-,E3=34.1,E4=-)...</td>
+<td style="font-size:9px;color:#999" title="No overlap">No overlap</td>
+<td style="font-size:10px;text-align:center">0.012</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.22</td>
+<td style="font-size:9px;text-align:center">0.07</td>
+<td style="font-size:9px" title="ZFX(Disrupt,Q=0.94); ZFX(Disrupt,Q=-0.72)">ZFX(Disrupt,Q=0.94)</td>
+<td style="font-size:10px" title="PDIA2 in pathway (GOBP_PLATELET_ACTIVATION); TF link uncharacterized">PDIA2 in pathway (GOBP_PLATELET_ACTIVATION); TF li</td>
+<td style="font-weight:bold">5.9</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr8:41792615:C:T</td>
+<td>ANK1</td>
+<td style="font-size:9px;text-align:center">genic</td>
+<td style="font-size:10px;text-align:center">5.2</td>
+<td style="font-size:10px">4.0e-08</td>
+<td style="font-size:10px">0.164</td>
+<td style="font-size:10px;text-align:center">795</td>
+<td style="text-align:center">1</td>
+<td style="font-size:10px" title="KLF15(Disrupt); PATZ1(Decrease)">KLF15(Disrupt); PATZ1(Decrease)</td>
+<td style="font-size:9px;text-align:center">137</td>
+<td style="font-size:9px" title="AFF1(C=114,E2=-,E3=92.2,E4=-); ARID1B(C=844,E2=-,E3=789.9,E4=-); ARID3A(C=919,E2=41.7,E3=-,E4=-); ARID4B(C=-,E2=-,E3=-,E4=56.5); ARNT(C=673,E2=-,E3=74.5,E4=-); ASH1L(C=93,E2=-,E3=46.4,E4=-); ATF2(C=813,E2=-,E3=-,E4=-); ATF3(C=1000,E2=-,E3=-,E4=65.5); ATF7(C=619,E2=-,E3=97.7,E4=-); BACH1(C=-,E2=-,E3=56.5,E4=-); BHLHE40(C=308,E2=-,E3=-,E4=-); BRD9(C=827,E2=-,E3=23.4,E4=-); C11orf30(C=141,E2=-,E3=93.0,E4=-); CBFA2T3(C=64,E2=-,E3=89.8,E4=-); CREB3L1(C=245,E2=-,E3=45.5,E4=-); CREM(C=203,E2=-,E3=27.7,E4=-); CSDE1(C=-,E2=-,E3=110.6,E4=-); CTBP1(C=422,E2=-,E3=81.8,E4=-); CTCF(C=282,E2=-,E3=-,E4=-); CUX1(C=-,E2=-,E3=29.6,E4=-); CXXC5(C=-,E2=-,E3=-,E4=206.3); DPF2(C=1000,E2=-,E3=532.7,E4=-); E2F1(C=429,E2=-,E3=-,E4=-); E2F6(C=507,E2=49.2,E3=-,E4=-); E4F1(C=95,E2=-,E3=-,E4=-); EGR1(C=765,E2=94.8,E3=-,E4=-); ELF1(C=202,E2=-,E3=-,E4=-); ELF4(C=381,E2=-,E3=-,E4=-); EP300(C=592,E2=71.0,E3=-,E4=-); EP400(C=675,E2=-,E3=319.3,E4=-); ESRRA(C=287,E2=-,E3=11.8,E4=-); ETV1(C=-,E2=-,E3=133.4,E4=-); ETV5(C=-,E2=-,E3=-,E4=102.3); FOS(C=-,E2=60.0,E3=-,E4=-); FOSL1(C=1000,E2=-,E3=860.9,E4=-); FOXA3(C=-,E2=-,E3=-,E4=55.3); FOXK1(C=-,E2=-,E3=-,E4=46.6); FOXK2(C=1000,E2=-,E3=242.2,E4=-); FOXP1(C=-,E2=-,E3=-,E4=23.9); GABPA(C=173,E2=-,E3=108.5,E4=-); GABPB1(C=71,E2=-,E3=-,E4=-); GMEB1(C=111,E2=-,E3=-,E4=-); GTF2F1(C=-,E2=-,E3=61.5,E4=-); HCFC1(C=124,E2=-,E3=-,E4=-); HDAC1(C=752,E2=-,E3=142.4,E4=-); HDAC2(C=941,E2=-,E3=94.4,E4=-); HDAC3(C=-,E2=-,E3=56.7,E4=-); HES1(C=227,E2=-,E3=47.5,E4=-); HMG20A(C=-,E2=-,E3=-,E4=32.9); HNRNPLL(C=306,E2=-,E3=64.6,E4=-); IKZF1(C=1000,E2=-,E3=89.6,E4=-); IRF1(C=317,E2=-,E3=-,E4=-); JUN(C=1000,E2=-,E3=-,E4=61.1); JUNB(C=1000,E2=-,E3=-,E4=-); JUND(C=1000,E2=311.5,E3=-,E4=-); KDM1A(C=410,E2=-,E3=21.1,E4=-); KDM5B(C=-,E2=5.5,E3=-,E4=-); L3MBTL2(C=648,E2=-,E3=50.0,E4=-); LEF1(C=735,E2=-,E3=115.3,E4=-); MAFF(C=204,E2=28.0,E3=-,E4=-); MAFG(C=-,E2=-,E3=33.6,E4=-); MAX(C=817,E2=-,E3=-,E4=76.4); MAZ(C=-,E2=-,E3=-,E4=72.1); MEF2A(C=-,E2=17.3,E3=-,E4=-); MEIS2(C=189,E2=-,E3=133.2,E4=-); MGA(C=539,E2=-,E3=287.9,E4=-); MLLT1(C=436,E2=-,E3=-,E4=-); MNT(C=808,E2=-,E3=423.8,E4=-); MTA2(C=1000,E2=-,E3=-,E4=-); MTA3(C=465,E2=-,E3=21.1,E4=-); MXI1(C=627,E2=38.9,E3=-,E4=-); MYC(C=980,E2=-,E3=-,E4=-); NBN(C=895,E2=-,E3=87.8,E4=-); NCOA1(C=261,E2=-,E3=-,E4=-); NCOR1(C=271,E2=-,E3=45.9,E4=-); NEUROD1(C=545,E2=-,E3=34.9,E4=-); NFATC3(C=488,E2=-,E3=61.8,E4=-); NFE2(C=344,E2=-,E3=-,E4=-); NFIC(C=389,E2=-,E3=90.8,E4=-); NFRKB(C=610,E2=-,E3=62.8,E4=-); NFYB(C=-,E2=2.3,E3=-,E4=-); NR2C1(C=34,E2=-,E3=-,E4=-); NR2F1(C=611,E2=-,E3=179.9,E4=-); NR2F2(C=430,E2=-,E3=-,E4=-); NR2F6(C=729,E2=-,E3=-,E4=-); NRF1(C=21,E2=-,E3=14.5,E4=-); PBX2(C=-,E2=-,E3=20.4,E4=-); PML(C=464,E2=49.2,E3=-,E4=-); POLR2A(C=1000,E2=-,E3=245.7,E4=-); POLR2H(C=-,E2=-,E3=167.9,E4=-); PRDM10(C=301,E2=-,E3=945.0,E4=-); RAD51(C=78,E2=-,E3=57.2,E4=-); RB1(C=320,E2=-,E3=28.7,E4=-); RBBP5(C=-,E2=7.8,E3=-,E4=-); RBFOX2(C=534,E2=-,E3=154.2,E4=-); RBM25(C=182,E2=-,E3=19.5,E4=-); RCOR1(C=-,E2=40.6,E3=-,E4=-); REST(C=199,E2=-,E3=-,E4=-); RNF2(C=1000,E2=-,E3=335.3,E4=-); SAP30(C=-,E2=17.6,E3=-,E4=-); SIN3A(C=735,E2=29.1,E3=-,E4=-); SKIL(C=485,E2=-,E3=61.4,E4=-); SMARCA4(C=1000,E2=-,E3=430.9,E4=-); SMARCA5(C=501,E2=-,E3=69.3,E4=-); SMARCC2(C=1000,E2=-,E3=18.2,E4=-); SMARCE1(C=1000,E2=-,E3=519.6,E4=-); SP1(C=420,E2=-,E3=-,E4=17.4); SPI1(C=-,E2=359.6,E3=-,E4=-); TAF9B(C=342,E2=-,E3=95.9,E4=-); TAL1(C=78,E2=15.7,E3=-,E4=-); TBL1XR1(C=322,E2=22.6,E3=-,E4=-); TCF12(C=393,E2=-,E3=-,E4=-); TEAD1(C=-,E2=-,E3=-,E4=50.2); TFAP4(C=-,E2=-,E3=-,E4=43.6); TFDP1(C=-,E2=-,E3=-,E4=33.7); TRIM28(C=819,E2=-,E3=66.5,E4=-); UBTF(C=391,E2=20.6,E3=-,E4=-); VEZF1(C=-,E2=-,E3=278.7,E4=-); YY1(C=101,E2=-,E3=-,E4=-); ZBED1(C=381,E2=-,E3=13.1,E4=-); ZBTB11(C=39,E2=-,E3=-,E4=-); ZBTB40(C=51,E2=-,E3=-,E4=-); ZBTB7A(C=304,E2=21.8,E3=-,E4=-); ZEB2(C=305,E2=-,E3=47.5,E4=-); ZFP36(C=-,E2=-,E3=16.3,E4=-); ZMYM3(C=470,E2=-,E3=47.4,E4=-); ZNF121(C=-,E2=-,E3=-,E4=57.8); ZNF175(C=-,E2=-,E3=39.2,E4=-); ZNF281(C=-,E2=-,E3=-,E4=89.2); ZNF282(C=317,E2=-,E3=-,E4=-); ZNF316(C=131,E2=-,E3=90.6,E4=-); ZNF318(C=470,E2=-,E3=67.6,E4=-); ZNF584(C=-,E2=-,E3=50.0,E4=-); ZNF589(C=-,E2=-,E3=64.4,E4=-); ZNF592(C=399,E2=-,E3=109.4,E4=-); ZNF644(C=-,E2=-,E3=17.4,E4=-); ZSCAN29(C=127,E2=-,E3=42.3,E4=-)">AFF1(C=114,E2=-,E3=92.2,E4=-); ARID1B(C=844,E2=-,E3=789.9,E4=-); ARID3A(C=919,E2=41.7,E3=-,E4=-)...</td>
+<td style="font-size:9px;color:#999" title="No overlap">No overlap</td>
+<td style="font-size:10px;text-align:center">0.205</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.92</td>
+<td style="font-size:9px;text-align:center">-0.44</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:10px" title="ANK1 is known erythroid gene; TF link uncharacterized">ANK1 is known erythroid gene; TF link uncharacteri</td>
+<td style="font-weight:bold">5.0</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr16:156415:T:C</td>
+<td>HBZ</td>
+<td style="font-size:9px;text-align:center">intergenic</td>
+<td style="font-size:10px;text-align:center">3.3</td>
+<td style="font-size:10px">5.6e-12</td>
+<td style="font-size:10px">0.378</td>
+<td style="font-size:10px;text-align:center">552</td>
+<td style="text-align:center">2</td>
+<td style="font-size:10px" title="ESRRG(Disrupt); FEZF2(Create); PPARA::RXRA(Disrupt); THAP1(Disrupt); ZBTB6(Disrupt)">ESRRG(Disrupt); FEZF2(Create); PPARA::RXRA(Disrupt...</td>
+<td style="font-size:9px;text-align:center">1</td>
+<td style="font-size:9px" title="ZBTB33(C=199,E2=-,E3=-,E4=-)">ZBTB33(C=199,E2=-,E3=-,E4=-)</td>
+<td style="font-size:9px;color:#999" title="No overlap">No overlap</td>
+<td style="font-size:10px;text-align:center">0.139</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">-0.07</td>
+<td style="font-size:9px;text-align:center">0.13</td>
+<td style="font-size:9px" title="THAP1(Disrupt,Q=0.73); THAP1(Disrupt,Q=0.31)">THAP1(Disrupt,Q=0.73)</td>
+<td style="font-size:10px" title="HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF link uncharacterized">HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF </td>
+<td style="font-weight:bold">4.3</td>
+</tr><tr>
+<td style="background:#f39c12;color:white;font-weight:bold;text-align:center;padding:3px 6px;border-radius:3px;font-size:10px">Partially Known</td>
+<td>DRAGEN:chr16:156520:C:T</td>
+<td>HBZ</td>
+<td style="font-size:9px;text-align:center">intergenic</td>
+<td style="font-size:10px;text-align:center">3.3</td>
+<td style="font-size:10px">1.6e-10</td>
+<td style="font-size:10px">0.623</td>
+<td style="font-size:10px;text-align:center">51</td>
+<td style="text-align:center">2</td>
+<td style="font-size:10px" title="PITX2(Increase)">PITX2(Increase)</td>
+<td style="font-size:9px;text-align:center">0</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:9px;color:#999" title="No ChIP data">No ChIP data</td>
+<td style="font-size:10px;text-align:center">0.139</td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;color:#999" title=""></td>
+<td style="font-size:9px;text-align:center">0.00</td>
+<td style="font-size:9px;text-align:center">-0.67</td>
+<td style="font-size:9px" title=""></td>
+<td style="font-size:10px" title="HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF link uncharacterized">HBZ in pathway (GOBP_ERYTHROCYTE_DEVELOPMENT); TF </td>
+<td style="font-weight:bold">3.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="section">
+<h2>Literature Sources</h2>
+<p style="color:#555;font-size:13px">References supporting the curated knowledge base. All PMIDs verified against PubMed.</p>
+<table style="font-size:12px">
+<thead><tr><th style="width:100px">TF / Gene</th><th>Citation</th><th style="width:120px">PubMed</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap"><strong>GATA1</strong></td><td>Cantor AB, Orkin SH (2002). "Transcriptional regulation of erythropoiesis: an affair involving multiple partners." <em>Oncogene</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/12032775/" target="_blank">PMID:12032775</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA1</strong></td><td>Fujiwara T, O'Geen H, Keles S, et al. (2009). "Discovering hematopoietic mechanisms through genome-wide analysis of GATA factor chromatin occupancy." <em>Mol Cell</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/19941826/" target="_blank">PMID:19941826</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA1::TAL1</strong></td><td>Cheng Y, Wu W, Kumar SA, et al. (2009). "Erythroid GATA1 function revealed by genome-wide analysis of transcription factor occupancy, histone modifications, and mRNA expression." <em>Genome Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/19887574/" target="_blank">PMID:19887574</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA1::TAL1</strong></td><td>Wadman IA, Osada H, Grutz GG, et al. (1997). "The LIM-only protein Lmo2 is a bridging molecule assembling an erythroid, DNA-binding complex which includes the TAL1, E47, GATA-1 and Ldb1 proteins." <em>EMBO J</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/9214632/" target="_blank">PMID:9214632</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>KLF1</strong></td><td>Tallack MR, Whitington T, Yuen WS, et al. (2010). "A global role for KLF1 in erythropoiesis revealed by ChIP-seq in primary erythroid cells." <em>Genome Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/20508144/" target="_blank">PMID:20508144</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>KLF1</strong></td><td>Siatecka M, Bieker JJ (2011). "The multifunctional role of EKLF/KLF1 during erythropoiesis." <em>Blood</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/21613252/" target="_blank">PMID:21613252</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA2</strong></td><td>Bresnick EH, Katsumura KR, Lee HY, et al. (2012). "Master regulatory GATA transcription factors: mechanistic principles and emerging links to hematologic malignancies." <em>Nucleic Acids Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/22492510/" target="_blank">PMID:22492510</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>GATA2</strong></td><td>Grass JA, Boyer ME, Pal S, et al. (2003). "GATA-1-dependent transcriptional repression of GATA-2 via disruption of positive autoregulation and domain-wide chromatin remodeling." <em>Proc Natl Acad Sci USA</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/12857952/" target="_blank">PMID:12857952</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>TAL1</strong></td><td>Kassouf MT, Hughes JR, Taylor S, et al. (2010). "Genome-wide identification of TAL1's functional targets: insights into its mechanisms of action in primary erythroid cells." <em>Genome Res</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/20566737/" target="_blank">PMID:20566737</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>NFE2</strong></td><td>Andrews NC, Erdjument-Bromage H, Davidson MB, et al. (1993). "Erythroid transcription factor NF-E2 is a haematopoietic-specific basic-leucine zipper protein." <em>Nature</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/8469283/" target="_blank">PMID:8469283</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>CTCF</strong></td><td>Splinter E, Heath H, Kooren J, et al. (2006). "CTCF mediates long-range chromatin looping and local histone modification in the beta-globin locus." <em>Genes Dev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/16951251/" target="_blank">PMID:16951251</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>ID2</strong></td><td>Ji M, Li H, Suh HC, et al. (2008). "Id2 intrinsically regulates lymphoid and erythroid development via interaction with different target proteins." <em>Blood</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/18523151/" target="_blank">PMID:18523151</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>EGLN1</strong></td><td>Percy MJ, Zhao Q, Flores A, et al. (2006). "A family with erythrocytosis establishes a role for prolyl hydroxylase domain protein 2 in oxygen homeostasis." <em>Proc Natl Acad Sci USA</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/16407130/" target="_blank">PMID:16407130</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>EGLN1</strong></td><td>Haase VH (2013). "Regulation of erythropoiesis by hypoxia-inducible factors." <em>Blood Rev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/23291219/" target="_blank">PMID:23291219</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>FTH1</strong></td><td>Muckenthaler MU, Rivella S, Hentze MW, Galy B (2017). "A Red Carpet for Iron Metabolism." <em>Cell</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/28129536/" target="_blank">PMID:28129536</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>CCND3</strong></td><td>Sankaran VG, Ludwig LS, Sicinska E, et al. (2012). "Cyclin D3 coordinates the cell cycle during differentiation to regulate erythrocyte size and number." <em>Genes Dev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/22929040/" target="_blank">PMID:22929040</a></td></tr>
+<tr><td style="white-space:nowrap"><strong>SP1</strong></td><td>Gillemans N, Tewari R, Lindeboom F, et al. (1998). "Altered DNA-binding specificity mutants of EKLF and Sp1 show that EKLF is an activator of the beta-globin locus control region in vivo." <em>Genes Dev</em>.</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/9744863/" target="_blank">PMID:9744863</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<script>
+var sd = {"rsID": ["DRAGEN:chr16:180725:G:C", "DRAGEN:chr16:234778:C:G", "DRAGEN:chr16:234810:C:T", "DRAGEN:chr16:234850:G:C", "DRAGEN:chr16:173004:AGAGGT:A", "DRAGEN:chr16:145021:C:T", "DRAGEN:chr16:589115:G:A", "DRAGEN:chr7:134316632:C:T", "DRAGEN:chr16:622306:C:CG", "DRAGEN:chr19:40807065:G:T", "DRAGEN:chr6:27132003:G:A", "DRAGEN:chr11:3379262:G:GC", "DRAGEN:chr16:88810611:G:A", "DRAGEN:chr6:139518262:G:A", "DRAGEN:chr14:63543502:G:A", "DRAGEN:chr16:318854:T:C", "DRAGEN:chr8:41792615:C:T", "DRAGEN:chr16:156415:T:C", "DRAGEN:chr16:156520:C:T"], "gene": ["HBQ1", "FAM234A", "FAM234A", "FAM234A", "HBA2", "HBZ", "RAB40C", "SLC35B4", "WFIKKN1", "EGLN2", "HIST1H2BJ", "ZNF195", "APRT", "LINC01625", "PPP2R5E", "PDIA2", "ANK1", "HBZ", "HBZ"], "neg_log_p": [42.33, 97.83, 89.75, 75.65, 37.57, 13.33, 17.23, 8.27, 15.96, 10.46, 16.28, 6.81, 13.32, 10.14, 6.59, 18.8, 7.4, 11.25, 9.79], "score": [10.48, 10.1, 9.92, 9.77, 8.68, 8.63, 8.55, 8.48, 8.01, 7.6, 7.52, 7.36, 6.9, 6.88, 6.79, 5.89, 4.98, 4.29, 3.4], "novelty": ["Partially Known", "Novel", "Novel", "Novel", "Partially Known", "Partially Known", "Novel", "Novel", "Novel", "Partially Known", "Novel", "Novel", "Novel", "Novel", "Partially Known", "Partially Known", "Partially Known", "Partially Known", "Partially Known"], "n_traits": [5, 8, 6, 6, 6, 4, 3, 2, 3, 2, 3, 1, 6, 5, 1, 4, 1, 2, 2], "tfs": ["EGR3(Create); KLF11(Create); KLF12(Create); KLF16(Create); P", "EGR1(Disrupt); EGR2(Disrupt); EGR3(Disrupt); EGR4(Disrupt); ", "CREB3L4(Disrupt); CTCF(Decrease); CTCFL(Decrease); ELK1::SRE", "ETV2::FIGLA(Disrupt); ETV5::FIGLA(Disrupt); NHLH2(Disrupt); ", "RARA(Disrupt); ZKSCAN5(Disrupt)", "EWSR1-FLI1(Create); HNF4A(Increase); HNF4G(Create); NR1H2::R", "EPAS1(Disrupt)", "EWSR1-FLI1(Increase); KLF1(Disrupt); KLF10(Decrease); KLF12(", "CTCF(Decrease); EGR1(Disrupt); GLIS2(Create); ZNF320(Disrupt", "CTCF(Decrease); ZNF701(Create)", "EGR1(Disrupt); KLF15(Disrupt); SP2(Disrupt)", "EGR1(Create); EGR2(Create); EGR3(Create); EGR4(Create); KLF1", "ZNF324(Create)", "ESR1(Disrupt); ESR2(Disrupt); THRB(Create)", "E2F1(Create); E2F7(Create); E2F8(Create); ZIC5(Disrupt); ZNF", "PLAGL2(Create); ZFX(Disrupt)", "KLF15(Disrupt); PATZ1(Decrease)", "ESRRG(Disrupt); FEZF2(Create); PPARA::RXRA(Disrupt); THAP1(D", "PITX2(Increase)"], "loo_p": ["0.022", "0.001", "0.027", "0.180", "0.015", "0.056", "0.023", "0.000", "0.000", "0.504", "0.706", "0.022", "0.211", "0.735", "0.069", "0.046", "0.164", "0.378", "0.623"], "mac": [261, 543, 491, 611, 53, 719, 256, 11, 182, 853, 609, 181, 486, 767, 86, 238, 795, 552, 51]};
+var colorMap = {'Known': '#27ae60', 'Partially Known': '#f39c12', 'Novel': '#e74c3c'};
+var traces = [];
+['Known', 'Partially Known', 'Novel'].forEach(function(cls) {
+    var idx = [];
+    for (var i = 0; i < sd.novelty.length; i++) { if (sd.novelty[i] === cls) idx.push(i); }
+    if (idx.length === 0) return;
+    traces.push({
+        x: idx.map(function(i) { return sd.neg_log_p[i]; }),
+        y: idx.map(function(i) { return sd.score[i]; }),
+        text: idx.map(function(i) { return sd.rsID[i]; }),
+        customdata: idx.map(function(i) {
+            return sd.rsID[i] + ' -> ' + sd.gene[i] +
+                   '<br>TFs: ' + sd.tfs[i] +
+                   '<br>Traits: ' + sd.n_traits[i] +
+                   '<br>LOO_p: ' + sd.loo_p[i] +
+                   '<br>MAC: ' + sd.mac[i];
+        }),
+        mode: 'markers',
+        marker: {
+            size: idx.map(function(i) { return Math.max(sd.n_traits[i] * 4, 10); }),
+            color: colorMap[cls],
+            opacity: 0.8,
+            line: { width: 1, color: '#333' }
+        },
+        name: cls,
+        type: 'scatter',
+        hovertemplate: '%{customdata}<br>-log10(burden_p)=%{x:.1f}<br>Score=%{y:.1f}<extra></extra>'
+    });
+});
+Plotly.newPlot('plot-scatter', traces, {
+    title: 'Discovery Score vs Burden Test Strength — Colored by Novelty, Sized by #Traits',
+    xaxis: { title: '-log10(burden_p)' },
+    yaxis: { title: 'Discovery Score' },
+    margin: { t: 60, b: 50 },
+    plot_bgcolor: 'white',
+    hovermode: 'closest'
+}, { responsive: true });
+
+// TF family bar chart
+var tfFamDiv = document.getElementById('plot-tf-families');
+if (tfFamDiv) {
+    Plotly.newPlot('plot-tf-families', [{
+        x: ["Other", "ZNF/ZF", "EGR", "KLF", "SP", "ETS", "PRDM", "CTCF", "PLAG", "Nuclear receptor"],
+        y: [7, 6, 4, 4, 4, 3, 3, 2, 1, 1],
+        type: 'bar',
+        marker: { color: '#e74c3c' },
+        text: [7, 6, 4, 4, 4, 3, 3, 2, 1, 1],
+        textposition: 'outside'
+    }], {
+        title: 'TF Families Driving Novel Discoveries (Rare Variants)',
+        yaxis: { title: 'Number of Novel Variants' },
+        xaxis: { title: 'TF Family' },
+        margin: { t: 60, b: 80 },
+        plot_bgcolor: 'white'
+    }, { responsive: true });
+}
+</script>
+</body>
+</html>

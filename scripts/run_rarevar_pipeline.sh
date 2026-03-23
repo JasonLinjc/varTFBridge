@@ -22,7 +22,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BURDEN_DIR="$ROOT/data/burdentest_erythroids"
 LOO_FILE="$ROOT/data/leaveoneout_results/K562.leave_one_out.all_traits.20251120.csv"
 REF_GENOME="$ROOT/data/reference/hg38.fa"
-JASPAR_MEME="$ROOT/data/JASPAR_MEME/JASPAR2024_CORE_non-redundant_pfms_meme.txt"
+JASPAR_MEME="$ROOT/data/JASPAR_MEME/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt"
+H14CORE_MEME="$ROOT/data/JASPAR_MEME/H14CORE_meme_format.meme"
 
 FOOTPRINT_BED="$ROOT/data/FOODIE_footprints/K562.merged.hg38.bed"
 ENHANCER_BED="$ROOT/data/ABC_FP_results/K562_FOODIE_ATAC/Neighborhoods/EnhancerList.bed"
@@ -30,6 +31,9 @@ ABC_PRED="$ROOT/data/ABC_FP_results/K562_FOODIE_ATAC/Predictions/EnhancerPredict
 TF_EXPR="$ROOT/data/gene_expr/K562_ENCFF485RIA_gene.tsv"
 
 VAR2TFBS_DIR="$ROOT/results/rarevar_var2tfbs_results"
+VAR2TFBS_FASTA_DIR="$ROOT/results/rarevar_var2tfbs_results/fasta"
+VAR2TFBS_JASPAR_DIR="$ROOT/results/rarevar_var2tfbs_jaspar"
+VAR2TFBS_H14CORE_DIR="$ROOT/results/rarevar_var2tfbs_h14core"
 VAR2GENE_DIR="$ROOT/results/var2gene_results"
 ALPHAG_DIR="$ROOT/results/alphag_scores"
 
@@ -61,13 +65,35 @@ should_run() {
 # ── Pipeline ─────────────────────────────────────────────────────────────────
 
 if should_run 1; then
-    echo "=== Step 1/4: Identify driver variants + TF binding effects (LOO + FIMO) ==="
+    echo "=== Step 1a/4: Identify driver variants + TF binding effects (JASPAR) ==="
     "$PYTHON" "$ROOT/scripts/rarevar_var2tfbs.py" \
         --burden-dir "$BURDEN_DIR" \
         --loo-file "$LOO_FILE" \
         --ref-genome "$REF_GENOME" \
-        --jaspar-meme "$JASPAR_MEME" \
-        --out-dir "$VAR2TFBS_DIR"
+        --meme-file "$JASPAR_MEME" \
+        --motif-db jaspar \
+        --fasta-dir "$VAR2TFBS_FASTA_DIR" \
+        --out-dir "$VAR2TFBS_JASPAR_DIR"
+    echo ""
+
+    echo "=== Step 1b/4: Identify driver variants + TF binding effects (H14CORE) ==="
+    "$PYTHON" "$ROOT/scripts/rarevar_var2tfbs.py" \
+        --burden-dir "$BURDEN_DIR" \
+        --loo-file "$LOO_FILE" \
+        --ref-genome "$REF_GENOME" \
+        --meme-file "$H14CORE_MEME" \
+        --motif-db h14core \
+        --fasta-dir "$VAR2TFBS_FASTA_DIR" \
+        --out-dir "$VAR2TFBS_H14CORE_DIR"
+    echo ""
+
+    echo "=== Step 1c/4: Combine rarevar var2tfbs results (JASPAR + H14CORE) ==="
+    head -1 "$VAR2TFBS_JASPAR_DIR/${CELL}_rarevar_var2tfbs.csv" > "$VAR2TFBS_DIR/${CELL}_rarevar_var2tfbs.csv"
+    tail -n +2 "$VAR2TFBS_JASPAR_DIR/${CELL}_rarevar_var2tfbs.csv" >> "$VAR2TFBS_DIR/${CELL}_rarevar_var2tfbs.csv"
+    tail -n +2 "$VAR2TFBS_H14CORE_DIR/${CELL}_rarevar_var2tfbs.csv" >> "$VAR2TFBS_DIR/${CELL}_rarevar_var2tfbs.csv"
+    cp "$VAR2TFBS_JASPAR_DIR/driver_variants_summary.csv" "$VAR2TFBS_DIR/driver_variants_summary.csv"
+    COMBINED_LINES=$(wc -l < "$VAR2TFBS_DIR/${CELL}_rarevar_var2tfbs.csv")
+    echo "  Combined rarevar var2tfbs: $((COMBINED_LINES - 1)) rows"
     echo ""
 fi
 
@@ -93,7 +119,7 @@ if should_run 3; then
     else
         echo "=== Step 3/4: Score variants with AlphaGenome ==="
         "$PYTHON" "$ROOT/scripts/alphag_score_variants.py" \
-            --var2tfbs "$VAR2TFBS_DIR/${CELL}_rarevar_var2tfbs.csv" \
+            --var2tfbs "$VAR2TFBS_JASPAR_DIR/${CELL}_rarevar_var2tfbs.csv" \
             --cell "$CELL" \
             --prefix rarevar \
             --out-dir "$ALPHAG_DIR"
