@@ -41,6 +41,12 @@ results/chip_peak_tfbs_clustering_report.html
 results/chip_peak_tfbs_cooccurrence/
 results/chip_peak_tfbs_cooccurrence_report.html
 
+# Hongen variants exploratory work (not part of submission)
+Hongen_variants/
+results/hongen_var2tfbs_input/
+results/hongen_var2tfbs_results/
+scripts/*hongen*
+
 # Manuscript
 manuscript/
 
