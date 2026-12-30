@@ -1,0 +1,6 @@
+interface:
+  display_name: "FOODIE Evidence Manager"
+  short_description: "Reconcile manuscript evidence and preserve scientific QC"
+  default_prompt: "Use $project-evidence-manager to reconcile the latest FOODIE candidate evidence and identify the next justified analysis."
+policy:
+  allow_implicit_invocation: true

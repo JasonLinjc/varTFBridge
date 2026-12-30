@@ -1,0 +1,6 @@
+interface:
+  display_name: "FOODIE TF Binding"
+  short_description: "Audit footprint scope, motif identity and TF occupancy"
+  default_prompt: "Use $foodie-tf-binding to audit cell-matched TF binding evidence and competing explanations for FOODIE candidate chains."
+policy:
+  allow_implicit_invocation: true

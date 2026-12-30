@@ -1,0 +1,6 @@
+interface:
+  display_name: "FOODIE CRE Gene Linking"
+  short_description: "Resolve CRE target links while retaining competitors"
+  default_prompt: "Use $cre-gene-linking to analyze the requested FOODIE candidate while preserving original results and QC."
+policy:
+  allow_implicit_invocation: true

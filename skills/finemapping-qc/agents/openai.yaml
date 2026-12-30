@@ -1,0 +1,6 @@
+interface:
+  display_name: "FOODIE Fine-mapping QC"
+  short_description: "Audit alleles, LD and regional fine-mapping stability"
+  default_prompt: "Use $finemapping-qc to review candidate PIPs, credible sets and regional stability while preserving historical QC."
+policy:
+  allow_implicit_invocation: true

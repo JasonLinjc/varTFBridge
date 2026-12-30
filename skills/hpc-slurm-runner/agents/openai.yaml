@@ -1,0 +1,6 @@
+interface:
+  display_name: "FOODIE HPC Runner"
+  short_description: "Inspect and recover reproducible FOODIE Slurm workflows"
+  default_prompt: "Use $hpc-slurm-runner to check the specified FOODIE run, separate computation from collection and QC, and recover authorized failures."
+policy:
+  allow_implicit_invocation: true
