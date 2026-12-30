@@ -368,6 +368,11 @@ def parse_args():
         help="AlphaGenome API key (or set ALPHAGENOME_API_KEY env variable)",
     )
     p.add_argument(
+        "--api-key-file", default=None,
+        help="Read the AlphaGenome API key from a local file. This avoids "
+             "placing the credential in shell history or the process arguments.",
+    )
+    p.add_argument(
         "--cell", default="K562", choices=["K562", "GM12878"],
         help="Cell type (default: K562)",
     )
@@ -423,13 +428,19 @@ def parse_args():
 def main():
     args = parse_args()
 
-    # Resolve API key: --api-key > env var > interactive prompt
+    # Resolve API key: --api-key > --api-key-file > env var > interactive prompt
+    if args.api_key is None and args.api_key_file:
+        with open(args.api_key_file, encoding="utf-8") as handle:
+            args.api_key = handle.read().strip()
     if args.api_key is None:
         args.api_key = os.environ.get("ALPHAGENOME_API_KEY")
     if args.api_key is None:
         args.api_key = input("Enter AlphaGenome API key: ").strip()
     if not args.api_key:
-        print("ERROR: No API key provided. Use --api-key, set ALPHAGENOME_API_KEY, or enter interactively.")
+        print(
+            "ERROR: No API key provided. Use --api-key, --api-key-file, "
+            "set ALPHAGENOME_API_KEY, or enter interactively."
+        )
         sys.exit(1)
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -451,12 +462,22 @@ def main():
     # --- Step 1: Load VAR2TFBS results ---
     print_step(1, total_steps, "Loading VAR2TFBS results")
     var2tfbs_df = pd.read_csv(args.var2tfbs)
+    # A plain fine-mapped variant table can be used directly as the input.
+    # Historical VAR2TFBS files use rsID, whereas overlap summaries use SNP.
+    if "rsID" not in var2tfbs_df.columns and "SNP" in var2tfbs_df.columns:
+        var2tfbs_df = var2tfbs_df.rename(columns={"SNP": "rsID"})
+    if "rsID" not in var2tfbs_df.columns:
+        raise ValueError("Input must contain either an rsID or SNP column")
     print_info(
         f"{len(var2tfbs_df):,} rows, "
         f"{var2tfbs_df['rsID'].nunique():,} unique variants"
     )
 
     if args.tf_change_filter:
+        if "TF_change" not in var2tfbs_df.columns:
+            raise ValueError(
+                "--tf-change-filter requires a TF_change column in --var2tfbs"
+            )
         var2tfbs_df = var2tfbs_df[
             var2tfbs_df["TF_change"].isin(args.tf_change_filter)
         ].reset_index(drop=True)

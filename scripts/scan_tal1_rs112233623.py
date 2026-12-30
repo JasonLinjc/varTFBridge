@@ -16,7 +16,7 @@ from pyfaidx import Fasta
 from memelite import fimo
 from memelite.io import read_meme
 
-os.chdir("/Users/jieconglin/Documents/GitHub/varTFBridge")
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # --- Config ---
 CHROM = "chr6"

@@ -1,0 +1,4 @@
+annotation	cohort	kind	bed_source	bed_name
+GM12878_new_FPraw	new	FPraw	/__vartfbridge__/shared/TFBS_calling_benchmarking/BM_sc_data/gwas_trait_validation/runs/ldsc/beds/FOODIE260818/FOODIE260818.GM12878.FOODIE.FPraw.hg38.bed3	GM12878_new_FPraw.bed
+GM12878_new_FP50	new	FP50	/__vartfbridge__/shared/TFBS_calling_benchmarking/BM_sc_data/gwas_trait_validation/runs/ldsc/beds/FOODIE260818/FOODIE260818.GM12878.FOODIE.FP50.hg38.bed3	GM12878_new_FP50.bed
+GM12878_new_NDRraw	new	NDRraw	/__vartfbridge__/shared/TFBS_calling_benchmarking/BM_sc_data/gwas_trait_validation/runs/ldsc/beds/FOODIE260818/FOODIE260818.GM12878.FOODIE.NDRraw.hg38.bed3	GM12878_new_NDRraw.bed

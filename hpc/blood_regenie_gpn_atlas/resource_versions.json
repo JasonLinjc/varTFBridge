@@ -1,0 +1,8 @@
+{
+  "gpn_dataset": "songlab/gpn-star-scores",
+  "gpn_revision": "a7b13bbf0d2338d74a7e5f0f8466e41ac0722f50",
+  "alphagenome_client_commit": "aa6fc8f6faadcb8c910fa2b85b57386fbd5c7b5d",
+  "build": "hg38",
+  "gpn_source": "https://huggingface.co/datasets/songlab/gpn-star-scores",
+  "atlas_source": "https://www.alphagenomedocs.com/api/atlas.html"
+}

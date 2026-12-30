@@ -1,0 +1,9 @@
+[
+  {
+    "path": "erythroid14_gpn_atlas_20260912_full/gpn_complete/variant_annotations.parquet",
+    "bytes": 186540667,
+    "mtime_ns": 1789260051713867855,
+    "sha256": "1308d74b232114ffdd83aac319b50792247f31ac7cb8d47bb112cb5ef1fbf8a5",
+    "evict": true
+  }
+]

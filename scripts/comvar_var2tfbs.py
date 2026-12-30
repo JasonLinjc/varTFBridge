@@ -109,6 +109,11 @@ def parse_footprint_region(region_str):
     return chrom, int(start), int(end)
 
 
+def reverse_complement(sequence):
+    """Return the reverse complement of a DNA allele."""
+    return sequence.translate(str.maketrans("ACGTN", "TGCAN"))[::-1]
+
+
 def load_allele_info(allele_src):
     """Load A1/A2 alleles from a CSV file or directory of CSVs.
 
@@ -146,34 +151,44 @@ def extract_sequences(df, seq_extractor, ext_bp):
     the reference genome sequence at the variant position.
     """
     ref_seqs, alt_seqs, seq_names = [], [], []
-    n_a1_ref, n_a2_ref, n_mismatch = 0, 0, 0
+    n_a1_ref, n_a2_ref, n_reverse_complement, n_mismatch = 0, 0, 0, 0
     for _, row in tqdm(df.iterrows(), total=len(df), desc="Extracting sequences", ncols=60):
         fp_chrom, fp_start, fp_end = parse_footprint_region(row["footprint_region"])
         var_pos = int(row["Start"])  # 0-based variant position (hg38)
 
         # Check which allele matches the reference genome
-        a1, a2 = row["A1"], row["A2"]
-        ref_base = seq_extractor.extract(
+        a1, a2 = str(row["A1"]).upper(), str(row["A2"]).upper()
+        ref_base_a1 = seq_extractor.extract(
+            Interval(row["Chromosome"], var_pos, var_pos + len(a1))
+        )
+        ref_base_a2 = seq_extractor.extract(
             Interval(row["Chromosome"], var_pos, var_pos + len(a2))
         )
-        if ref_base == a2:
+        if ref_base_a2 == a2:
             ref_var, alt_var = a2, a1
             n_a2_ref += 1
-        elif ref_base == a1:
+        elif ref_base_a1 == a1:
             ref_var, alt_var = a1, a2
             n_a1_ref += 1
         else:
-            # Check if A1 matches (for indels, compare with A1 length)
-            ref_base_a1 = seq_extractor.extract(
-                Interval(row["Chromosome"], var_pos, var_pos + len(a1))
-            )
-            if ref_base_a1 == a1:
-                ref_var, alt_var = a1, a2
-                n_a1_ref += 1
+            # Some GWAS alleles are reported on the reverse strand. Harmonize
+            # both alleles before deciding which one is the hg38 reference.
+            a1_rc = reverse_complement(a1)
+            a2_rc = reverse_complement(a2)
+            if ref_base_a2 == a2_rc:
+                ref_var, alt_var = a2_rc, a1_rc
+                n_reverse_complement += 1
+            elif ref_base_a1 == a1_rc:
+                ref_var, alt_var = a1_rc, a2_rc
+                n_reverse_complement += 1
             else:
-                # Default to A2=ref if neither matches exactly
-                ref_var, alt_var = a2, a1
+                # Do not manufacture an alternate sequence when neither
+                # orientation matches the reference genome.
                 n_mismatch += 1
+                ref_seqs.append(None)
+                alt_seqs.append(None)
+                seq_names.append(None)
+                continue
 
         if len(ref_var) > 1:
             pad = len(ref_var)
@@ -201,13 +216,18 @@ def extract_sequences(df, seq_extractor, ext_bp):
         alt_seqs.append(alt_seq)
         seq_names.append(seq_name)
 
-    print(f"  Allele assignment: A2=ref {n_a2_ref:,}, A1=ref {n_a1_ref:,}, mismatch {n_mismatch:,}")
+    print(
+        "  Allele assignment: "
+        f"A2=ref {n_a2_ref:,}, A1=ref {n_a1_ref:,}, "
+        f"reverse-complemented {n_reverse_complement:,}, "
+        f"unresolved/skipped {n_mismatch:,}"
+    )
 
     df = df.copy()
     df["Ref_seq"] = ref_seqs
     df["Alt_seq"] = alt_seqs
     df["seq_name"] = seq_names
-    return df
+    return df[df["seq_name"].notna()].reset_index(drop=True)
 
 
 def write_fasta(df, out_path, allele="ref"):

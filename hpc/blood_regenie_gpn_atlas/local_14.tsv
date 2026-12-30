@@ -1,0 +1,15 @@
+trait	source_file
+mean_corpuscular_hemoglobin	/__vartfbridge__/checkout/data/GWAS_erythroids/MCH.site_all_site_all_var_result.2025-08-06.txt
+mean_corpuscular_hemoglobin_concentration	/__vartfbridge__/checkout/data/GWAS_erythroids/MCHC.site_all_site_all_var_result.2025-08-06.txt
+mean_corpuscular_volume	/__vartfbridge__/checkout/data/GWAS_erythroids/MCV.site_all_site_all_var_result.2025-08-06.txt
+red_blood_cell_count	/__vartfbridge__/checkout/data/GWAS_erythroids/RBC.site_all_site_all_var_result.2025-08-06.txt
+red_cell_distribution_width	/__vartfbridge__/checkout/data/GWAS_erythroids/RBCDW.site_all_site_all_var_result.2025-08-06.txt
+hemoglobin	/__vartfbridge__/checkout/data/GWAS_erythroids/HP.site_all_site_all_var_result.2025-08-06.txt
+hematocrit	/__vartfbridge__/checkout/data/GWAS_erythroids/HC.site_all_site_all_var_result.2025-08-06.txt
+reticulocyte_count	/__vartfbridge__/checkout/data/GWAS_erythroids/RC.site_all_site_all_var_result.2025-08-06.txt
+reticulocyte_percentage	/__vartfbridge__/checkout/data/GWAS_erythroids/RP.site_all_site_all_var_result.2025-08-06.txt
+high_light_scatter_reticulocyte_count	/__vartfbridge__/checkout/data/GWAS_erythroids/HLDRC.site_all_site_all_var_result.2025-08-06.txt
+high_light_scatter_reticulocyte_percentage	/__vartfbridge__/checkout/data/GWAS_erythroids/HLSRP.site_all_site_all_var_result.2025-08-06.txt
+immature_reticulocyte_fraction	/__vartfbridge__/checkout/data/GWAS_erythroids/IRF.site_all_site_all_var_result.2025-08-06.txt
+mean_reticulocyte_volume	/__vartfbridge__/checkout/data/GWAS_erythroids/MRV.site_all_site_all_var_result.2025-08-06.txt
+mean_sphered_cell_volume	/__vartfbridge__/checkout/data/GWAS_erythroids/MSCV.site_all_site_all_var_result.2025-08-06.txt

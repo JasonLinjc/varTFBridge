@@ -1,0 +1,3 @@
+# Optional: raw molecular Atlas API queries, beyond downloadable score tables.
+-r requirements-gpn-atlas.txt
+alphagenome @ git+https://github.com/google-deepmind/alphagenome.git@aa6fc8f6faadcb8c910fa2b85b57386fbd5c7b5d

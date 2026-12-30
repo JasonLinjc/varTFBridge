@@ -1,0 +1,3 @@
+cell	annotation	bed_source	bed_name
+K562	K562_new_FPraw	/__vartfbridge__/shared/TFBS_calling_benchmarking/BM_sc_data/gwas_trait_validation/runs/ldsc/beds/FOODIE260818/FOODIE260818.K562.FOODIE.FPraw.hg38.bed3	K562_new_FPraw.bed
+GM12878	GM12878_new_FPraw	/__vartfbridge__/shared/TFBS_calling_benchmarking/BM_sc_data/gwas_trait_validation/runs/ldsc/beds/FOODIE260818/FOODIE260818.GM12878.FOODIE.FPraw.hg38.bed3	GM12878_new_FPraw.bed

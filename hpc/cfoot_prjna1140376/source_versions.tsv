@@ -1,0 +1,6 @@
+component	version_or_commit	source
+FootTrack	93a4aca835c7b1ea3caeee55473753e522641842	https://github.com/ZhangLab-TJ/FootTrack
+BASAL	f1c62196a6eb7e0257b1cf2f0399407be929a8df	https://github.com/JiejunShi/BASAL
+JASPAR	2024_CORE_vertebrates_non-redundant	JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt
+HepG2_ATAC_peaks	ENCFF913MQB	https://www.encodeproject.org/files/ENCFF913MQB/
+K562_ATAC_peaks	ENCFF558BLC	https://www.encodeproject.org/files/ENCFF558BLC/

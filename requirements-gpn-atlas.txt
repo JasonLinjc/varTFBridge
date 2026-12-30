@@ -1,0 +1,8 @@
+# Isolate from the existing AlphaGenome inference/training environments.
+numpy>=1.26,<3
+pandas>=2.2,<3
+polars>=1.40,<2
+pyarrow>=18
+fsspec[http]>=2025.3
+huggingface-hub>=0.30
+pysam>=0.22

@@ -6,6 +6,8 @@
 
 **varTFBridge** is an integrative framework that combines transcription factor (TF) footprinting data with genome-wide association analyses to identify causal noncoding variants and elucidate their regulatory mechanisms in TF-mediated gene regulation.
 
+**FOODIE blood-trait analysis.** See the [analysis guide](ANALYSIS.md) for the manuscript workflows, per-site setup, required inputs and verification commands. The original common and rare variant pipelines below are separate workflows.
+
 ## Overview
 
 Common-variant genome-wide association studies have identified thousands of noncoding loci associated with human diseases and complex traits; however, interpreting their functional mechanisms remains a major challenge. varTFBridge addresses this by:

@@ -1,0 +1,4 @@
+# AlphaGenome PyTorch currently requires Python >=3.12.
+alphagenome-pytorch[finetuning]
+huggingface-hub>=0.24
+pytest>=7

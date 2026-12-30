@@ -20,7 +20,7 @@
 set -euo pipefail
 
 # ── Configuration ────────────────────────────────────────────────────────────
-PYTHON="${PYTHON:-/Users/jieconglin/miniconda3/envs/foodie_env/bin/python}"
+PYTHON="${PYTHON:-python3}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 # Data paths

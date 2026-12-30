@@ -1,0 +1,23 @@
+[
+  {
+    "group": "Permissive Use Downloadable artifacts for commercial and non-commercial use",
+    "name": "AVI SNV scores",
+    "url": "https://deepmind.google.com/science/alphagenome/_/download/atlas/avi_scores_snvs_tabix.zip",
+    "listed_size": "88.5 GB",
+    "description": "AVI scores and Phred-scaled scores in Tabix format"
+  },
+  {
+    "group": "Downloadable artifacts for non-commercial use only",
+    "name": "AlphaGenome SNV merged splicing scores",
+    "url": "https://deepmind.google.com/science/alphagenome/_/download/atlas/combined_splicing_snvs_tabix.zip",
+    "listed_size": "20.6 GB",
+    "description": "AlphaGenome merged splicing scores in Tabix format"
+  },
+  {
+    "group": "Downloadable artifacts for non-commercial use only",
+    "name": "AVI SNV feature importance scores",
+    "url": "https://deepmind.google.com/science/alphagenome/_/download/atlas/avi_feature_importances_snvs_tabix.zip",
+    "listed_size": "283.9 GB",
+    "description": "AVI SHAP feature importance scores in Tabix format"
+  }
+]
